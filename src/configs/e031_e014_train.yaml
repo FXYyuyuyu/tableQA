@@ -1,0 +1,20 @@
+# e031 selector labels: e014-config (iso-retrieval+reasoning) on TRAIN split, to build a
+# LEAK-FREE stack-vs-e014 selector (CV 0.689 was an optimistic dev proxy). Pairs with e024
+# (e017-think on train) to label train disagreements. 1000 dialogs ~ matches e024.
+run_name: e031_e014_train
+dataset: sparc
+split: train
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+transition_k: 2
+transition_iso: true
+transition_reasoning: true
+max_dialogs: 1000
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

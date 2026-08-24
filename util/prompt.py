@@ -7,7 +7,7 @@ import pickle
 import random
 import sqlite3
 from nltk import word_tokenize
-from util.constant import GPT_CHAT_MODELS, GPT_COMPLETION_MODELS, MAX_LENS, SET_OPS
+from util.constant import GPT_CHAT_MODELS, GPT_COMPLETION_MODELS, MAX_LENS, DEFAULT_MAX_LEN, SET_OPS
 from util.gpt import get_response
 
 
@@ -78,11 +78,14 @@ class PromptMaker:
             for i in range(len(self.db_prompts[db_id][tab]['scores'])):
                 self.db_prompts[db_id][tab]['scores'][i] += cur_scores[tab][i]
 
-    def get_db_prompt(self, args, db_id):
+    def get_db_prompt(self, args, db_id, keep_tables=None):
+        # keep_tables: optional set of lowercased table names to KEEP (e042 schema pruning); None = all
         prompt = ''
         tabs = self.db_prompts[db_id]['tabs']
         cols = self.db_prompts[db_id]['cols']
         for i in range(len(tabs)):
+            if keep_tables is not None and tabs[i].lower() not in keep_tables:
+                continue
             prompt += self.db_prompts[db_id][tabs[i]]['text'] + '\n'
             contents = self.db_prompts[db_id][tabs[i]]['contents']
             c_num = min(args.content, len(contents))
@@ -212,7 +215,30 @@ class PromptMaker:
             ])
 
         if args.gpt in GPT_CHAT_MODELS:
-            prompt = [{'role': 'system', 'content': 'Given the database schema, you need to translate the question into the SQL query.'}]
+            sys_msg = 'Given the database schema, you need to translate the question into the SQL query.'
+            if getattr(args, 'proj_conv', False):
+                # [H2] projection convention: targets the projection_only failure class (38% of EX-fails).
+                # [H2b] conservative mode drops the aggressive SELECT-* rule (#1/#2) that over-fired and
+                # broke schema_col turns; keeps only the "named attributes -> exactly those columns" half.
+                if getattr(args, 'proj_conv_mode', 'full') == 'conservative':
+                    sys_msg += (
+                        '\nFollow this SELECT-projection convention:\n'
+                        '1. If the question names specific attributes, select ONLY those columns, in the '
+                        'asked order. Do not add extra columns (no extra ids, names or counts that were '
+                        'not asked for).\n'
+                        '2. "How many ..." questions return a single COUNT column and nothing else.')
+                else:
+                    sys_msg += (
+                        '\nFollow this SELECT-projection convention strictly:\n'
+                        '1. If the question asks for entities as a whole without naming specific attributes '
+                        '(e.g. "What/Who are (all) the X?", "Show the X", "List the X ordered by ..."), '
+                        'select ALL columns: SELECT * (or SELECT T.* of the entity table when joining).\n'
+                        '2. If a follow-up question refines such a query (e.g. "Of those, which ...?"), '
+                        'KEEP the SELECT * projection of the previous turn.\n'
+                        '3. If the question names specific attributes, select ONLY those columns, in the asked '
+                        'order. Never add extra columns (no extra ids, names or counts that were not asked).\n'
+                        '4. "How many ..." questions return a single COUNT column and nothing else.')
+            prompt = [{'role': 'system', 'content': sys_msg}]
             for i, shot in enumerate(shots):
                 for j, turn in enumerate(shot['interaction']):
                     prompt.append({'role': 'user', 'content': ''})
@@ -273,7 +299,7 @@ class PromptMaker:
                     return False
         prompt = self.get_prompt(args, shots=shots)
         prompt_len = len(prompt) if isinstance(prompt, str) else sum([len(message['content']) for message in prompt])
-        return prompt_len < MAX_LENS[args.gpt]
+        return prompt_len < MAX_LENS.get(args.gpt, DEFAULT_MAX_LEN)
 
     def get_edit_reasons_for_shots(self, shots, args):
         if not args.coe:
@@ -288,6 +314,7 @@ class PromptMaker:
                         break
                     cur_idx = interaction[cur_idx]['prev_id']
                 if len(questions) > 1:
+                    print(f'  Generating edit reason for shot turn {i}: {questions[0][:60]}...')
                     prompt = self.get_prompt_edit_reason(args, list(reversed(questions[2:])), questions[1], questions[0])
                     interaction[i]['edit_reason'] = get_response(prompt, args, 1000)
         return shots

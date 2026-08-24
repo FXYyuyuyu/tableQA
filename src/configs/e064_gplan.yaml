@@ -1,0 +1,15 @@
+# e064: G-plan (query-plan-first decomposition) as an ORTHOGONAL candidate (user pt1: different
+# decomposition, not another retrieval-grain variant). think + query_plan (entities->relations->ops->SQL).
+run_name: e064_gplan
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+query_plan: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

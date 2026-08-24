@@ -1,0 +1,14 @@
+# e053: skeleton-first (structure planning before entity filling). Only new var vs e017: skeleton on.
+run_name: e053_skeleton
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+skeleton: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

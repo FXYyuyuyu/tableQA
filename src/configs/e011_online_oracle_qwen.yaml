@@ -1,0 +1,17 @@
+# e011: RELIABLE online within-turn candidate oracle (replaces the offline cross-trajectory 73.6%).
+# Per turn: temp0 pick committed as history (primary) + K=8 temp>0 candidates from the SAME
+# committed context, recorded. Measures the ACHIEVABLE oracle an online multi-candidate+select
+# system would face, and the real Qwen structured-diversity (denotation collapse rate).
+run_name: e011_online_oracle_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+n_candidates: 8
+cand_temperature: 0.8
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

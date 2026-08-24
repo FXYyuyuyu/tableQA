@@ -1,0 +1,39 @@
+digraph fig33 {
+  rankdir=TB; bgcolor="white";
+  graph [fontname="Noto Sans CJK SC", nodesep=0.35, ranksep=0.5];
+  node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="#dbe5f1", color="#4472c4", margin="0.12,0.07"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=9, color="#404040"];
+
+  cur [shape=plaintext, style="", fillcolor="white", label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#fce4d6">
+    <TR><TD COLSPAN="2"><B>当前轮间转移（查询单元）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">前一轮问题</TD><TD ALIGN="LEFT">q<SUB>t-1</SUB></TD></TR>
+    <TR><TD ALIGN="LEFT">前一轮查询</TD><TD ALIGN="LEFT">s<SUB>t-1</SUB></TD></TR>
+    <TR><TD ALIGN="LEFT">当前轮问题</TD><TD ALIGN="LEFT">q<SUB>t</SUB></TD></TR>
+   </TABLE>>];
+
+  pool [shape=plaintext, style="", label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#e2efda">
+    <TR><TD COLSPAN="2"><B>示例库（训练集，对话粒度留一）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">四元组</TD><TD ALIGN="LEFT">&#10216; q<SUB>i-1</SUB>, s<SUB>i-1</SUB>, q<SUB>i</SUB>, s<SUB>i</SUB> &#10217;</TD></TR>
+   </TABLE>>];
+
+  ret [label="检索器对比\n① 词面重叠\n② BM25 词频-逆文档频率\n③ 稠密语义向量\n④ 词面召回 + 语义重排"];
+  topk[label="top-k 类比示例\n以“问题—查询”自然形式渲染\n不附加结构标注"];
+  prm [label="注入当前轮提示", fillcolor="#fce4d6", color="#c55a11"];
+
+  cur -> ret [label="查询"];
+  pool -> ret [label="候选示例"];
+  ret -> topk -> prm;
+
+  ev [shape=plaintext, style="", label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f3">
+    <TR><TD ALIGN="LEFT"><B>前期对照实验给出的作用机理</B></TD></TR>
+    <TR><TD ALIGN="LEFT">&#8226; 检索目标改为<B>结构相似</B>（骨架同构）&#8594; 性能<B>下降</B></TD></TR>
+    <TR><TD ALIGN="LEFT">&#8226; 示例附加<B>显式结构指导</B> &#8594; 性能<B>下降</B></TD></TR>
+    <TR><TD ALIGN="LEFT">&#8226; 更换打分函数改变近半数轮次的示例 &#8594; 性能<B>基本不变</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>&#8658; 示例的作用是词面/表述层面的类比，结构由模型自行推理</B></TD></TR>
+   </TABLE>>];
+  topk -> ev [style=dashed, color="#c00000", arrowhead=none];
+}

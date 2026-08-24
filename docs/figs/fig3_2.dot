@@ -1,0 +1,37 @@
+digraph fig32 {
+  rankdir=TB; bgcolor="white"; compound=true;
+  graph [fontname="Noto Sans CJK SC", nodesep=0.4, ranksep=0.42];
+  node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="#dbe5f1", color="#4472c4", penwidth=1.2, margin="0.12,0.07"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=9, color="#404040"];
+
+  q     [label="第 t 轮用户问题", shape=box, style="rounded,filled", fillcolor="#fce4d6", color="#c55a11"];
+  hist  [label="对话历史\n（历史问题 / 历史查询 / 历史执行结果）", shape=box, style="filled", fillcolor="#f2f2f2", color="#808080"];
+  dbn   [label="数据库\n（模式 + 取值 + 外键约束）", shape=cylinder, style=filled, fillcolor="#e2efda", color="#548235"];
+  demo  [label="训练集示例库\n（轮间转移四元组）", shape=cylinder, style=filled, fillcolor="#e2efda", color="#548235"];
+
+  m1 [label="① 表格与对话上下文的组织及表示"];
+  m2 [label="② 轮间类比示例检索"];
+  m3 [label="③ 多视角候选生成\n推理模式 &#215; 检索配置 &#215; 历史口径"];
+  m4 [label="④ 确定性约束修复\nR1 连接路径 / R2 取值域"];
+  m5 [label="⑤ 执行 + 结果签名聚类\n一致性选择"];
+  gate[label="⑥ 级联抑制门控\n（前轮执行证据可疑 &#8594; 启用重推导候选）",
+       style="rounded,filled", fillcolor="#fff2cc", color="#bf8f00"];
+  ans [label="本轮答案 + 选中查询", shape=box, style="rounded,filled", fillcolor="#fce4d6", color="#c55a11"];
+
+  q -> m1; hist -> m1; dbn -> m1 [label="模式与示例取值"];
+  m1 -> m2 [label="结构化提示"];
+  demo -> m2 [label="对话粒度留一检索"];
+  m2 -> m3 [label="top-k 类比示例"];
+  m3 -> m4 [label="候选集合"];
+  m4 -> m5;
+  dbn -> m4 [label="外键 / 取值域", style=dashed];
+  dbn -> m5 [label="执行", style=dashed];
+  m5 -> ans;
+  gate -> m3 [label="注入级联免疫候选", color="#bf8f00", fontcolor="#bf8f00"];
+  hist -> gate [label="前一轮查询与执行证据", style=dashed, color="#bf8f00", fontcolor="#bf8f00"];
+  ans -> hist [label="写回历史（预测历史，非教师强制）", style=dashed, color="#c55a11", fontcolor="#c55a11"];
+
+  {rank=same; q; hist;}
+  {rank=same; m3; gate;}
+}

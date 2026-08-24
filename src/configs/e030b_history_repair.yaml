@@ -1,0 +1,17 @@
+# e030b = 真·在线修复: e030 发现历史携带 response 文本, 修复必须写回 response 的 SQL 行才能
+# 影响下游轮(级联 2.75x 假设至此才真正被测)。唯一差异 vs e030: history_repair on。
+# 对照: e019+R1R2R3 = 65.50(16并发口径); ⚠️ 跨服务器会话漂移 ±1pp -> 用配对翻转分析辅助判定。
+run_name: e030b_history_repair
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+online_repair: true
+history_repair: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

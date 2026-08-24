@@ -1,0 +1,13 @@
+run_name: e042_prune_heuristic
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+schema_prune: heuristic
+out_root: src/runs
+n_workers: 16

@@ -1,0 +1,15 @@
+# e034 SFT 评测: 推理与训练一致(structured plan + demos + snap, 但 think=FALSE —— 训练目标无 CoT)。
+# predicted history(部署口径), 指向 merge 后的 SFT 模型(vllm 8019)。模型名以 Qwen 开头 -> 客户端
+# 发 enable_thinking=False, 与无 think 训练目标匹配。--run_name 覆盖每个 checkpoint。
+run_name: sft_eval
+dataset: sparc
+model: Qwen3-8B-sft
+base_url: http://localhost:8019/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: false
+max_tokens: 1024
+out_root: src/runs
+n_workers: 16

@@ -1,0 +1,17 @@
+# e008b: BINDING component inheritance. Only variable vs e008a: component_edit on
+# (inherit turns' SQL produced by the assembler from prev committed SQL + EDITS deltas).
+# THE central mechanism test: state as generative substrate vs state as explanation.
+# Gate (PROTOCOL): IM-TS stably up vs e005 0.386 AND cascade ratio <= 1.8 AND <= 2.5 s/turn.
+run_name: e008b_binding
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+history_mode: state
+component_edit: true
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

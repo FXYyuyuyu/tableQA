@@ -1,0 +1,24 @@
+# e021 PRECHECK — 只能杀不能立(60 对话,遵循"小样本只用于止损"规则)。
+# 动机:账本判死"温度采样多候选"的依据是 e011 —— distinct denotation 1.22/9、在线 oracle 仅 66%。
+# 但 e011 是在 **无 think** 的 Qwen3-8B 上测的,而 think 已被证明是本项目最大杠杆且 P0-a 证明
+# **think 制造互补(推理模式差异 = 真分歧源)**。若推理链本身带来真多样性,则温度采样的前提已变。
+# 这是账本里唯一一条"判死但前提已变"的路,故值得一次预检。
+# 关键:多数表决(按 denotation)**不是 LLM 判官**,不受 G1 自我偏好污染 —— 它是纯确定性规则。
+# 模型输入 = e017 完全相同(system/few-shot/schema/历史/think 全同);唯一差异 = 每轮额外采 5 个
+# temp=0.8 候选(greedy temp0 仍是提交给历史的那个,故历史不受影响 = e011 的可靠 oracle 设计)。
+run_name: e021_think_selfcons_precheck
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+n_candidates: 5
+cand_temperature: 0.8
+max_dialogs: 60
+max_tokens: 4000
+out_root: src/runs
+# 8 dialogs x (1 greedy + 5 candidates) = 48 concurrent requests; 16 would push ~96 and thrash KV.
+n_workers: 8

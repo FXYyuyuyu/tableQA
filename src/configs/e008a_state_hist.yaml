@@ -1,0 +1,16 @@
+# e008a: state-summary history (NON-binding). Only variable vs e005: history_mode response->state.
+# Isolates: does the HISTORY REPRESENTATION itself help? Gate: QM-TS or IM-TS clearly > e005
+# (0.6151 / 0.386). PROTOCOL.md frozen settings.
+run_name: e008a_state_hist
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+history_mode: state
+component_edit: false
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

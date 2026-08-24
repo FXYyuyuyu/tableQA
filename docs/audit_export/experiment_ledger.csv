@@ -1,0 +1,56 @@
+run_id,family,base_model,history_source,prompt_template,schema_format,demos_retrieval,postprocess,candidate_count,QM-EM,QM-EX,QM-TS,IM-EM,IM-EX,IM-TS
+e002q_coe_qwen,,Qwen3-8B,predicted,coe_wrap+nothink,ddl,none,none,1,46.26,67.35,48.3,35.0,60.0,36.7
+e008b_binding,component-edit binding,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,1,40.98,53.45,48.46,20.9,32.0,26.3
+e023_ds7b_dev,,deepseek-coder-7b,predicted,structured+nothink,ddl,4-shot,value_snap,1,41.56,59.1,52.87,20.4,36.7,29.4
+e042_prune_heuristic,schema-prune token-heuristic,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap,1,47.38,60.85,54.86,28.2,39.1,33.9
+e012_rolestate_qwen,Role-State (Rose C1 repro),Qwen3-8B,predicted,structured+nothink,ddl,rolestate,value_snap,1,47.55,62.76,55.94,27.0,41.9,34.1
+e002q_structured_qwen,,Qwen3-8B,predicted,structured+nothink,ddl,none,none,1,43.54,73.47,56.46,20.0,58.3,33.3
+e003_snap_qwen,,Qwen3-8B,predicted,structured+nothink,ddl,none,value_snap,1,43.54,73.47,56.46,20.0,58.3,33.3
+e021_think_selfcons_precheck,,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap,5,53.74,71.43,58.5,43.3,61.7,46.7
+rose_repro_base,Rose repro base (user),Qwen3-8B,predicted,rolestate+think,ddl,rolestate+transition,n/a,1,,,59.77,,,
+e008a_state_hist,state-carried history,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,1,51.79,66.0,59.85,29.6,42.4,34.8
+e004_demos_qwen,,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,1,53.74,72.11,59.86,41.7,60.0,43.3
+e007_mult_qwen,,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,1,52.54,65.59,60.35,31.8,43.4,37.0
+e015_embed_retrieval_qwen,bge-embed retrieval,Qwen3-8B,predicted,structured+nothink,ddl,4-shot|transition_k=2+iso+bge,value_snap,1,53.37,65.5,60.35,33.6,44.3,38.2
+planir_b_predicted,PlanIR-SFT IR (pred-H),Qwen3-8B-sft,predicted,structured+nothink,ddl,4-shot,value_snap,1,58.19,65.17,60.43,41.7,49.5,43.4
+e008c_transition_qwen,transition retrieval (Pi analog),Qwen3-8B,predicted,structured+nothink,ddl,4-shot|transition_k=2,value_snap,1,55.78,66.25,60.52,35.3,43.4,37.2
+e010_slotvalue_qwen,,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,1,53.53,66.92,61.01,32.5,44.3,37.0
+e011_online_oracle_qwen,,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,8,53.45,67.08,61.1,32.5,45.0,37.9
+e005_full_qwen,e005 CoE base,Qwen3-8B,predicted,structured+nothink,ddl,4-shot,value_snap,1,53.78,66.92,61.51,33.4,44.8,38.6
+e016_ctxembed_qwen,ctx-embed retrieval,Qwen3-8B,predicted,structured+nothink,ddl,4-shot|transition_k=2+iso+bge,value_snap,1,55.94,65.75,61.68,35.3,44.3,39.1
+rose_repro_+RoleState,Rose repro +Role-State (user),Qwen3-8B,predicted,rolestate+think,ddl,rolestate+transition,n/a,1,,,61.68,,,
+e013_iso_retrieval_qwen,iso-retrieval,Qwen3-8B,predicted,structured+nothink,ddl,4-shot|transition_k=2+iso,value_snap,1,56.19,66.67,61.76,33.4,43.8,37.7
+e002_structured_pilot,,deepseek-v4-pro,predicted,structured+nothink,ddl,none,none,1,59.86,72.79,61.9,50.0,60.0,50.0
+e014_iso_reason_qwen,iso+reasoning retrieval,Qwen3-8B,predicted,structured+nothink,ddl,4-shot|transition_k=2+iso,value_snap,1,56.44,66.83,62.26,34.6,45.0,39.3
+b0_e1_eval,,Qwen3-8B-sft,predicted,structured+nothink,ddl,4-shot,value_snap,1,59.02,67.66,63.09,40.3,48.8,42.7
+dpo_b0_predicted,Same-State DPO (pred-H),Qwen3-8B-sft,predicted,structured+nothink,ddl,4-shot,value_snap,1,58.19,67.41,63.09,39.6,49.1,43.6
+e042_prune_llm,schema-prune LLM,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap,1,54.7,68.16,63.09,35.3,49.8,43.4
+rose_repro_+Erki,Rose repro +Erki (user),Qwen3-8B,predicted,rolestate+think,ddl,rolestate+transition,n/a,1,,,63.26,,,
+e029_mschema_qwen,M-Schema,Qwen3-8B,predicted,structured+think,mschema,4-shot,value_snap,1,54.7,68.99,63.34,34.4,47.4,40.5
+e018_plain_think_qwen,,Qwen3-8B,predicted,plain+think,ddl,4-shot,value_snap,1,54.86,70.41,63.92,33.2,49.5,41.2
+rose_repro_+Cctx,Rose repro +Cctx (user),Qwen3-8B,predicted,rolestate+think,ddl,rolestate+transition,n/a,1,,,64.01,,,
+b1_e2_eval,B1 pred-H SFT (pred-H),Qwen3-8B-sft,predicted,structured+nothink,ddl,4-shot,value_snap,1,61.26,68.0,64.17,45.0,52.8,48.1
+e030_online_repair,R1/R2 constraint repair,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap|R1R2,1,53.7,70.41,64.17,32.9,49.3,41.9
+rose_repro_+Pi,"Rose repro +Pi (user, MAX)",Qwen3-8B,predicted,rolestate+think,ddl,rolestate+transition,n/a,1,,,64.17,,,
+e020_think_iso_retrieval,,Qwen3-8B,predicted,structured+think,ddl,4-shot|transition_k=2+iso,value_snap,1,58.77,69.66,64.26,36.7,47.9,41.5
+star_apthink_predicted,think-STaR-SFT (pred-H),Qwen3-8B-star,predicted,structured+think,ddl,4-shot,value_snap,1,54.78,69.08,64.26,33.4,47.4,41.0
+b0_e2_eval,B0 SQL-only SFT (pred-H),Qwen3-8B-sft,predicted,structured+nothink,ddl,4-shot,value_snap,1,60.68,68.83,64.34,42.9,51.9,46.2
+e019_par_repro,,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap,1,55.2,71.07,64.75,34.6,50.5,42.7
+e042_layerA,layer-A transition inject (k=5),Qwen3-8B,predicted,structured+think,ddl,4-shot|transition_k=5+iso+bge,value_snap,1,59.1,70.07,64.75,37.2,47.9,41.5
+e028_frame_qwen,frame prompt,Qwen3-8B,predicted,frame+think,ddl,4-shot,value_snap,1,55.94,70.24,64.92,33.4,50.0,41.5
+e017_think_qwen,"e017 (training-free think, DEPLOY base)",Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap,1,55.78,70.82,65.09,34.6,49.5,42.2
+e030b_history_repair,R1/R2 + history repair,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap|R1R2|hist_repair,1,55.78,71.4,65.25,35.8,50.9,43.1
+e043_eval_predicted,e043 cascade-recovery (pred-H),Qwen3-8B-star,predicted,structured+think,ddl,4-shot,value_snap,1,56.53,71.32,65.34,32.7,50.0,41.5
+e040_P4_stack,P4 exec-grounding stack (DEPLOY BEST),Qwen3-8B (6-config ensemble),predicted,structured+think,ddl,4-shot (mixed configs),R1R2+exec-consensus,6,57.44,72.57,67.0,34.4,50.9,43.4
+e001_m0_parity,e001 CoE parity,deepseek-v4-pro,predicted,coe_wrap+nothink,ddl,none,none,1,58.85,71.74,67.08,38.2,51.2,43.8
+e042_prune_oracle,schema-prune ORACLE,Qwen3-8B,predicted,structured+think,ddl,4-shot,value_snap,1,58.6,73.82,68.5,37.0,53.6,45.5
+e006f_full_ds,,deepseek-v4-pro,predicted,structured+nothink,ddl,4-shot,value_snap,1,59.35,75.15,68.74,40.5,57.8,49.8
+e006_structured_fair_ds,,deepseek-v4-pro,predicted,structured+nothink,ddl,4-shot,value_snap,1,62.59,79.59,69.39,48.3,70.0,56.7
+rose_paper_headline,"Rose-SQL PAPER (Qwen3-8B, unreproduced)",Qwen3-8B,predicted,rolestate+think,ddl,rolestate+transition,n/a,1,,,72.73,,,
+planir_b_gold,PlanIR-SFT IR (gold-H),Qwen3-8B-sft,gold,structured+nothink,ddl,4-shot,value_snap,1,63.76,69.24,66.17,33.2,39.8,34.8
+e043_eval_gold,e043 cascade-recovery (gold-H),Qwen3-8B-star,gold,structured+think,ddl,4-shot,value_snap,1,64.42,76.06,71.49,32.2,49.1,41.0
+star_apthink_gold,think-STaR-SFT (gold-H),Qwen3-8B-star,gold,structured+think,ddl,4-shot,value_snap,1,65.59,75.56,71.82,32.2,46.9,39.8
+dpo_b0_gold,Same-State DPO (gold-H),Qwen3-8B-sft,gold,structured+nothink,ddl,4-shot,value_snap,1,69.16,75.39,72.32,39.1,49.1,43.1
+e017_goldH_eval,e017 gold-H,Qwen3-8B,gold,structured+think,ddl,4-shot,value_snap,1,65.25,76.97,72.32,33.6,49.1,41.9
+b0_goldH_eval,B0 SQL-only SFT (gold-H),Qwen3-8B-sft,gold,structured+nothink,ddl,4-shot,value_snap,1,70.24,76.31,73.4,41.7,51.4,45.5
+b1_goldH_eval,B1 pred-H SFT (gold-H),Qwen3-8B-sft,gold,structured+nothink,ddl,4-shot,value_snap,1,71.24,76.14,73.65,45.5,51.9,47.6

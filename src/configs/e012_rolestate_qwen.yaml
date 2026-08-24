@@ -1,0 +1,16 @@
+# Rose-SQL Component 1: Role-State (role-based schema linking + 10-dim blueprint-first).
+# Only variable vs e005: rolestate on (own SYSTEM+demos). value_snap kept (harmless).
+# Paper ablation checkpoint: base 61.68 -> +Role-State 65.37. Gate: QM-TS clearly > e005 0.6151,
+# aiming toward ~0.65. Targets the 42% of fails with a structural Role-State diff.
+run_name: e012_rolestate_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+rolestate: true
+value_snap: true
+structured_demos: false
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

@@ -1,0 +1,18 @@
+# e049: MULTI-TURN-SPECIFIC edit mode (user: base has no multi-turn design point). component_edit =
+# SYSTEM_V2 explicit EDIT vocabulary (where +=/-=/~=, select=, order_by=...) that TRANSFORMS the prior
+# SQL via DECISION:inherit -> inherited clauses preserved BY CONSTRUCTION (attacks the 49% inheritance-
+# drop). Only ever tested no-think (e008 series, weak); this is edit-mode + THINK (untested). Only new
+# variable vs e017: component_edit on.
+run_name: e049_editmode
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+component_edit: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

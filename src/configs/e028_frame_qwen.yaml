@@ -1,0 +1,19 @@
+# e028b = Query-Frame generation (unified IR: generation/detection/repair share one representation).
+# 模型输入 vs e017/e019 唯一差异: 输出格式从 5 标签 plan 升级为完整语义帧(ENTITY/SCOPE/NEED/
+# CONDITIONS 带 source 证据标签/INHERIT/ORDER-GROUP), few-shot 同 3 个玩具对话重渲染为帧。
+# think / schema / 历史 / snap / n_workers 全同 e019。对照组 = e019(同 16 并发)0.6475。
+# 依据(e028a 零API): 错误 74% 是 1-2 槽 diff; 多加谓词文本支持率 25% vs 正确 58%(gap 34pp)
+# -> source 标签直击"过度约束"主导错误方向; SCOPE/INHERIT 显式化继承决策。
+# 预注册门: QM-TS > 0.6475 + 0.5pp = 0.6525 -> 采纳为新生成端; < 0.6475 - 0.5pp -> FAIL 回退。
+run_name: e028_frame_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: frame
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

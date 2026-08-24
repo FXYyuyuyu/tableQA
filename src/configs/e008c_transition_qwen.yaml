@@ -1,0 +1,16 @@
+# e008c': train GOLD transition-pattern retrieval, stacked on e005 (structured+demos+snap).
+# The only untested lever that injects EXTERNAL CORRECT info (train gold transitions) rather than
+# re-encoding the model's own prediction. Only variable vs e005: transition_k 0->2.
+# Gate: QM-TS > e005 0.6151 + 1pp (clear the noise floor). This is the Rose-SQL-style mechanism.
+run_name: e008c_transition_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+transition_k: 2
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

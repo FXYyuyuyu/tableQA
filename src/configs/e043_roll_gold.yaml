@@ -1,0 +1,15 @@
+run_name: e043_roll_gold
+dataset: sparc
+split: train
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+history_source: gold
+max_dialogs: 3034
+out_root: src/runs
+n_workers: 16

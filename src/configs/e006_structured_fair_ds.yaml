@@ -1,0 +1,16 @@
+# e006: FAIR comparison on the strong model — structured + demos + snap (same stack as e004)
+# vs coe_wrap+H2 (its strongest config) on the same first-60 dialogs.
+# e002's zero-shot structured was an unfair read; this closes the few-shot/snap gap.
+# Gate: QM-TS >= 0.687 - 1pp (coe+H2 same-60). Fail -> structured positioned as small-model method.
+run_name: e006_structured_fair_ds
+dataset: sparc
+model: deepseek-v4-pro
+base_url: https://api.deepseek.com
+api_key_env: DEEPSEEK_API_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+proj_conv: false
+max_dialogs: 60
+max_tokens: 2000
+out_root: src/runs

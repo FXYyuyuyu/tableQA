@@ -1,0 +1,15 @@
+# e041 think-STaR eval: bare-base + STaR LoRA merged, served on 8019. Prompt EXACTLY matches e017
+# (structured + demos + value_snap + think, NO multiplicity_rule) so the comparison to training-free
+# 65.09 is clean. --history_source {gold|predicted} switches the口径 at eval time.
+run_name: star_eval
+dataset: sparc
+model: Qwen3-8B-star
+base_url: http://localhost:8019/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

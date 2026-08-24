@@ -1,0 +1,16 @@
+# e023 = second LOCAL small model (deepseek-coder-7b-instruct-v1.5, 同量级 7B, 不违反"不换强基座")
+# 目的: 用户 Q — 在 65.67 基础上加双模型候选是否有大提升? 先拿到 B 模型全量 traces,
+# 再零成本算 e017×ds7b 互补矩阵 + 分歧区形状 + 确定性路由(执行证据)净值。
+# 栈 = e005 结构化(无 think — 非 thinking 模型): structured + demos + snap。
+# 注意: v1.5 上下文仅 4096, max_tokens 压到 800(结构化输出很短); 超长 prompt 会失败, 跑完统计。
+run_name: e023_ds7b_dev
+dataset: sparc
+model: deepseek-coder-7b
+base_url: http://localhost:8018/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+max_tokens: 800
+out_root: src/runs
+n_workers: 16

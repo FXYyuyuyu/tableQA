@@ -1,0 +1,15 @@
+# Ablation (用户 Q3, 修正): 结构化 plan 是否必要? 只去掉 structured 格式, 保留 think+few-shot+snap。
+# 对照 e017(think + structured plan + demos + snap)。
+# 模型输入 vs e017 唯一差异: 输出格式(结构化 plan -> 纯 SQL)+ few-shot 由结构化改为"问题->SQL"纯形式。
+# think 解码 / schema / 历史 / value_snap / few-shot 数量 均同 e017。
+run_name: e018_plain_think_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: plain
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs

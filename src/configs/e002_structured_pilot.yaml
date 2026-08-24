@@ -1,0 +1,12 @@
+# e002 pilot: structured single-pass generation (own format) vs coe_wrap+H2, on the SAME 60 dialogs.
+# Gate: QM-TS(structured, 60) >= QM-TS(coe_wrap+H2, same 60) - noise floor (~1pp). Pass -> full run.
+run_name: e002_structured_pilot
+dataset: sparc
+model: deepseek-v4-pro
+base_url: https://api.deepseek.com
+api_key_env: DEEPSEEK_API_KEY
+prompt_mode: structured
+proj_conv: false           # projection convention is baked into the structured SYSTEM prompt
+max_dialogs: 60
+max_tokens: 2000
+out_root: src/runs

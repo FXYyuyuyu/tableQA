@@ -1,0 +1,19 @@
+# Rose-SQL B: embedding (bge) semantic retrieval, replacing C2's token-overlap ranking.
+# Only variable vs e014: transition_embed on (cosine over bge vectors) — the paper's Sim.
+# Stack: structured+demos+snap + iso filter + reasoning traces + embedding Sim. Paper checkpoint 70.00.
+# 模型输入 vs e014 唯一差异: 注入的 2 个 gold 转移由 bge 语义相似度选出(而非词重叠),再经同构过滤。
+run_name: e016_ctxembed_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+transition_k: 2
+transition_iso: true
+transition_reasoning: true
+transition_embed: true
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

@@ -1,0 +1,18 @@
+# e030 = R1/R2 修复在线化: 修复在 commit 前施加 -> 修好的轮进入 predicted history,
+# 下游轮在正确前提上生成(级联系数 2.75x = post-hoc 从未收割的下游解锁增益)。
+# 模型输入 = e019 完全相同; 唯一差异 = 生成后处理时点(在线 vs 事后)。
+# 对照(同 16 并发): e019+R1R2 post-hoc = 65.25; e019+R1R2R3 = 待算。
+# 预注册门: e030+R3 > 对照 e019 栈 + 0.3pp -> 在线化采纳为默认。
+run_name: e030_online_repair
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+online_repair: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

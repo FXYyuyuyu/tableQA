@@ -1,0 +1,16 @@
+run_name: e042_layerA
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+transition_k: 5
+transition_iso: true
+transition_reasoning: true
+transition_embed: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 32

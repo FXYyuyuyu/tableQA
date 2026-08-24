@@ -1,0 +1,13 @@
+# e001 M0 plumbing parity: own pipeline + legacy coe_wrap prompts must reproduce the measured
+# baseline (SParC TS QM 66.4 / IM 44.5, ±0.5pp). Validates runner/traces/eval, NOT a new method.
+run_name: e001_m0_parity
+dataset: sparc
+model: deepseek-v4-pro
+base_url: https://api.deepseek.com
+api_key_env: DEEPSEEK_API_KEY
+prompt_mode: coe_wrap
+proj_conv: false
+max_dialogs: 0
+# reuse the cached few-shot block (incl. LLM-generated edit reasons) from the H2 run
+reuse_shots_from: log/sparc/deepseek-v4-pro__seed_42__eot_pf__content_3__db_4__shot_per_db_4__coe__projconv
+out_root: src/runs

@@ -1,0 +1,13 @@
+# e003: structured + deterministic value-snap on Qwen3-8B, SAME 60 dialogs as e002q_structured_qwen.
+# Isolates the snap backstop's contribution (zero extra API). Gate: net QM-TS >= +0.3pp, breakage ~0.
+run_name: e003_snap_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+proj_conv: false
+value_snap: true
+max_dialogs: 60
+max_tokens: 2000
+out_root: src/runs

@@ -1,0 +1,54 @@
+digraph fig11 {
+  rankdir=TB; bgcolor="white";
+  graph [fontname="Noto Sans CJK SC", nodesep=0.2, ranksep=0.18];
+  node  [fontname="Noto Sans CJK SC", shape=plaintext, fontsize=11];
+  edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#555555"];
+
+  db [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+    <TR><TD COLSPAN="7" BGCOLOR="#dbe5f1"><B>数据库 concert_singer &#183; 表 singer</B></TD></TR>
+    <TR>
+      <TD BGCOLOR="#f2f2f2">Singer_ID</TD><TD BGCOLOR="#f2f2f2">Name</TD>
+      <TD BGCOLOR="#f2f2f2">Country</TD><TD BGCOLOR="#f2f2f2">Song_Name</TD>
+      <TD BGCOLOR="#f2f2f2">Song_release_year</TD><TD BGCOLOR="#f2f2f2">Age</TD>
+      <TD BGCOLOR="#f2f2f2">Is_male</TD>
+    </TR>
+    <TR><TD>1</TD><TD>Joe Sharp</TD><TD>Netherlands</TD><TD>You</TD><TD>1992</TD><TD>52</TD><TD>F</TD></TR>
+    <TR><TD>2</TD><TD>Timbaland</TD><TD>United States</TD><TD>Dangerous</TD><TD>2008</TD><TD>32</TD><TD>T</TD></TR>
+    <TR><TD>3</TD><TD>Justin Brown</TD><TD>France</TD><TD>Hey Oh</TD><TD>2013</TD><TD>29</TD><TD>T</TD></TR>
+    <TR><TD COLSPAN="7"><FONT POINT-SIZE="9">…（另有 stadium、concert、singer_in_concert 共 4 张表）</FONT></TD></TR>
+   </TABLE>>];
+
+  dlg [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD COLSPAN="3" BGCOLOR="#dbe5f1"><B>多轮交互过程</B></TD></TR>
+    <TR><TD BGCOLOR="#f2f2f2"><B>轮次</B></TD><TD BGCOLOR="#f2f2f2"><B>用户问题</B></TD><TD BGCOLOR="#f2f2f2"><B>系统推导的可执行查询</B></TD></TR>
+    <TR>
+      <TD>第 1 轮</TD>
+      <TD ALIGN="LEFT">Show names of all singers.<BR/><FONT POINT-SIZE="9" COLOR="#666666">列出所有歌手的姓名。</FONT></TD>
+      <TD ALIGN="LEFT"><FONT FACE="Noto Sans Mono CJK SC" POINT-SIZE="10">SELECT name FROM singer</FONT></TD>
+    </TR>
+    <TR>
+      <TD>第 2 轮</TD>
+      <TD ALIGN="LEFT">For each of <FONT COLOR="#c00000"><B>them</B></FONT>, also show country and age.<BR/><FONT POINT-SIZE="9" COLOR="#666666">对<FONT COLOR="#c00000">他们当中每一位</FONT>，再给出国籍与年龄。</FONT></TD>
+      <TD ALIGN="LEFT"><FONT FACE="Noto Sans Mono CJK SC" POINT-SIZE="10">SELECT name, country, age<BR ALIGN="LEFT"/>FROM singer</FONT><BR ALIGN="LEFT"/></TD>
+    </TR>
+    <TR>
+      <TD>第 3 轮</TD>
+      <TD ALIGN="LEFT">List <FONT COLOR="#c00000"><B>the results</B></FONT> in descending order of <FONT COLOR="#c00000"><B>their</B></FONT> age.<BR/><FONT POINT-SIZE="9" COLOR="#666666">把<FONT COLOR="#c00000">结果</FONT>按年龄降序排列。</FONT></TD>
+      <TD ALIGN="LEFT"><FONT FACE="Noto Sans Mono CJK SC" POINT-SIZE="10">SELECT name, country, age<BR ALIGN="LEFT"/>FROM singer<BR ALIGN="LEFT"/>ORDER BY age DESC</FONT><BR ALIGN="LEFT"/></TD>
+    </TR>
+   </TABLE>>];
+
+  note [label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f3">
+    <TR><TD ALIGN="LEFT"><B>多轮特有的三类困难</B></TD></TR>
+    <TR><TD ALIGN="LEFT">① <B>指代与省略</B>：them / the results / their 只能由历史轮补全</TD></TR>
+    <TR><TD ALIGN="LEFT">② <B>意图状态演化</B>：第 3 轮继承第 2 轮的投影（name, country, age）并追加排序</TD></TR>
+    <TR><TD ALIGN="LEFT">③ <B>误差级联</B>：若第 2 轮把投影误解为 <FONT FACE="Noto Sans Mono CJK SC" POINT-SIZE="9">SELECT *</FONT>，<BR ALIGN="LEFT"/>
+        该误解将被第 3 轮继承，且整段对话内部仍自洽<BR ALIGN="LEFT"/></TD></TR>
+   </TABLE>>];
+
+  db -> dlg [style=invis];
+  dlg -> note [style=invis];
+}

@@ -1,0 +1,73 @@
+{
+  "lora_optim": {
+    "base_model": "/data/fxy/models/qwen3-8b",
+    "quantization": "4-bit nf4 (train) / bf16-stream (RAM-constrained)",
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": "all-linear",
+    "trainable_params": "43,646,976 (0.53%)",
+    "lr": 0.0001,
+    "lr_scheduler": "cosine",
+    "warmup_ratio": 0.03,
+    "per_device_batch": 1,
+    "grad_accum": 32,
+    "effective_batch": 32,
+    "epochs": 2,
+    "loss": "completion-only (prompt masked to -100)"
+  },
+  "corpora": {
+    "SQL_only_SFT_B0": {
+      "n_examples": 9025,
+      "measured": 2000,
+      "full_seq_tokens": {
+        "p50": 1846,
+        "p90": 2354,
+        "max": 3353
+      },
+      "trunc_rate@3072": 0.044,
+      "trunc_rate@4096": 0.0
+    },
+    "predicted_history_SFT_B1": {
+      "n_examples": 9025,
+      "measured": 2000,
+      "full_seq_tokens": {
+        "p50": 1908,
+        "p90": 2442,
+        "max": 5379
+      },
+      "trunc_rate@3072": 0.048,
+      "trunc_rate@4096": 0.002
+    },
+    "think_predhist_SFT_APTHINK": {
+      "n_examples": 2427,
+      "measured": 2000,
+      "full_seq_tokens": {
+        "p50": 2250,
+        "p90": 3270,
+        "max": 7480
+      },
+      "trunc_rate@3072": 0.127,
+      "trunc_rate@4096": 0.018
+    },
+    "cascade_recovery_e043": {
+      "n_examples": 4302,
+      "measured": 2000,
+      "full_seq_tokens": {
+        "p50": 2400,
+        "p90": 3218,
+        "max": 6073
+      },
+      "trunc_rate@3072": 0.122,
+      "trunc_rate@4096": 0.009
+    }
+  },
+  "db_split": {
+    "train_dialogs": 3034,
+    "dev_dialogs": 422,
+    "train_dbs": 140,
+    "dev_dbs": 20,
+    "db_overlap": [],
+    "cross_db": true
+  }
+}

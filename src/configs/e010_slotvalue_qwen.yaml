@@ -1,0 +1,17 @@
+# e010 (L1): execution-grounded value-domain slot repair, stacked on the e005 best primary.
+# Only variable vs e005: slot_value on. PROTOCOL frozen. Conservative (switches only when
+# out-of-domain value fix turns empty/error -> non-empty). Cannot backfire on correct queries.
+# Gate: QM-TS >= e005 0.6151 (must not regress) AND >0 net switches that help.
+run_name: e010_slotvalue_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+slot_value: true
+history_mode: response
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

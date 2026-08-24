@@ -1,0 +1,16 @@
+# NL-only history ablation: prior turns = questions ONLY (no SQL/reasoning in history).
+# history_mode=nl_only collapses pred-H/gold-H into ONE condition (questions are identical either way).
+# Compare vs e017 pred-H 65.09 and gold-H 72.32. Needs 8017 served (RAM-blocked currently).
+run_name: e043_nlonly
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+history_mode: nl_only
+out_root: src/runs
+n_workers: 16

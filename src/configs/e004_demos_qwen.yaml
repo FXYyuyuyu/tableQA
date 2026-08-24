@@ -1,0 +1,15 @@
+# e004: structured + 2 format-demo dialogs (few-shot) on Qwen3-8B, SAME 60 dialogs.
+# e003 taxonomy: proj_only = 39% of Qwen structured fails despite the rule being in SYSTEM ->
+# weak models need EXAMPLES not rules (H5). Gate: QM-TS >= 0.585 (+2pp) AND proj_only fails -30%.
+run_name: e004_demos_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+proj_conv: false
+max_dialogs: 60
+max_tokens: 2000
+out_root: src/runs

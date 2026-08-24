@@ -1,0 +1,18 @@
+# e029 = M-Schema (XiYan-SQL) schema representation on the best stack.
+# 模型输入 vs e019 唯一差异: schema 表示 DDL+3行内容 -> M-Schema(每列 (名:类型,主键,NL列描述,
+# 3示例值) 元组 + 集中外键列表)。新增信息 = tables.json 的自然语言列名(DDL 从未携带)+
+# 每列示例值(vs 按问题打分的 3 整行)。think/demos/snap/结构化输出/16并发 全同 e019。
+# 预注册门: QM-TS > 0.6525 采纳(之后叠 R1R2R3 冲 66+); < 0.6425 FAIL 回退。
+run_name: e029_mschema_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+schema_mode: mschema
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

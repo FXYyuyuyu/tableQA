@@ -1,0 +1,13 @@
+# e002b control: legacy CoE prompt on Qwen3-8B (local vllm), SAME 60 dialogs, wall-clock timed.
+# The apples-to-apples speed+accuracy baseline for structured-vs-CoE on a small model.
+run_name: e002q_coe_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: coe_wrap
+proj_conv: false
+max_dialogs: 60
+max_tokens: 2000
+reuse_shots_from: log/sparc/deepseek-v4-pro__seed_42__eot_pf__content_3__db_4__shot_per_db_4__coe__projconv
+out_root: src/runs

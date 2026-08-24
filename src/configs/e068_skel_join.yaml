@@ -1,0 +1,16 @@
+# e068: RECONSTRUCTED skeleton (JOIN-default taxonomy, from e053 failure diagnosis: it pushed subqueries
+# where SParC gold uses JOINs) + retrieval (real train examples). Tests if the design fix rescues skeleton.
+run_name: e068_skel_join
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+skeleton: true
+transition_k: 6
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

@@ -1,0 +1,42 @@
+digraph fig34 {
+  rankdir=TB; bgcolor="white";
+  graph [fontname="Noto Sans CJK SC", nodesep=0.3, ranksep=0.4];
+  node  [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled",
+         fillcolor="#dbe5f1", color="#4472c4", margin="0.12,0.07"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=9, color="#404040"];
+
+  pool [label="候选集合 c&#8321; … c&#8342;\n（不同推理模式 / 检索配置 / 历史口径）",
+        fillcolor="#fce4d6", color="#c55a11"];
+
+  subgraph cluster_fix {
+    label="第一阶段：确定性约束修复（不使用模型自评）";
+    fontname="Noto Sans CJK SC"; fontsize=10; color="#548235"; style="rounded"; bgcolor="#f4f9f0";
+    r1 [label="R1 连接路径修复\n依据外键约束与训练集连接支持集\n补全缺失/非法的连接条件"];
+    r2 [label="R2 取值域修复\n依据列的真实取值集合\n对齐字面量大小写、空白与近似形式"];
+    r1 -> r2 [style=invis];
+  }
+
+  exec [label="在真实数据库上执行\n按结果签名（行集合 + 列数）聚类"];
+  vote [label="选择规模最大的一致性簇"];
+  tie  [label="平局 &#8594; 按候选优先序打破\n全部失败或空集 &#8594; 回退主候选",
+        fillcolor="#fff2cc", color="#bf8f00"];
+  out  [label="本轮答案（确定性、无需标注，可直接部署）",
+        fillcolor="#fce4d6", color="#c55a11"];
+
+  pool -> r1 [lhead=cluster_fix];
+  r2 -> exec [ltail=cluster_fix];
+  exec -> vote -> out;
+  vote -> tie [dir=both, style=dashed, color="#bf8f00"];
+
+  bound [shape=plaintext, style="", label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f3">
+    <TR><TD COLSPAN="2"><B>选择机制的能力边界（SParC dev，1203 轮，6 候选）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">最佳单候选</TD><TD ALIGN="RIGHT">65.09%</TD></TR>
+    <TR><TD ALIGN="LEFT">执行一致性选择（实得）</TD><TD ALIGN="RIGHT">67.00%</TD></TR>
+    <TR><TD ALIGN="LEFT">理想选择上界（oracle）</TD><TD ALIGN="RIGHT">80.96%</TD></TR>
+    <TR><TD ALIGN="LEFT" COLSPAN="2"><B>差距 &#8776; 14 个百分点</B>：主候选出错的 420 轮中<BR ALIGN="LEFT"/>
+      54.5% 全池无正确候选；其余轮次中 59.7% 的正确答案<BR ALIGN="LEFT"/>
+      仅由 &#8804;2 个候选给出 &#8594; 多数一致性在结构上选不中<BR ALIGN="LEFT"/></TD></TR>
+   </TABLE>>];
+  out -> bound [style=dashed, color="#c00000", arrowhead=none];
+}

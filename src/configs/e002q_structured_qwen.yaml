@@ -1,0 +1,12 @@
+# e002b: structured generation on Qwen3-8B (local vllm), 60 dialogs, wall-clock timed.
+# Compared head-to-head with e002q_coe_qwen (same model, same 60 dlg) for accuracy AND speed.
+run_name: e002q_structured_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+proj_conv: false
+max_dialogs: 60
+max_tokens: 2000
+out_root: src/runs

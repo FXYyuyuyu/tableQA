@@ -1,0 +1,4 @@
+# run outputs (regenerable): traces / preds / metrics / cached shots
+runs/
+**/__pycache__/
+*.pyc

@@ -1,0 +1,20 @@
+# Rose-SQL C2: isomorphism-checked trajectory retrieval on the e005 base.
+# Fixes e008c' (transition_k=2, NO iso, -1pp TS: cross-DB structure mimicry) by keeping only
+# retrieved train transitions whose PREV-SQL Role-State is isomorphic to the current 'from' state.
+# Only variable vs e005: transition_k 0->2 + transition_iso on. Paper checkpoint: +Trajectories 70.00.
+#
+# 模型输入 vs e005 唯一差异: 当前问题前注入 2 个 GOLD transition 示范(prev SQL + follow-up + correct SQL),
+# 且这些示范经 Role-State 同构过滤(起始结构与当前前轮 SQL 相同)。其余(system/few-shot/schema/历史)同 e005。
+run_name: e013_iso_retrieval_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+transition_k: 2
+transition_iso: true
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs

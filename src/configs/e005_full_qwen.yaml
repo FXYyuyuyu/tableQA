@@ -1,0 +1,15 @@
+# e005: full-dev validation of the e004 stack (structured + demos + snap) on Qwen3-8B.
+# Control = yesterday's Qwen coe+H2 full-dev QM-TS 0.6193 (log/.../Qwen3-8B...__projconv).
+# Gate: full QM-TS >= coe+H2 0.6193 -> structured beats the best CoE config on a small model.
+run_name: e005_full_qwen
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+proj_conv: false
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs
