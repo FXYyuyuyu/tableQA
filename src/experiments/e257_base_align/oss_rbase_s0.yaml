@@ -1,0 +1,15 @@
+run_name: oss_rbase_s0
+# e125 真·无机制基线:仅 Qwen3-8B。plain 提示 + bare 系统提示(无投影约定)、无示例、无值快照、无检索、无结构程式。
+dataset: sparc
+model: gpt-oss-20b
+base_url: http://127.0.0.1:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: plain
+bare: true
+structured_demos: false
+value_snap: false
+think: true
+max_tokens: 4000
+out_root: src/runs
+base_shots: 3
+base_shots_seed: 0

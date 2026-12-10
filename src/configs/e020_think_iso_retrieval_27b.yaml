@@ -1,0 +1,23 @@
+# e020 = COMPOSITION (not selection): e017 think + e014's iso-retrieval transition demos.
+# Justified by P0-a: e014 (retrieval, NO think) uniquely solves 114 turns that e017 (think) gets
+# wrong (46% model-specific errors, oracle 74.56 > SOTA 72.73) -> the two carry different
+# information. Selection is dead (P0-b precheck = G1 déjà vu: +23pp headroom, same shape that
+# harvested 0), so we merge the INPUTS into one generation instead of picking between outputs.
+# 模型输入 vs e017 唯一差异: 每轮注入 2 条同构过滤的 gold 转移示范(带 Target Role-State 行),
+# 即 e014 的 transition_k=2 / iso / reasoning。think 解码 / schema / 历史 / demos / snap 全同 e017。
+run_name: e020_think_iso_retrieval_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+transition_k: 2
+transition_iso: true
+transition_reasoning: true
+max_dialogs: 0
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

@@ -1,0 +1,15 @@
+# 重组池 · 路线 6 —— 不展开推理 + 仅问句历史 + 行重复约定
+# 三轴同时与前五条相反:不推理、不看旧查询、按硬约定直出。错误面与前五条最不重合。
+run_name: r6_nothink_nlonly
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+multiplicity_rule: true
+history_mode: nl_only
+max_tokens: 2000
+out_root: src/runs
+n_workers: 16

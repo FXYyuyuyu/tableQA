@@ -1,0 +1,17 @@
+# 重组池 · 路线 1 —— 标注行程式 + 用词匹配类比 + 自身完整输出作历史
+# (与旧池的主候选相同,作为锚点保留:它是单条最强的一条)
+run_name: r1_labelled_lexical_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+history_mode: response
+transition_k: 6
+transition_embed: false
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

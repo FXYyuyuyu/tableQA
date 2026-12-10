@@ -1,0 +1,14 @@
+# e117b:编辑式生成(8B 版,对应 27B 的 r11)。上一轮 SQL + 当前问句 → 最小修改,不展开推理。
+# 27B 上单路线弱(68.83)但与主家族错误一致率最低(53.3%),e105 选池中 98% 入选 —— 价值在池里。
+# 与已证伪的 e008 状态携带家族不同:这条只给上一轮 SQL 做最小编辑,不携带结构化状态。
+run_name: e117b_edit
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+gen_mode: edit
+max_tokens: 1500
+out_root: src/runs
+n_workers: 16

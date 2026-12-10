@@ -1,0 +1,18 @@
+# e103 第二批 · 路线 8 —— 模式链接前置:第 1 次调用(不展开)只产出表/列/取值;
+# 第 2 次在链接出的子图(+上一轮表 +外键桥接表)上按路线 1 的配置生成
+run_name: r8_schemalink_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+out_root: src/runs
+n_workers: 16
+structured_demos: true
+think: true
+history_mode: response
+transition_k: 6
+transition_embed: false
+gen_mode: link2
+max_tokens: 4000

@@ -1,0 +1,12 @@
+# e103 第二批 · 路线 11 —— 编辑式生成:上一轮 SQL + 当前问句 → 最小修改(不展开推理)
+run_name: r11_edit_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+out_root: src/runs
+n_workers: 16
+gen_mode: edit
+max_tokens: 1500

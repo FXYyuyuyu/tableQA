@@ -129,6 +129,10 @@ def fuzzy_candidates(lit, domain):
     """Unique close value in domain, else None. Containment first, then difflib >= 0.75."""
     if not domain:
         return None
+    if os.environ.get('R2_PREC') == '1':   # e268:拼写高度相似(≥0.85,领先 >0.05)优先于包含匹配(修 'Anguila'→'Ila'、截断成短库值)
+        b = difflib.get_close_matches(lit, list(domain), n=2, cutoff=0.85)
+        if b and (len(b) == 1 or difflib.SequenceMatcher(None, lit, b[0]).ratio() - difflib.SequenceMatcher(None, lit, b[1]).ratio() > 0.05):
+            return b[0]
     contain = [v for v in domain if lit in v or v in lit]
     if len(contain) == 1:
         return contain[0]

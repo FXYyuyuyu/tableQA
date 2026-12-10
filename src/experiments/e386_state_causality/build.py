@@ -1,0 +1,18 @@
+from pathlib import Path
+h=Path(__file__).resolve().parent;p=h.parent/'e385_grounded_state'
+s=(p/'generate.py').read_text();s=s.replace('from grounding import snapshot,render',"sys.path.insert(0,str(H.parent/'e385_grounded_state'))\nfrom grounding import snapshot,render\nfrom variants import render_variant")
+s=s.replace("MODES=['control','example','state','combined']","MODES=['combined_replay','no_hash','wrapper','role_links']\nREFERENCE={x['did']:x for x in map(json.loads,(H.parent/'e385_grounded_state/dialogs_sparc.jsonl').read_text().splitlines())}")
+s=s.replace(" def chat(self,messages,max_tokens=4000,**kwargs):", "  for t in REFERENCE[did]['turns']:\n   a=t['arms']['combined']\n   for r in a['requests']:self.cache[r['prompt_sha256']]=(a['response'],'e385_combined')\n def chat(self,messages,max_tokens=4000,**kwargs):")
+s=s.replace("self.mode in ['example','combined']","True").replace("self.mode in ['state','combined']","True")
+s=s.replace("messages[-1]['content']+=render(self.previous_state)","messages[-1]['content']+=render_variant(self.previous_state,self.mode,R/f'data/sparc/database/{OLD[self.did][\"db\"]}/{OLD[self.did][\"db\"]}.sqlite')")
+s=s.replace("  out=self.call(messages,max_tokens,kwargs,'sql');", "  if self.mode=='combined_replay':raise RuntimeError('Replay prompt mismatch; do not resample')\n  out=self.call(messages,max_tokens,kwargs,'sql');")
+s=s.replace("mode in ['state','combined']","True")
+s=s.replace("for a,b in [('control','state'),('example','combined')]:","for a,b in [('combined_replay',m) for m in MODES[1:]]:")
+s=s.replace("  turns.append(dict(tid=j,arms=arms))", "  expected=REFERENCE[did]['turns'][j]['arms']['combined'];assert arms['combined_replay']['response']==expected['response'] and arms['combined_replay']['committed_sql']==expected['committed_sql']\n  turns.append(dict(tid=j,arms=arms))")
+(h/'generate.py').write_text(s)
+s=(p/'evaluate.py').read_text().replace("MODES=['control','example','state','combined']","MODES=['combined_replay','no_hash','wrapper','role_links']")
+s=s.replace("arm='combined'","arm='role_links'").replace("d['pools']['control_add8']","d['pools']['combined_replay_add8']")
+s=s.replace("[('state','control'),('combined','example'),('example','control'),('combined','state')]","[('no_hash','combined_replay'),('wrapper','combined_replay'),('role_links','combined_replay'),('role_links','no_hash')]")
+s=s.replace("seed=R/'src/experiments/e379_first_joint/candidate_cache.pkl'","seed=R/'src/experiments/e385_grounded_state/candidate_cache.pkl'")
+s=s.replace("R/'src/experiments/e383_baseline_interface/em_cache.pkl'","R/'src/experiments/e385_grounded_state/em_cache.pkl'")
+(h/'evaluate.py').write_text(s)

@@ -1,0 +1,19 @@
+# 重组池 · 路线 4 —— 结构蓝图程式(先定用到哪些结构成分)+ 同型结构类比
+# 离线预演里,这条程式在几乎每个更优组合中都出现,且它单独最弱、独有贡献最大
+run_name: r4_blueprint_iso_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+rolestate: true
+history_mode: response
+transition_k: 2
+transition_iso: true
+transition_reasoning: true
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

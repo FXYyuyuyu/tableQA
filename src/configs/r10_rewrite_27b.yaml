@@ -1,0 +1,15 @@
+# e103 第二批 · 路线 10 —— 问题展开:第 1 次把当前问句用历史展开成自包含问句;
+# 第 2 次走单轮管线(无历史)。单轮管线选第 0 轮最强的配置:不展开 + 标注行 + 行重复约定(第0轮 76.54)
+run_name: r10_rewrite_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+out_root: src/runs
+n_workers: 16
+structured_demos: true
+multiplicity_rule: true
+gen_mode: rewrite
+max_tokens: 2000

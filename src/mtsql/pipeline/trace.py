@@ -58,3 +58,20 @@ class TraceWriter:
         for did in sorted(self._done, key=lambda x: int(x)):
             for t in self._done[did]:
                 yield t
+
+    def assert_complete(self, dialogs, first_turn_only=False):
+        """Fail before scoring if any intended dialogue/turn is absent or misaligned."""
+        expected = {str(i) for i in range(len(dialogs))}
+        missing = sorted(expected - self._done.keys(), key=int)
+        extra = sorted(self._done.keys() - expected, key=int)
+        if missing or extra:
+            raise RuntimeError(f'Incomplete or mismatched generation: missing={missing}, extra={extra}; resume before evaluation')
+        for i, dialog in enumerate(dialogs):
+            turns = self._done[str(i)]
+            questions = dialog['interaction'][:1] if first_turn_only else dialog['interaction']
+            if len(turns) != len(questions) or any(
+                t['turn_id'] != j or t['n_turns'] != len(questions)
+                or t['db_id'] != dialog['database_id'] or t['question'] != q['utterance']
+                for j, (t, q) in enumerate(zip(turns, questions))
+            ):
+                raise RuntimeError(f'Dialogue {i} does not match the intended dataset/turns; refusing evaluation')

@@ -1,0 +1,16 @@
+# 重组池 · 路线 5 —— 历史 = 上一轮查询 + 它在库上真实返回的结果(★新增的一轴)
+# 池内唯一一条上下文里带有"模型之外的证据"的路线:其余路线都只是重读自己写过的文本。
+# 上一轮若查出 0 行 / 列数明显不对,本轮有机会不再顺着错下去。
+run_name: r5_execfeedback
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+history_mode: exec
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

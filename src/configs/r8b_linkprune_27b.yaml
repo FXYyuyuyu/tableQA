@@ -1,0 +1,19 @@
+# e103 第二批 · 路线 8b —— 模式链接前置·只剪枝:与路线 8 相同的链接步与子图(链接表 ∪ 上一轮表 ∪ 外键桥接表),
+# 但不把链接出的列/取值作为提示附给生成步 ⇒ 与 r8 只差"链接提示",与 r1 只差"子图"
+run_name: r8b_linkprune_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+out_root: src/runs
+n_workers: 16
+structured_demos: true
+think: true
+history_mode: response
+transition_k: 6
+transition_embed: false
+gen_mode: link2
+link_hint: false
+max_tokens: 4000

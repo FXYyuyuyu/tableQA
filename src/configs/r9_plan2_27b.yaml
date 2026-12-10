@@ -1,0 +1,13 @@
+# e103 第二批 · 路线 9 —— 两步规划→SQL:第 1 次(展开推理)只写计划不写 SQL;第 2 次(不展开)只看库结构+计划写 SQL
+run_name: r9_plan2_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+out_root: src/runs
+n_workers: 16
+think: true
+gen_mode: plan2
+max_tokens: 4000

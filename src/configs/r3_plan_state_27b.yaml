@@ -1,0 +1,17 @@
+# 重组池 · 路线 3 —— 查询计划分解程式 + 状态块历史
+# 两轴同时换:程式(先拆成实体/关系/操作再合并)+ 历史(压缩成状态块,而非原样带回全文)
+# 注意:状态块历史与类比示例在实现上互斥,故本路线不注入示例
+run_name: r3_plan_state_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+query_plan: true
+history_mode: state
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

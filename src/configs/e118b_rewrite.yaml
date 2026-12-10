@@ -1,0 +1,18 @@
+# e118:机制多样性批次 —— 与主路线**只差解题程式/条件信息**,示例与模型保持一致(隔离单一轴)。
+# 评价口径见 e118 预注册:不看单链分数,只看独有正解、与现役池的结果相同率、oracle 增量。
+run_name: e118b_rewrite
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+transition_k: 6
+transition_iso: false
+transition_embed: false
+gen_mode: rewrite
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

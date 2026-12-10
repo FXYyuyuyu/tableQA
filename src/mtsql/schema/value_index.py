@@ -1,13 +1,17 @@
-"""Deterministic value snapping (e003 backstop): fix a predicted string literal's CASE to the exact
-DB value ('Jetblue Airways' -> 'JetBlue Airways'). The one repair with 100% precision in the audit.
+"""Case-only literal repair grounded in the predicate's uniquely bound column.
 
-Case-only, never padding: the lower->exact map keys preserve trailing spaces, so a clean literal
-'apg' never matches a padded DB value 'APG ' (lower 'apg ') — snapping padding would DISagree with
-the unpadded SParC gold and break EX. Ported faithfully from the legacy dbcontent.snap_literals.
+The historical cross-column map remains available for archived replay only; e383
+found that it could damage already correct literals. The default preserves exact
+values, abstains on ambiguous bindings/matches, and never changes whitespace.
 """
 import os
 import re
 import sqlite3
+
+class _ValueMap(dict):
+    def __init__(self, values, db_path):
+        super().__init__(values)
+        self.db_path = db_path
 
 _MAP_CACHE = {}
 NUM_RE = re.compile(r'-?\d+(\.\d+)?$')
@@ -17,7 +21,7 @@ def build_value_map(db_path, cap_per_col=3000):
     """{lower_value: exact_value} over all columns' distinct non-numeric string values."""
     if db_path in _MAP_CACHE:
         return _MAP_CACHE[db_path]
-    out = {}
+    out = _ValueMap({}, db_path)
     if not os.path.exists(db_path):
         _MAP_CACHE[db_path] = out
         return out
@@ -48,7 +52,7 @@ def build_value_map(db_path, cap_per_col=3000):
     return out
 
 
-def snap_literals(sql, value_map):
+def _legacy_snap_literals(sql, value_map):
     """Replace a string literal with the case-canonical DB value when only the case differs."""
     if not value_map or not sql:
         return sql
@@ -60,3 +64,14 @@ def snap_literals(sql, value_map):
             return f'{quote}{exact}{quote}' if exact and exact != m.group(1) else m.group(0)
         sql = pat.sub(repl, sql)
     return sql
+
+
+def snap_literals(sql, value_map):
+    """Repair case using the predicate's column; legacy mode is for archived replay only."""
+    if os.environ.get('MTSQL_VALUE_SNAP_POLICY', 'scoped') == 'legacy':
+        return _legacy_snap_literals(sql, value_map)
+    path = getattr(value_map, 'db_path', None)
+    if not path or not sql:
+        return sql
+    from mtsql.schema.scoped_values import snap_literals_scoped
+    return snap_literals_scoped(sql, path)

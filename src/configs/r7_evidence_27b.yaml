@@ -1,0 +1,18 @@
+# e103 第二批 · 路线 7 —— 锚定执行反馈:与路线 1 逐字相同的提示,只在历史的每个助手轮末尾附执行结果;
+# 不含任何"丢弃/重写"指令 ⇒ 与路线 1 的唯一差别就是这几行证据(干净消融)
+run_name: r7_evidence_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+out_root: src/runs
+n_workers: 16
+structured_demos: true
+think: true
+history_mode: response
+transition_k: 6
+transition_embed: false
+gen_mode: evid
+max_tokens: 4000

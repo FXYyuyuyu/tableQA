@@ -1,0 +1,17 @@
+# e007: multiplicity convention (2nd convention family, from the TS-fail∧EX-pass audit).
+# FULL dev directly (pilot-only-kills rule). Control = e005 (same stack minus this rule).
+# Gate: QM-TS > e005 0.6151 + 0.5pp AND EX-pass∧TS-fail count drops.
+run_name: e007_mult_qwen_27b
+dataset: sparc
+model: /data/vllm/models/Qwen3.8-27B-AWQ
+base_url: http://localhost:8002/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+multiplicity_rule: true
+proj_conv: false
+max_dialogs: 0
+max_tokens: 2000
+out_root: src/runs
+n_workers: 16

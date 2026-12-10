@@ -1,0 +1,14 @@
+# Audit suggestion 1: Qwen3 THINK mode (long-chain reasoning) on the e005 base.
+# Attacks the 67% interpretation core (wrong column/table) = our real ceiling; only variable vs e005:
+# think on + max_tokens 4000 (thinking is long). Slower (~10x). 模型输入同 e005; 差异=解码启用思考链。
+run_name: e123a_base_think
+dataset: sparc
+model: Qwen3-8B
+base_url: http://127.0.0.1:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+structured_demos: true
+value_snap: true
+think: true
+max_tokens: 4000
+out_root: src/runs

@@ -1,0 +1,1 @@
+r1 stopped after did3 still omitted evidence following the more specific retry. No full results. Appended r1 trajectories archived, original 381 restored byte-for-byte. r2 will mark absent evidence explicitly rather than retry for this optional provenance field; cannot mix r1 new trajectories with r2.

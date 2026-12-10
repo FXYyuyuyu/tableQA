@@ -1,0 +1,14 @@
+# e119a:编辑式 + 展开推理。e117b 的编辑式是**不展开**的(单链 52.54),但它带来最多"有背书的新增正解"(10/16)。
+# 只改一个变量:think=true,保留同一套编辑程式(上一轮 SQL → 最小修改),看单链能否追上主路线而不丢去相关性。
+run_name: e119a_edit_think
+dataset: sparc
+model: Qwen3-8B
+base_url: http://localhost:8017/v1
+api_key_env: DUMMY_KEY
+prompt_mode: structured
+value_snap: true
+think: true
+gen_mode: edit
+max_tokens: 4000
+out_root: src/runs
+n_workers: 16

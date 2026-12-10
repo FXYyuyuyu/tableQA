@@ -6,7 +6,7 @@ lesson: a mechanism significant on one candidate can be completely subsumed by t
 consensus.) Tested on the deployed architecture, toggling only `history_nothink`.
 
 ## Setup
-- Architecture X (= the deployed 70.49 stack): 8 candidates, each an INDEPENDENT causal chain whose
+- Architecture X (= the deployed 70.16 stack): 8 candidates, each an INDEPENDENT causal chain whose
   history is its own previous response; per-turn post-hoc execution-consensus + R1/R2 repair.
   The consensus pick is never fed back into any chain's history.
 - Candidates: retrieval variants `e055(k6) e054(k4) e056(k8) e057(embed) e020(iso)` +
@@ -44,7 +44,7 @@ no-op and its 14 discordant turns are pure API nondeterminism that only dilutes 
   which made EM/EX unrecoverable. Fixed: the script now saves the consensus SQL and every candidate SQL.
 
 ## Transfer caveat (important, unresolved)
-The gain is measured on the API, whose stack scores 68.08 vs the LOCAL stack's 70.49. Cross-checking
+The gain is measured on the API, whose stack scores 68.08 vs the LOCAL stack's 70.16. Cross-checking
 the 47 turns that no-think FIXED on the API against the local decomposition: **74% of them are turns
 the local stack already answers correctly**, and only 2 fall in the local "cascade-addressable" bucket.
 So the +1.25 largely repairs the API system's weakness relative to local, and **must not be assumed to

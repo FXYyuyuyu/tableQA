@@ -14,7 +14,29 @@ import re
 import threading
 from collections import defaultdict
 
-_TLS = threading.local()   # per-thread oracle target_shape for the box-embedding ceiling test (e061)
+_TLS = threading.local()
+import hashlib as _hl
+
+
+def db_part(db, n):
+    """e272:train 库按 md5 分成 n 个互不相交的组。"""
+    return int(_hl.md5((db or '').encode()).hexdigest(), 16) % n
+
+
+_DROP = set()          # e330:示例池剔除集("问句\x1fgold" 规范键;由 runner 按 cfg.demo_drop 载入)
+
+
+def _dk(q, sql):
+    import re as _r
+    return ' '.join((q or '').lower().split()) + '\x1f' + ' '.join(_r.sub(r'([!<>])\s+=', r'\1=', sql or '').lower().split())
+
+
+def keep_db(db):
+    """e272:检索 / 经验来源是否可用 —— 排除当前库(e147),且(若配置 retrieval_partition = g/n)只保留第 g 组的库。"""
+    ex = getattr(_TLS, 'exclude_db', None)
+    if ex and db == ex: return False
+    p = getattr(_TLS, 'partition', None)
+    return not p or db_part(db, p[1]) == p[0]   # per-thread oracle target_shape for the box-embedding ceiling test (e061)
 
 from mtsql.common import REPO_ROOT
 from mtsql.data.loader import load_dialogues
@@ -110,12 +132,61 @@ class TransitionIndex:
         self._first = out
         return out
 
-    def retrieve_first(self, cur_q, k=6, by_op=False, op_bonus=0.25, form_bonus=0.0):
+    def _first_emb(self):
+        """e120: bge 向量索引(训练集首轮问句,与 dev 缓存同一编码口径 ' [SEP] 问句')。缺文件则返回 None。"""
+        if getattr(self, '_femb', None) is not None:
+            return self._femb if self._femb is not False else None
+        import numpy as np
+        p = os.path.join(REPO_ROOT, 'src', 'runs', f'_emb_first_train_{self.dataset}.npy')
+        self._femb = np.load(p) if os.path.exists(p) else False
+        return self._femb if self._femb is not False else None
+
+    def retrieve_first(self, cur_q, k=6, by_op=False, op_bonus=0.25, form_bonus=0.0, embed=False, skel_ref=None):
+        """e264:skel_ref = 本链首轮初版 SQL 时,DAIL-SQL 式两阶段 —— 先按原方式取前 30,再按 gold 骨架与初版骨架的词元 Jaccard 重排(同分保持原名次)。"""
+        if skel_ref and getattr(_TLS, 'first_skel_mode', 'jaccard') == 'role':
+            # e266:Rose-SQL 式 Role-State 同构 —— 原排序前 200 中只留 gold 角色向量 = 初版角色向量者(保持原名次),不足 k 用原名次补齐
+            ref = rs_vector(skel_ref)
+            pool200 = self._retrieve_first0(cur_q, 200, by_op, op_bonus, form_bonus, embed)
+            iso = [e for e in pool200 if ref is not None and rs_vector(e['cur_sql']) == ref]
+            return (iso + [e for e in pool200 if e not in iso])[:k]
+        if skel_ref:
+            pool30 = self.retrieve_first(cur_q, 30, by_op=by_op, op_bonus=op_bonus, form_bonus=form_bonus, embed=embed)
+            ref = set(re.findall(r'[a-z_]+|[<>=!]+|\(|\)|\*', skeletonize(skel_ref).lower()))
+            def sim(e):
+                t = set(re.findall(r'[a-z_]+|[<>=!]+|\(|\)|\*', skeletonize(e['cur_sql']).lower()))
+                return len(ref & t) / max(len(ref | t), 1)
+            order = sorted(range(len(pool30)), key=lambda i: (-sim(pool30[i]), i))
+            return [pool30[i] for i in order[:k]]
+        return self._retrieve_first0(cur_q, k, by_op, op_bonus, form_bonus, embed)
+
+    def _retrieve_first0(self, cur_q, k=6, by_op=False, op_bonus=0.25, form_bonus=0.0, embed=False):
         """rank train FIRST turns by token overlap with the current (self-contained) question.
+
+        e120 修正:原实现**只按词面重叠**排序,忽略调用方的检索器设置 —— 于是"向量检索"通道在首轮
+        退化成与词面通道完全相同的示例(实测 Jaccard 1.000),四个检索通道的首轮输入塌缩成同一条排序的
+        嵌套子集(而追问轮 retrieve() 下向量与词面只重合 0.05)。embed=True 时改用 bge 余弦排序。
         by_op (e072, user's spec): first BUCKET by the question's operation (classify_op), so the
         demos share the query's operation type; falls back to the global pool if the bucket is thin.
         Measured motivation: without bucketing only 63% of top-6 share the query's operation."""
         pool = self.first_turns()
+        excl = getattr(_TLS, 'exclude_db', None) or getattr(_TLS, 'partition', None)   # e147 同库排除 / e272 分组
+        keep = None
+        if excl:
+            fdb = self._db_lists()[1]
+            keep = [i for i in range(len(pool)) if keep_db(fdb[i])]
+        if _DROP:                                              # e330:剔除示例
+            keep = [i for i in (keep if keep is not None else range(len(pool))) if _dk(pool[i]['cur_q'], pool[i]['cur_sql']) not in _DROP]
+            if not excl: fdb = self._db_lists()[1]
+        if embed:
+            V = self._first_emb(); qv = self._qvec(pair_key('', cur_q))
+            if V is not None and qv is not None:
+                import numpy as np
+                sims = V @ np.asarray(qv, dtype='float32')
+                _ks = set(keep) if keep is not None else None
+                order = [i for i in np.argsort(-sims) if _ks is None or i in _ks]
+                return [pool[i] for i in order[:k]]
+        if keep is not None:
+            pool = [pool[i] for i in keep]
         qt = _toks(cur_q)
         if form_bonus:
             # e075: FORM-AWARE ranking. Keeps lexical ranking primary (measured: at bonus<=0.2 the
@@ -159,6 +230,44 @@ class TransitionIndex:
             if len(sub) >= k:
                 pool = sub
         return sorted(pool, key=lambda e: -len(qt & _toks(e['cur_q'])))[:k]
+
+
+    # ---- e147:train 镜像集支持(同库排除 + train 问句向量)----
+    def _db_lists(self):
+        """按建库顺序回放 train 对话,得到每个桶条目 / 首轮条目的数据库 id(并逐条核对问句,确保对齐)。"""
+        if getattr(self, '_dbl', None) is not None:
+            return self._dbl
+        bdb = defaultdict(list); fdb = []
+        for d in load_dialogues(self.dataset, 'train'):
+            turns = d['interaction']; db = d['database_id']
+            fdb.append((db, turns[0]['utterance']))
+            for j in range(1, len(turns)):
+                bdb[classify_op(turns[j]['utterance'])].append((db, turns[j]['utterance']))
+        for op, items in self.buckets.items():
+            assert len(items) == len(bdb[op]) and all(a['cur_q'] == b[1] for a, b in zip(items, bdb[op])), f'桶 {op} 未对齐'
+        ft = self.first_turns()
+        assert len(ft) == len(fdb) and all(a['cur_q'] == b[1] for a, b in zip(ft, fdb)), '首轮池未对齐'
+        self._dbl = ({op: [x[0] for x in v] for op, v in bdb.items()}, [x[0] for x in fdb])
+        return self._dbl
+
+    def _qvec(self, key):
+        """查询向量:先查 dev 缓存;查不到(train 镜像集)则用 train 库里同一 (上一轮问句, 当前问句) 的向量。"""
+        E = self._load_embeddings()
+        if not E:
+            return None
+        if key in E['dev']:
+            return E['dev'][key]
+        if getattr(self, '_trainq', None) is None:
+            import numpy as np
+            m = {}
+            for op, items in self.buckets.items():
+                if op in E['train']:
+                    for e, v in zip(items, E['train'][op]): m[pair_key(e['prev_q'], e['cur_q'])] = v
+            V = self._first_emb()
+            if V is not None:
+                for e, v in zip(self.first_turns(), V): m[pair_key('', e['cur_q'])] = np.asarray(v, dtype='float32')
+            self._trainq = m
+        return self._trainq.get(key)
 
     def _load_embeddings(self):
         """Lazy-load precomputed bge embeddings (B). train per-op .npy + dev {q: vec} json.
@@ -247,15 +356,20 @@ class TransitionIndex:
                 order = shortlist + [i for i in range(len(pool)) if i not in set(shortlist)]
         elif embed:
             E = self._load_embeddings()
-            key = pair_key(prev_q, cur_q)
-            if E and key in E['dev'] and op in E['train']:
+            qv = self._qvec(pair_key(prev_q, cur_q))
+            if E and qv is not None and op in E['train']:
                 import numpy as np
-                sims = E['train'][op] @ E['dev'][key]          # both L2-normalized -> cosine
+                sims = E['train'][op] @ qv                      # both L2-normalized -> cosine
                 order = list(np.argsort(-sims))
         if order is None:
             qt = _toks(cur_q) | _toks(prev_q)                  # token fallback also uses context
             order = sorted(range(len(pool)),
                            key=lambda i: -len(qt & (_toks(pool[i]['cur_q']) | _toks(pool[i]['prev_q']))))
+        excl = getattr(_TLS, 'exclude_db', None) or getattr(_TLS, 'partition', None)   # e147 同库排除 / e272 分组
+        if excl:
+            bdb = self._db_lists()[0].get(op, [])
+            order = [i for i in order if keep_db(bdb[i])]
+        if _DROP: order = [i for i in order if _dk(pool[i]['cur_q'], pool[i]['cur_sql']) not in _DROP]   # e330
         ranked = [pool[i] for i in order]
         if from_rs is not None:
             tgt = list(from_rs)
@@ -384,7 +498,12 @@ def render_demos(examples, with_reasoning=False, derive=False, skeleton=False, s
     if single_turn:            # e065: FIRST turn has no previous turn -> show single-turn Q->SQL demos
         lines = ['Similar gold examples (question -> correct SQL):']
         for i, e in enumerate(examples, 1):
-            lines.append(f'Example {i}:\n  Question: {e["cur_q"]}\n  Correct SQL: {e["cur_sql"]}')
+            if e.get('_prog'):                         # e260:首轮示例附以 gold 为目标反推的六行程式(推理示范)
+                p = e['_prog']
+                lines.append(f'Example {i}:\n  Question: {e["cur_q"]}\n  INTENT: {p["intent"]}\n  OPERATION: {p["operation"]}\n'
+                             f'  COREF: {p["coref"]}\n  LINK: {p["link"]}\n  PROJECTION: {p["projection"]}\n  Correct SQL: {e["cur_sql"]}')
+            else:
+                lines.append(f'Example {i}:\n  Question: {e["cur_q"]}\n  Correct SQL: {e["cur_sql"]}')
         return '\n'.join(lines) + '\n'
     lines = ['Similar gold transition examples (how the SQL changes for this kind of follow-up):']
     for i, e in enumerate(examples, 1):
@@ -401,6 +520,13 @@ def render_demos(examples, with_reasoning=False, derive=False, skeleton=False, s
         if with_reasoning and e.get('rs'):
             active = ', '.join(r for r, on in zip(ROLES, e['rs']) if on) or '(none)'
             blk.append(f'  Target Role-State: {active}')
+        if e.get('_prog'):                             # e246:从正确 SQL 反推的六行程式(推理示范)
+            p = e['_prog']
+            blk += [f'  INTENT: {p["intent"]}', f'  OPERATION: {p["operation"]}', f'  COREF: {p["coref"]}',
+                    f'  LINK: {p["link"]}', f'  PROJECTION: {p["projection"]}']
         blk.append(f'  Correct SQL: {e["cur_sql"]}')
+        if e.get('_lesson'):                           # e224 B1:该 train 轮上系统曾犯的错与教训
+            blk.append(f'  A system once got this follow-up wrong: {e["_lesson"]["mistake"]}')
+            blk.append(f'  Lesson: {e["_lesson"]["lesson"]}')
         lines.append('\n'.join(blk))
     return '\n'.join(lines) + '\n'
