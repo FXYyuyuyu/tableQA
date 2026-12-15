@@ -1,0 +1,842 @@
+{
+ "dialogues": 64,
+ "databases": 41,
+ "turns": 190,
+ "totals": {
+  "native": {
+   "QM": 144,
+   "IM": 34,
+   "coverage": 155,
+   "slot_correct": [
+    132,
+    136,
+    134
+   ],
+   "slot_only_correct": [
+    7,
+    1,
+    7
+   ]
+  },
+  "current_text": {
+   "QM": 143,
+   "IM": 33,
+   "coverage": 155,
+   "slot_correct": [
+    132,
+    135,
+    134
+   ],
+   "slot_only_correct": [
+    5,
+    1,
+    9
+   ]
+  },
+  "current_peer": {
+   "QM": 145,
+   "IM": 34,
+   "coverage": 155,
+   "slot_correct": [
+    132,
+    143,
+    134
+   ],
+   "slot_only_correct": [
+    5,
+    1,
+    6
+   ]
+  },
+  "history_own": {
+   "QM": 144,
+   "IM": 34,
+   "coverage": 155,
+   "slot_correct": [
+    132,
+    136,
+    134
+   ],
+   "slot_only_correct": [
+    7,
+    1,
+    7
+   ]
+  },
+  "history_peer": {
+   "QM": 144,
+   "IM": 34,
+   "coverage": 155,
+   "slot_correct": [
+    132,
+    136,
+    134
+   ],
+   "slot_only_correct": [
+    7,
+    1,
+    7
+   ]
+  },
+  "archive": {
+   "QM": 144,
+   "IM": 35,
+   "coverage": 154,
+   "slot_correct": [
+    129,
+    138,
+    137
+   ],
+   "slot_only_correct": [
+    6,
+    1,
+    8
+   ]
+  },
+  "seven": {
+   "QM": 147,
+   "IM": 37,
+   "coverage": 161
+  }
+ },
+ "pairs": {
+  "native-archive": {
+   "counts": {
+    "IM_win": 1,
+    "IM_loss": 2,
+    "QM_win": 2,
+    "QM_loss": 2,
+    "cover_win": 1,
+    "cover_loss": 0,
+    "P6_win": 1,
+    "P6_loss": 3,
+    "new_cover_submitted": 1
+   },
+   "im_ci": [
+    -6.25,
+    3.125
+   ],
+   "qm_ci": [
+    -2.127659574468085,
+    2.1052631578947367
+   ],
+   "im_sign_p": 1,
+   "flips": [
+    {
+     "did": "34",
+     "db": "college_1",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 1,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "128",
+     "db": "sakila_1",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "241",
+     "db": "local_govt_and_lot",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 3,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "256",
+     "db": "department_store",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "321",
+     "db": "customer_complaints",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    }
+   ]
+  },
+  "current_text-native": {
+   "counts": {
+    "IM_win": 1,
+    "IM_loss": 2,
+    "QM_win": 2,
+    "QM_loss": 3,
+    "cover_win": 0,
+    "cover_loss": 0,
+    "P6_win": 7,
+    "P6_loss": 8,
+    "new_cover_submitted": 0
+   },
+   "im_ci": [
+    -7.8125,
+    3.125
+   ],
+   "qm_ci": [
+    -3.125,
+    2.2349507250015646
+   ],
+   "im_sign_p": 1,
+   "flips": [
+    {
+     "did": "117",
+     "db": "wine_1",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": -1,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "128",
+     "db": "sakila_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": -1,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "236",
+     "db": "tracking_software_problems",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": -1,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "242",
+     "db": "local_govt_and_lot",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 3,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "255",
+     "db": "department_store",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "263",
+     "db": "club_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "294",
+     "db": "browser_web",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "321",
+     "db": "customer_complaints",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "335",
+     "db": "flight_4",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 0
+      },
+      {
+       "turn": 2,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "349",
+     "db": "coffee_shop",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "415",
+     "db": "device",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    }
+   ]
+  },
+  "current_peer-native": {
+   "counts": {
+    "IM_win": 1,
+    "IM_loss": 1,
+    "QM_win": 2,
+    "QM_loss": 1,
+    "cover_win": 0,
+    "cover_loss": 0,
+    "P6_win": 8,
+    "P6_loss": 1,
+    "new_cover_submitted": 0
+   },
+   "im_ci": [
+    -4.6875,
+    4.6875
+   ],
+   "qm_ci": [
+    -1.5625,
+    3.1088082901554404
+   ],
+   "im_sign_p": 1,
+   "flips": [
+    {
+     "did": "117",
+     "db": "wine_1",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": -1,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "294",
+     "db": "browser_web",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "321",
+     "db": "customer_complaints",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "335",
+     "db": "flight_4",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 2,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "349",
+     "db": "coffee_shop",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    }
+   ]
+  },
+  "current_peer-current_text": {
+   "counts": {
+    "IM_win": 1,
+    "IM_loss": 0,
+    "QM_win": 2,
+    "QM_loss": 0,
+    "cover_win": 0,
+    "cover_loss": 0,
+    "P6_win": 8,
+    "P6_loss": 0,
+    "new_cover_submitted": 0
+   },
+   "im_ci": [
+    0.0,
+    4.6875
+   ],
+   "qm_ci": [
+    0.0,
+    2.6455026455026456
+   ],
+   "im_sign_p": 1,
+   "flips": [
+    {
+     "did": "128",
+     "db": "sakila_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "236",
+     "db": "tracking_software_problems",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "242",
+     "db": "local_govt_and_lot",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 3,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "255",
+     "db": "department_store",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "263",
+     "db": "club_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "335",
+     "db": "flight_4",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "349",
+     "db": "coffee_shop",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "415",
+     "db": "device",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    }
+   ]
+  },
+  "history_own-native": {
+   "counts": {
+    "IM_win": 0,
+    "IM_loss": 0,
+    "QM_win": 0,
+    "QM_loss": 0,
+    "cover_win": 0,
+    "cover_loss": 0,
+    "P6_win": 0,
+    "P6_loss": 0,
+    "new_cover_submitted": 0
+   },
+   "im_ci": [
+    0.0,
+    0.0
+   ],
+   "qm_ci": [
+    0.0,
+    0.0
+   ],
+   "im_sign_p": 1,
+   "flips": []
+  },
+  "history_peer-native": {
+   "counts": {
+    "IM_win": 0,
+    "IM_loss": 0,
+    "QM_win": 0,
+    "QM_loss": 0,
+    "cover_win": 0,
+    "cover_loss": 0,
+    "P6_win": 0,
+    "P6_loss": 0,
+    "new_cover_submitted": 0
+   },
+   "im_ci": [
+    0.0,
+    0.0
+   ],
+   "qm_ci": [
+    0.0,
+    0.0
+   ],
+   "im_sign_p": 1,
+   "flips": []
+  },
+  "history_peer-history_own": {
+   "counts": {
+    "IM_win": 0,
+    "IM_loss": 0,
+    "QM_win": 0,
+    "QM_loss": 0,
+    "cover_win": 0,
+    "cover_loss": 0,
+    "P6_win": 0,
+    "P6_loss": 0,
+    "new_cover_submitted": 0
+   },
+   "im_ci": [
+    0.0,
+    0.0
+   ],
+   "qm_ci": [
+    0.0,
+    0.0
+   ],
+   "im_sign_p": 1,
+   "flips": []
+  }
+ },
+ "messages": {
+  "current": {
+   "fired": 48,
+   "scope_unknown": 5,
+   "component_win": 1,
+   "component_loss": 0,
+   "P6_win": 6,
+   "P6_loss": 0,
+   "QM_win": 2,
+   "QM_loss": 0,
+   "supported_win": 1,
+   "supported_loss": 0
+  },
+  "history": {}
+ },
+ "kinds": {
+  "current/display": {
+   "fired": 21,
+   "scope_unknown": 2,
+   "component_win": 1,
+   "component_loss": 0,
+   "P6_win": 3,
+   "P6_loss": 0,
+   "QM_win": 1,
+   "QM_loss": 0,
+   "supported_win": 1,
+   "supported_loss": 0
+  },
+  "current/value": {
+   "fired": 24,
+   "scope_unknown": 1,
+   "component_win": 0,
+   "component_loss": 0,
+   "P6_win": 2,
+   "P6_loss": 0,
+   "QM_win": 1,
+   "QM_loss": 0,
+   "supported_win": 0,
+   "supported_loss": 0
+  },
+  "current/operation": {
+   "fired": 3,
+   "scope_unknown": 2,
+   "component_win": 0,
+   "component_loss": 0,
+   "P6_win": 1,
+   "P6_loss": 0,
+   "QM_win": 0,
+   "QM_loss": 0,
+   "supported_win": 0,
+   "supported_loss": 0
+  }
+ },
+ "sources": {
+  "current": {
+   "P7": 44,
+   "P1": 4
+  }
+ },
+ "addressability": {
+  "current": {
+   "dialogues": 31,
+   "could_reach_first_error": 11,
+   "too_late": 1
+  },
+  "history": {
+   "dialogues": 0,
+   "could_reach_first_error": 0,
+   "too_late": 0
+  }
+ },
+ "costs": {
+  "native": {
+   "calls": 570,
+   "prompt": 1228169,
+   "completion": 407952
+  },
+  "current_text": {
+   "calls": 570,
+   "prompt": 1236286,
+   "completion": 414500
+  },
+  "current_peer": {
+   "calls": 570,
+   "prompt": 1232591,
+   "completion": 419657
+  },
+  "history_own": {
+   "calls": 570,
+   "prompt": 1228169,
+   "completion": 407952
+  },
+  "history_peer": {
+   "calls": 570,
+   "prompt": 1228169,
+   "completion": 407952
+  }
+ },
+ "diversity": {
+  "native": {
+   "entropy": 37.43203588261143,
+   "valid_rounds": 190,
+   "same_wrong_pairs": 79,
+   "mean_entropy": 0.1970107151716391
+  },
+  "current_text": {
+   "entropy": 36.96993776223813,
+   "valid_rounds": 190,
+   "same_wrong_pairs": 79,
+   "mean_entropy": 0.19457861980125332
+  },
+  "current_peer": {
+   "entropy": 33.49968484831231,
+   "valid_rounds": 190,
+   "same_wrong_pairs": 81,
+   "mean_entropy": 0.17631413078059113
+  },
+  "history_own": {
+   "entropy": 37.43203588261143,
+   "valid_rounds": 190,
+   "same_wrong_pairs": 79,
+   "mean_entropy": 0.1970107151716391
+  },
+  "history_peer": {
+   "entropy": 37.43203588261143,
+   "valid_rounds": 190,
+   "same_wrong_pairs": 79,
+   "mean_entropy": 0.1970107151716391
+  }
+ }
+}

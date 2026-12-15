@@ -1,0 +1,132 @@
+digraph retr_unit {
+  bgcolor="white";
+  graph [fontname="Noto Sans CJK SC"];
+  node  [fontname="Noto Sans CJK SC", shape=plaintext, margin=0];
+
+  fig [label=<
+  <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="14" CELLPADDING="0">
+
+    <!-- ===== 上半:左右对比 ===== -->
+    <TR>
+      <!-- 左:单轮 -->
+      <TD VALIGN="TOP">
+       <TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0" CELLPADDING="0"><TR><TD>
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="9"
+               COLOR="#4472c4" BGCOLOR="#ffffff">
+          <TR><TD BGCOLOR="#dbe5f1" ALIGN="CENTER">
+            <FONT POINT-SIZE="15" COLOR="#1f3864"><B>单轮检索单元</B></FONT><BR/>
+            <FONT POINT-SIZE="11" COLOR="#1f3864">〈问题, 查询〉配对</FONT>
+          </TD></TR>
+          <TR><TD ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#7f7f7f">问题</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11">What are the names of students<BR ALIGN="LEFT"/>in the History department?</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+          <TR><TD ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#7f7f7f">查询</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono">SELECT name FROM student</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono" COLOR="#c55a11">WHERE dept_name = 'History'</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+          <TR><TD BGCOLOR="#f7f7f7" ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#595959">提供:一次问句到查询的映射</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+        </TABLE>
+       </TD></TR>
+       <TR><TD ALIGN="LEFT" VALIGN="TOP" HEIGHT="230"><FONT POINT-SIZE="10" COLOR="#8a8880">
+        &#12288;<BR ALIGN="LEFT"/>
+        单轮配对无法表达"这一轮相对上一轮<BR ALIGN="LEFT"/>
+        改动了什么",而多轮问句<BR ALIGN="LEFT"/>
+        恰恰依赖这一信息。<BR ALIGN="LEFT"/>
+       </FONT></TD></TR></TABLE>
+      </TD>
+
+      <!-- 中:箭头 -->
+      <TD VALIGN="MIDDLE" ALIGN="CENTER">
+        <FONT POINT-SIZE="11" COLOR="#7030a0">由配对</FONT><BR/>
+        <FONT POINT-SIZE="34" COLOR="#7030a0"><B>&#10230;</B></FONT><BR/>
+        <FONT POINT-SIZE="11" COLOR="#7030a0">扩展为四元组</FONT><BR/>
+        <FONT POINT-SIZE="10" COLOR="#8a8880">&#12288;</FONT><BR/>
+        <FONT POINT-SIZE="10" COLOR="#7030a0">显式给出<BR/>两轮之间的<BR/><B>变化关系</B></FONT>
+      </TD>
+
+      <!-- 右:多轮 -->
+      <TD VALIGN="TOP">
+        <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="9"
+               COLOR="#7030a0" BGCOLOR="#ffffff">
+          <TR><TD COLSPAN="2" BGCOLOR="#e4d8f0" ALIGN="CENTER">
+            <FONT POINT-SIZE="15" COLOR="#3b1053"><B>多轮检索单元</B></FONT><BR/>
+            <FONT POINT-SIZE="11" COLOR="#3b1053">相邻两轮四元组〈前轮问题, 前轮查询, 当前问题, 当前查询〉</FONT>
+          </TD></TR>
+
+          <TR><TD ROWSPAN="2" BGCOLOR="#f2f2f2" ALIGN="CENTER" VALIGN="MIDDLE">
+              <FONT POINT-SIZE="11" COLOR="#595959"><B>前轮</B></FONT></TD>
+            <TD ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#7f7f7f">问题</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11">What are the names of students in the History department?</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+          <TR><TD ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#7f7f7f">查询</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono">SELECT name FROM student</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono" COLOR="#c55a11">WHERE dept_name = 'History'</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+
+          <TR><TD COLSPAN="2" BGCOLOR="#fff2cc" ALIGN="CENTER">
+            <FONT POINT-SIZE="13" COLOR="#7f6000"><B>&#8595;&#8195;两轮之间发生的变化&#8195;&#8595;</B></FONT><BR/>
+            <FONT POINT-SIZE="10" COLOR="#7f6000">问句省略主语与已有条件&#12288;&#183;&#12288;查询<B>继承</B>过滤条件并<B>追加</B>排序与截断</FONT>
+          </TD></TR>
+
+          <TR><TD ROWSPAN="2" BGCOLOR="#f2f2f2" ALIGN="CENTER" VALIGN="MIDDLE">
+              <FONT POINT-SIZE="11" COLOR="#595959"><B>本轮</B></FONT></TD>
+            <TD ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#7f7f7f">问题</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11">Which one has the most credits?</FONT>
+            <FONT POINT-SIZE="10" COLOR="#c00000">&#12288;&#8592;&#12288;脱离前一轮无法理解</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+          <TR><TD ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#7f7f7f">查询</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono">SELECT name FROM student</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono" COLOR="#c55a11">WHERE dept_name = 'History'</FONT>
+            <FONT POINT-SIZE="10" COLOR="#c55a11">&#12288;继承自前一轮</FONT><BR ALIGN="LEFT"/>
+            <FONT POINT-SIZE="11" FACE="DejaVu Sans Mono" COLOR="#548235">ORDER BY tot_cred DESC LIMIT 1</FONT>
+            <FONT POINT-SIZE="10" COLOR="#548235">&#12288;本轮新增</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+
+          <TR><TD COLSPAN="2" BGCOLOR="#f7f7f7" ALIGN="LEFT">
+            <FONT POINT-SIZE="10" COLOR="#595959">提供:查询<B>如何随追问改变</B> —— 哪些成分保留、哪些成分新增</FONT><BR ALIGN="LEFT"/>
+          </TD></TR>
+        </TABLE>
+      </TD>
+    </TR>
+
+    <!-- ===== 下半:实验中的检索设置 ===== -->
+    <TR><TD COLSPAN="3">
+      <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8"
+             COLOR="#bfbfbf" BGCOLOR="#fcfcfc">
+        <TR><TD COLSPAN="3" BGCOLOR="#f2f2f2" ALIGN="CENTER">
+          <FONT POINT-SIZE="13" COLOR="#404040"><B>实验中的检索设置</B></FONT></TD></TR>
+        <TR>
+          <TD ALIGN="CENTER"><FONT POINT-SIZE="10" COLOR="#7f7f7f">对话轮次</FONT></TD>
+          <TD ALIGN="CENTER"><FONT POINT-SIZE="10" COLOR="#7f7f7f">检索单元</FONT></TD>
+          <TD ALIGN="CENTER"><FONT POINT-SIZE="10" COLOR="#7f7f7f">注入提示词的字段</FONT></TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT"><FONT POINT-SIZE="11">首轮(无上文)</FONT></TD>
+          <TD ALIGN="LEFT"><FONT POINT-SIZE="11" COLOR="#1f3864">〈问题, 查询〉配对</FONT></TD>
+          <TD ALIGN="LEFT"><FONT POINT-SIZE="10" FACE="DejaVu Sans Mono">Question&#12288;/&#12288;Correct SQL</FONT></TD>
+        </TR>
+        <TR>
+          <TD ALIGN="LEFT"><FONT POINT-SIZE="11">后续轮</FONT></TD>
+          <TD ALIGN="LEFT"><FONT POINT-SIZE="11" COLOR="#3b1053">相邻两轮四元组(转移对)</FONT></TD>
+          <TD ALIGN="LEFT"><FONT POINT-SIZE="10" FACE="DejaVu Sans Mono">Previous question&#12288;/&#12288;Previous SQL&#12288;/&#12288;Follow-up question&#12288;/&#12288;Correct SQL</FONT></TD>
+        </TR>
+        <TR><TD COLSPAN="3" ALIGN="LEFT">
+          <FONT POINT-SIZE="10" COLOR="#7f7f7f">检索匹配依据:前一轮问句与当前轮问句的词元并集&#12288;·&#12288;示例全部取自训练集标注,与测试集数据库无交集</FONT><BR ALIGN="LEFT"/>
+        </TD></TR>
+      </TABLE>
+    </TD></TR>
+
+    <TR><TD COLSPAN="3" ALIGN="LEFT">
+      <FONT POINT-SIZE="9.5" COLOR="#8a8880">示例取自 SParC 训练集数据库 college_2 的一段两轮对话。</FONT>
+    </TD></TR>
+
+  </TABLE>>];
+}

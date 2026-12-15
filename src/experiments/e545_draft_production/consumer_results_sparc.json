@@ -1,0 +1,945 @@
+{
+ "totals": {
+  "no_interface": {
+   "private_correct": 4,
+   "private_rel": 4,
+   "private_ops": 3,
+   "rel_correct": 4,
+   "rel_rel": 4,
+   "rel_ops": 3,
+   "ops_correct": 4,
+   "ops_rel": 4,
+   "ops_ops": 3,
+   "concat_correct": 4,
+   "concat_rel": 4,
+   "concat_ops": 3,
+   "linked_correct": 4,
+   "linked_rel": 4,
+   "linked_ops": 3,
+   "public_correct": 4,
+   "public_rel": 4,
+   "public_ops": 3,
+   "oracle_correct": 4,
+   "oracle_rel": 4,
+   "oracle_ops": 4,
+   "n": 4,
+   "linked_unique": 0,
+   "new_linked": 0,
+   "linked_wins_vs_concat": 0,
+   "linked_loses_vs_concat": 0
+  },
+  "already_correct": {
+   "private_correct": 4,
+   "private_rel": 3,
+   "private_ops": 3,
+   "rel_correct": 4,
+   "rel_rel": 4,
+   "rel_ops": 3,
+   "ops_correct": 4,
+   "ops_rel": 3,
+   "ops_ops": 3,
+   "concat_correct": 4,
+   "concat_rel": 4,
+   "concat_ops": 3,
+   "linked_correct": 4,
+   "linked_rel": 4,
+   "linked_ops": 3,
+   "public_correct": 4,
+   "public_rel": 3,
+   "public_ops": 3,
+   "oracle_correct": 4,
+   "oracle_rel": 4,
+   "oracle_ops": 3,
+   "n": 4,
+   "linked_unique": 0,
+   "new_linked": 0,
+   "linked_wins_vs_concat": 0,
+   "linked_loses_vs_concat": 0
+  },
+  "complement": {
+   "private_correct": 0,
+   "private_rel": 0,
+   "private_ops": 0,
+   "rel_correct": 0,
+   "rel_rel": 0,
+   "rel_ops": 0,
+   "ops_correct": 0,
+   "ops_rel": 0,
+   "ops_ops": 0,
+   "concat_correct": 0,
+   "concat_rel": 0,
+   "concat_ops": 0,
+   "linked_correct": 0,
+   "linked_rel": 0,
+   "linked_ops": 0,
+   "public_correct": 0,
+   "public_rel": 0,
+   "public_ops": 0,
+   "oracle_correct": 0,
+   "oracle_rel": 0,
+   "oracle_ops": 0,
+   "n": 1,
+   "linked_unique": 0,
+   "new_linked": 0,
+   "linked_wins_vs_concat": 0,
+   "linked_loses_vs_concat": 0
+  }
+ },
+ "rows": [
+  {
+   "case": {
+    "did": "387",
+    "tid": 2,
+    "db": "tracking_grants_for_research",
+    "q": "What are the response received dates for the documents described as 'Regular' or granted with more than 100?",
+    "bucket": "no_interface",
+    "compatible": false,
+    "key_verified": false,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "Documents",
+     "keys": [
+      "Documents.response_received_date"
+     ],
+     "from": "Documents JOIN Document_Types ON Documents.document_type_code = Document_Types.document_type_code LEFT JOIN Grants ON Documents.grant_id = Grants.grant_id",
+     "where": "(Document_Types.document_description = 'Regular' OR Grants.grant_amount > 100)",
+     "change": "KEEP"
+    },
+    "operation": {
+     "object": "Documents",
+     "select": "Documents.response_received_date",
+     "group": "",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "REPLACE"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 929,
+     "prompt_tokens": 2455,
+     "total_tokens": 3384,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 613,
+     "prompt_tokens": 2564,
+     "total_tokens": 3177,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 1102,
+     "prompt_tokens": 2522,
+     "total_tokens": 3624,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 1377,
+     "prompt_tokens": 2605,
+     "total_tokens": 3982,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 929,
+     "prompt_tokens": 2455,
+     "total_tokens": 3384,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 614,
+     "prompt_tokens": 2640,
+     "total_tokens": 3254,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 576,
+     "prompt_tokens": 2622,
+     "total_tokens": 3198,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "63",
+    "tid": 0,
+    "db": "hr_1",
+    "q": "What is all the information about all the departments?",
+    "bucket": "no_interface",
+    "compatible": false,
+    "key_verified": false,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "base table",
+     "keys": [
+      "table.column"
+     ],
+     "from": "departments",
+     "where": "",
+     "change": "KEEP"
+    },
+    "operation": {
+     "object": "base table",
+     "select": "projection list",
+     "group": "group keys or empty",
+     "having": "group condition or empty",
+     "order": "order expressions or empty",
+     "limit": "integer or empty",
+     "change": "UNKNOWN"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 231,
+     "prompt_tokens": 1627,
+     "total_tokens": 1858,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 234,
+     "prompt_tokens": 1686,
+     "total_tokens": 1920,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 268,
+     "prompt_tokens": 1711,
+     "total_tokens": 1979,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 239,
+     "prompt_tokens": 1744,
+     "total_tokens": 1983,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 231,
+     "prompt_tokens": 1627,
+     "total_tokens": 1858,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 217,
+     "prompt_tokens": 1780,
+     "total_tokens": 1997,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 385,
+     "prompt_tokens": 1745,
+     "total_tokens": 2130,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "325",
+    "tid": 1,
+    "db": "aircraft",
+    "q": "What are their names?",
+    "bucket": "no_interface",
+    "compatible": false,
+    "key_verified": false,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "aircraft",
+     "keys": [
+      "aircraft.Aircraft"
+     ],
+     "from": "aircraft",
+     "where": "",
+     "change": "RESET"
+    },
+    "operation": {
+     "object": "aircraft",
+     "select": "aircraft.aircraft",
+     "group": "",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "KEEP"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 471,
+     "prompt_tokens": 1835,
+     "total_tokens": 2306,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 396,
+     "prompt_tokens": 1897,
+     "total_tokens": 2293,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 387,
+     "prompt_tokens": 1902,
+     "total_tokens": 2289,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 442,
+     "prompt_tokens": 1938,
+     "total_tokens": 2380,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 471,
+     "prompt_tokens": 1835,
+     "total_tokens": 2306,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 276,
+     "prompt_tokens": 1974,
+     "total_tokens": 2250,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 448,
+     "prompt_tokens": 1966,
+     "total_tokens": 2414,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "289",
+    "tid": 3,
+    "db": "network_2",
+    "q": "What is the count under 40 for each gender?",
+    "bucket": "no_interface",
+    "compatible": false,
+    "key_verified": false,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "Person",
+     "keys": [
+      "Person.gender"
+     ],
+     "from": "",
+     "where": "Person.age < 40",
+     "change": "REPLACE"
+    },
+    "operation": {
+     "object": "Person",
+     "select": "gender, COUNT(*)",
+     "group": "gender",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "ADD"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 409,
+     "prompt_tokens": 1066,
+     "total_tokens": 1475,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 416,
+     "prompt_tokens": 1130,
+     "total_tokens": 1546,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 408,
+     "prompt_tokens": 1134,
+     "total_tokens": 1542,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 409,
+     "prompt_tokens": 1172,
+     "total_tokens": 1581,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 409,
+     "prompt_tokens": 1066,
+     "total_tokens": 1475,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 393,
+     "prompt_tokens": 1207,
+     "total_tokens": 1600,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 393,
+     "prompt_tokens": 1197,
+     "total_tokens": 1590,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "289",
+    "tid": 1,
+    "db": "network_2",
+    "q": "How about under?",
+    "bucket": "already_correct",
+    "compatible": true,
+    "key_verified": true,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "Person",
+     "keys": [
+      "Person.name"
+     ],
+     "from": "",
+     "where": "Person.age < 40",
+     "change": "REPLACE"
+    },
+    "operation": {
+     "object": "Person",
+     "select": "COUNT(DISTINCT name)",
+     "group": "",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "REPLACE"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 357,
+     "prompt_tokens": 1028,
+     "total_tokens": 1385,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 447,
+     "prompt_tokens": 1092,
+     "total_tokens": 1539,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 671,
+     "prompt_tokens": 1096,
+     "total_tokens": 1767,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 714,
+     "prompt_tokens": 1134,
+     "total_tokens": 1848,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 592,
+     "prompt_tokens": 1164,
+     "total_tokens": 1756,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 372,
+     "prompt_tokens": 1164,
+     "total_tokens": 1536,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 828,
+     "prompt_tokens": 1157,
+     "total_tokens": 1985,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "69",
+    "tid": 1,
+    "db": "hr_1",
+    "q": "What is all the information for employees who are not a part of those?",
+    "bucket": "already_correct",
+    "compatible": true,
+    "key_verified": true,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "employees",
+     "keys": [
+      "EMPLOYEE_ID"
+     ],
+     "from": "employees",
+     "where": "EMPLOYEE_ID NOT IN (SELECT EMPLOYEE_ID FROM job_history)",
+     "change": "KEEP"
+    },
+    "operation": {
+     "object": "employees",
+     "select": "*",
+     "group": "",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "REPLACE"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 565,
+     "prompt_tokens": 1994,
+     "total_tokens": 2559,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 477,
+     "prompt_tokens": 2067,
+     "total_tokens": 2544,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 402,
+     "prompt_tokens": 2056,
+     "total_tokens": 2458,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 401,
+     "prompt_tokens": 2103,
+     "total_tokens": 2504,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 620,
+     "prompt_tokens": 2134,
+     "total_tokens": 2754,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 563,
+     "prompt_tokens": 2134,
+     "total_tokens": 2697,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 670,
+     "prompt_tokens": 2135,
+     "total_tokens": 2805,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "344",
+    "tid": 0,
+    "db": "store_1",
+    "q": "How many tracks are there?",
+    "bucket": "already_correct",
+    "compatible": true,
+    "key_verified": true,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "tracks",
+     "keys": [
+      "tracks.id"
+     ],
+     "from": "",
+     "where": "",
+     "change": "RESET"
+    },
+    "operation": {
+     "object": "tracks",
+     "select": "COUNT(*)",
+     "group": "",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "RESET"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 245,
+     "prompt_tokens": 2421,
+     "total_tokens": 2666,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 193,
+     "prompt_tokens": 2477,
+     "total_tokens": 2670,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 166,
+     "prompt_tokens": 2485,
+     "total_tokens": 2651,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 266,
+     "prompt_tokens": 2515,
+     "total_tokens": 2781,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 220,
+     "prompt_tokens": 2545,
+     "total_tokens": 2765,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 226,
+     "prompt_tokens": 2545,
+     "total_tokens": 2771,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 202,
+     "prompt_tokens": 2540,
+     "total_tokens": 2742,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "325",
+    "tid": 0,
+    "db": "aircraft",
+    "q": "How many aircrafts are there?",
+    "bucket": "already_correct",
+    "compatible": true,
+    "key_verified": true,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": false,
+    "relation": {
+     "object": "aircraft",
+     "keys": [
+      "aircraft.Aircraft_ID"
+     ],
+     "from": "",
+     "where": "",
+     "change": "RESET"
+    },
+    "operation": {
+     "object": "aircraft",
+     "select": "COUNT(*)",
+     "group": "",
+     "having": "",
+     "order": "",
+     "limit": "",
+     "change": "KEEP"
+    }
+   },
+   "ts": {
+    "private": true,
+    "rel": true,
+    "ops": true,
+    "concat": true,
+    "linked": true,
+    "public": true,
+    "oracle": true
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 304,
+     "prompt_tokens": 1550,
+     "total_tokens": 1854,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 277,
+     "prompt_tokens": 1610,
+     "total_tokens": 1887,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 212,
+     "prompt_tokens": 1615,
+     "total_tokens": 1827,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 254,
+     "prompt_tokens": 1649,
+     "total_tokens": 1903,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 275,
+     "prompt_tokens": 1683,
+     "total_tokens": 1958,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 260,
+     "prompt_tokens": 1683,
+     "total_tokens": 1943,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 260,
+     "prompt_tokens": 1679,
+     "total_tokens": 1939,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  },
+  {
+   "case": {
+    "did": "206",
+    "tid": 3,
+    "db": "school_finance",
+    "q": "Among these schools, which schools have one donator with a donation amount above 8.5?",
+    "bucket": "complement",
+    "compatible": true,
+    "key_verified": false,
+    "pool": "homo",
+    "source_slots": [
+     "j1",
+     "j6"
+    ],
+    "original_all_wrong": true,
+    "relation": {
+     "object": "School",
+     "keys": [
+      "School.School_name"
+     ],
+     "from": "School JOIN endowment ON School.School_id = endowment.School_id",
+     "where": "School.School_id IN (SELECT School.School_id FROM School JOIN endowment ON School.School_id = endowment.School_id GROUP BY School.School_id HAVING COUNT(DISTINCT endowment.donator_name) > 1) AND endowment.amount > 8.5",
+     "change": "REPLACE"
+    },
+    "operation": {
+     "object": "School",
+     "select": "School.School_name",
+     "group": "School.School_id",
+     "having": "COUNT(DISTINCT endowment.donator_name) > 1 AND MAX(endowment.amount) > 8.5",
+     "order": "",
+     "limit": "",
+     "change": "REPLACE"
+    }
+   },
+   "ts": {
+    "private": false,
+    "rel": false,
+    "ops": false,
+    "concat": false,
+    "linked": false,
+    "public": false,
+    "oracle": false
+   },
+   "usage": {
+    "private": {
+     "completion_tokens": 2880,
+     "prompt_tokens": 1385,
+     "total_tokens": 4265,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "rel": {
+     "completion_tokens": 1085,
+     "prompt_tokens": 1520,
+     "total_tokens": 2605,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "ops": {
+     "completion_tokens": 2414,
+     "prompt_tokens": 1483,
+     "total_tokens": 3897,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "concat": {
+     "completion_tokens": 1548,
+     "prompt_tokens": 1592,
+     "total_tokens": 3140,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "linked": {
+     "completion_tokens": 2484,
+     "prompt_tokens": 1627,
+     "total_tokens": 4111,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "public": {
+     "completion_tokens": 4000,
+     "prompt_tokens": 1627,
+     "total_tokens": 5627,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    },
+    "oracle": {
+     "completion_tokens": 2440,
+     "prompt_tokens": 1545,
+     "total_tokens": 3985,
+     "completion_tokens_details": null,
+     "prompt_tokens_details": null
+    }
+   }
+  }
+ ]
+}

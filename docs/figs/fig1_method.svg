@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="282" viewBox="0 0 940 282" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">多轮推理框架</title>
+  <desc id="desc">一个冻结模型沿多条路径生成候选。每条链只继承本链预测。选前修复后按原库结果聚合支持票，再以问句与扰动实例选择代表并提交。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#29495c"/></marker>
+    <style>
+      text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#172f3b}
+      .head{font-weight:700;font-size:21px}.row{font-size:17px}.note{font-size:15px;fill:#385568}
+      .flow,.loop{fill:none;stroke:#29495c;stroke-width:1.8;marker-end:url(#arrow)}.loop{stroke-dasharray:5 4}
+    </style>
+  </defs>
+  <rect width="940" height="282" fill="white"/>
+  <g text-anchor="middle">
+    <text x="161" y="25" class="row">本轮问句与原库</text>
+    <path d="M161 33 V51" class="flow"/>
+    <rect x="10" y="54" width="302" height="140" rx="5" fill="#edf4f8" stroke="#648193"/>
+    <text x="161" y="83" class="head">异构候选生成</text>
+    <path d="M27 94 H295" stroke="#b6c7d0"/>
+    <text x="161" y="117" class="row">读取本链保留的历史条件</text>
+    <text x="161" y="146" class="row">按策略使用示例或库内取值</text>
+    <text x="161" y="175" class="note">先规划再生成：No retrieval (Think)</text>
+    <path d="M313 128 H372" class="flow"/>
+    <text x="343" y="111" class="note">候选</text>
+    <rect x="375" y="54" width="300" height="140" rx="5" fill="#edf5f2" stroke="#62816f"/>
+    <text x="525" y="83" class="head">选前修复与执行聚合</text>
+    <path d="M392 94 H658" stroke="#b6c7bf"/>
+    <text x="525" y="117" class="row">修复候选中的局部错误</text>
+    <text x="525" y="146" class="row">按原库执行结果分组</text>
+    <text x="525" y="175" class="row">汇集每组的候选支持票</text>
+    <path d="M676 128 H723" class="flow"/>
+    <rect x="726" y="54" width="200" height="140" rx="5" fill="#f8f5ee" stroke="#938067"/>
+    <text x="826" y="83" class="head">代表选择</text>
+    <path d="M740 94 H912" stroke="#cdc4b5"/>
+    <text x="826" y="117" class="row">依据问句初选代表</text>
+    <text x="826" y="146" class="row">在扰动实例上核验</text>
+    <text x="826" y="175" class="row">提交一条 SQL</text>
+    <path d="M90 194 V224 H231 V196" class="loop"/>
+    <text x="161" y="257" class="note">每条链只继承自己的预测</text>
+  </g>
+</svg>

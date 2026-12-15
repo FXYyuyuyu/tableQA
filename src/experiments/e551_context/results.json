@@ -1,0 +1,712 @@
+{
+  "sparc": {
+    "success": {
+      "six_qm": 895,
+      "six_im": 232,
+      "e548b_qm": 899,
+      "e548b_im": 235,
+      "e551_qm": 897,
+      "e551_im": 233
+    },
+    "counts": {
+      "representatives_1": 53,
+      "prefix_changed": 4,
+      "p7_sql_changed": 64,
+      "submission_changed": 20,
+      "p7_before": 43,
+      "p7_after": 41,
+      "representatives_2": 6,
+      "representatives_0": 37
+    },
+    "usage": {
+      "e548b": {
+        "prompt_tokens": 169452,
+        "completion_tokens": 95046,
+        "stop": 93,
+        "length": 3
+      },
+      "e551": {
+        "prompt_tokens": 173555,
+        "completion_tokens": 83460,
+        "stop": 95,
+        "length": 1
+      }
+    },
+    "im_flips": {
+      "133": -1,
+      "182": -1
+    },
+    "cases": {
+      "57.1": {
+        "db": "pets_1",
+        "question": "How many pets does each of them have?",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "granularity",
+          "projection"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT StuID, COUNT(*) FROM Has_Pet GROUP BY StuID",
+        "new": "SELECT Student.StuID, Student.LName, Student.Fname, COUNT(*) FROM Student JOIN Has_Pet ON Student.StuID = Has_Pet.StuID GROUP BY Student.StuID"
+      },
+      "82.2": {
+        "db": "world_1",
+        "question": "How many of them are there?",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "scope",
+          "operation",
+          "projection"
+        ],
+        "p7": 1,
+        "qm": 0,
+        "old": "SELECT COUNT(*) FROM (SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Dutch')",
+        "new": "SELECT COUNT(*) FROM (SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'English' INTERSECT SELECT T1.Name FROM country AS T1 JOIN countrylanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Dutch')"
+      },
+      "133.1": {
+        "db": "tvshow",
+        "question": "Tell me the cartoons directed by Ben Jones.",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "projection"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT Title FROM Cartoon WHERE Directed_by = 'Ben Jones'",
+        "new": "SELECT * FROM Cartoon WHERE Directed_by = 'Ben Jones'"
+      },
+      "166.2": {
+        "db": "car_1",
+        "question": "Also provide the names of their makers!",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "scope",
+          "projection"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT cars_data.Id, car_names.Model, cars_data.Horsepower, cars_data.MPG, car_makers.Maker FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId JOIN model_list ON car_names.Model = model_list.Model JOIN car_makers ON model_list.Maker = car_makers.Id WHERE cars_data.Year = 1970",
+        "new": "SELECT cars_data.Id, car_names.Model, cars_data.Horsepower, cars_data.MPG, car_makers.Maker FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId JOIN car_makers ON car_names.MakeId = car_makers.Id WHERE cars_data.Year = 1970"
+      },
+      "166.3": {
+        "db": "car_1",
+        "question": "Just show a unique list of all these different makers.",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "scope"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT DISTINCT car_makers.Maker FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId JOIN car_makers",
+        "new": "SELECT DISTINCT car_makers.Maker FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId JOIN car_makers"
+      },
+      "171.2": {
+        "db": "car_1",
+        "question": "What models have they each produced?",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "projection"
+        ],
+        "p7": 1,
+        "qm": 1,
+        "old": "SELECT model_list.Model FROM car_makers JOIN model_list ON car_makers.Id = model_list.Maker",
+        "new": "SELECT car_makers.Id, car_makers.FullName, model_list.Model FROM car_makers JOIN model_list ON car_makers.Id = model_list.Maker"
+      },
+      "171.3": {
+        "db": "car_1",
+        "question": "Count how many modes there are per maker.",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "granularity",
+          "projection"
+        ],
+        "p7": 1,
+        "qm": 0,
+        "old": "SELECT car_makers.Id, COUNT(*) FROM car_makers JOIN model_list ON car_makers.Id = model_list.Maker GROUP BY car_makers.Id",
+        "new": "SELECT car_makers.Id, COUNT(*) FROM car_makers JOIN model_list ON car_makers.Id = model_list.Maker GROUP BY car_makers.Id"
+      },
+      "176.2": {
+        "db": "car_1",
+        "question": "Which ones have at least one?",
+        "six_correct": 2,
+        "contrast": 0,
+        "axes": [
+          "granularity"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT DISTINCT countries.CountryName FROM countries JOIN car_makers ON countries.CountryId = car_makers.Country",
+        "new": "SELECT DISTINCT countries.CountryName FROM countries JOIN car_makers ON countries.CountryId = car_makers.Country"
+      },
+      "176.3": {
+        "db": "car_1",
+        "question": "Also provide the country id!",
+        "six_correct": 2,
+        "contrast": 0,
+        "axes": [
+          "granularity"
+        ],
+        "p7": 1,
+        "qm": 0,
+        "old": "SELECT DISTINCT countries.CountryId, countries.CountryName FROM countries JOIN car_makers ON countries.CountryId = car_makers.Country",
+        "new": "SELECT DISTINCT countries.CountryId, countries.CountryName FROM countries JOIN car_makers ON countries.CountryId = car_makers.Country"
+      },
+      "182.2": {
+        "db": "car_1",
+        "question": "Show me just those produced by the maker with full name American Motor Company!",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "projection"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "select distinct car_makers.FullName, model_list.Model from car_makers join model_list on car_makers.Id = model_list.Maker where car_makers.FullName = 'American Motor Company'",
+        "new": "SELECT model_list.Model FROM car_makers JOIN model_list ON car_makers.Id = model_list.Maker WHERE car_makers.FullName = 'American Motor Company'"
+      },
+      "271.2": {
+        "db": "cre_Doc_Template_Mgt",
+        "question": "Sort them by these counts.",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "granularity",
+          "projection"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT Document_ID FROM Paragraphs GROUP BY Document_ID ORDER BY COUNT(*)",
+        "new": "SELECT Document_ID FROM Paragraphs GROUP BY Document_ID ORDER BY COUNT(*)"
+      },
+      "326.2": {
+        "db": "network_1",
+        "question": "Which one has the least number of highschoolers?",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "granularity",
+          "projection",
+          "ordering"
+        ],
+        "p7": 1,
+        "qm": 0,
+        "old": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY COUNT(*) ASC LIMIT 1",
+        "new": "SELECT grade FROM Highschooler GROUP BY grade ORDER BY COUNT(*) ASC LIMIT 1"
+      },
+      "342.2": {
+        "db": "network_1",
+        "question": "How about for students who have no friends?",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "scope",
+          "operation"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT AVG(grade) FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend)",
+        "new": "SELECT AVG(grade) FROM Highschooler WHERE ID NOT IN (SELECT student_id FROM Friend UNION SELECT friend_id FROM Friend)"
+      },
+      "394.1": {
+        "db": "student_transcripts_tracking",
+        "question": "How many times at most?",
+        "six_correct": 4,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "granularity",
+          "operation",
+          "projection",
+          "ordering"
+        ],
+        "p7": 1,
+        "qm": 0,
+        "old": "SELECT Student_Enrolment_Courses.student_course_id, COUNT(*) FROM Student_Enrolment_Courses JOIN Transcript_Contents ON Student_Enrolment_Courses.student_course_id = Transcript_Contents.student_course_id GROUP BY Student_Enrolment_Courses.student_course_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "new": "SELECT Student_Enrolment_Courses.student_course_id, COUNT(*) FROM Student_Enrolment_Courses JOIN Transcript_Contents ON Student_Enrolment_Courses.student_course_id = Transcript_Contents.student_course_id GROUP BY Student_Enrolment_Courses.student_course_id ORDER BY COUNT(*) DESC LIMIT 1"
+      },
+      "400.1": {
+        "db": "dog_kennels",
+        "question": "Which of them cost over 500?",
+        "six_correct": 1,
+        "contrast": 0,
+        "axes": [
+          "granularity",
+          "projection"
+        ],
+        "p7": 0,
+        "qm": 1,
+        "old": "SELECT Dogs.name FROM Dogs JOIN Treatments ON Dogs.dog_id = Treatments.dog_id GROUP BY Dogs.name HAVING SUM(Treatments.cost_of_treatment) > 500",
+        "new": "SELECT T1.name FROM Dogs AS T1 JOIN Treatments AS T2 ON T1.dog_id = T2.dog_id GROUP BY T1.dog_id HAVING SUM(T2.cost_of_treatment) > 500"
+      }
+    },
+    "metrics": {
+      "qm": {
+        "n": 1203,
+        "wins": 2,
+        "losses": 4,
+        "delta": -0.1662510390689942,
+        "ci": [
+          -0.5818786367414797,
+          0.24937655860349128
+        ],
+        "p": 0.6875
+      },
+      "qm_six": {
+        "n": 1203,
+        "wins": 6,
+        "losses": 4,
+        "delta": 0.1662510390689942,
+        "ci": [
+          -0.3325020781379884,
+          0.6650041562759768
+        ],
+        "p": 0.75390625
+      },
+      "p7": {
+        "n": 96,
+        "wins": 6,
+        "losses": 8,
+        "delta": -2.0833333333333335,
+        "ci": [
+          -9.375,
+          5.208333333333333
+        ],
+        "p": 0.79052734375
+      },
+      "coverage": {
+        "n": 96,
+        "wins": 0,
+        "losses": 0,
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "decisive_p7": {
+        "n": 53,
+        "wins": 5,
+        "losses": 7,
+        "delta": -3.7735849056603774,
+        "ci": [
+          -16.9811320754717,
+          9.433962264150944
+        ],
+        "p": 0.7744140625
+      },
+      "decisive_submit": {
+        "n": 53,
+        "wins": 1,
+        "losses": 4,
+        "delta": -5.660377358490566,
+        "ci": [
+          -13.20754716981132,
+          1.8867924528301887
+        ],
+        "p": 0.375
+      },
+      "im": {
+        "n": 422,
+        "wins": 0,
+        "losses": 2,
+        "delta": -0.47393364928909953,
+        "ci": [
+          -1.1848341232227488,
+          0.0
+        ],
+        "p": 0.5
+      },
+      "im_six": {
+        "n": 422,
+        "wins": 3,
+        "losses": 2,
+        "delta": 0.23696682464454977,
+        "ci": [
+          -0.7109004739336493,
+          1.1848341232227488
+        ],
+        "p": 1.0
+      }
+    }
+  },
+  "cosql": {
+    "success": {
+      "six_qm": 706,
+      "six_im": 117,
+      "e548b_qm": 716,
+      "e548b_im": 122,
+      "e551_qm": 712,
+      "e551_im": 119
+    },
+    "counts": {
+      "representatives_0": 28,
+      "prefix_changed": 0,
+      "p7_sql_changed": 39,
+      "submission_changed": 15,
+      "p7_before": 20,
+      "p7_after": 15,
+      "representatives_1": 23,
+      "representatives_2": 3
+    },
+    "usage": {
+      "e548b": {
+        "prompt_tokens": 98109,
+        "completion_tokens": 52445,
+        "stop": 54
+      },
+      "e551": {
+        "prompt_tokens": 100337,
+        "completion_tokens": 51124,
+        "stop": 53,
+        "length": 1
+      }
+    },
+    "im_flips": {
+      "47": -1,
+      "160": -1,
+      "278": -1
+    },
+    "cases": {
+      "47.1": {
+        "db": "car_1",
+        "question": "Which year launch the car model  buick? | Did you want to ask for the year on which the car model buick was launched? | Yes",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "granularity",
+          "operation",
+          "projection"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT cars_data.Year FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'buick'",
+        "new": "SELECT MIN(cars_data.Year) FROM cars_data JOIN car_names ON cars_data.Id = car_names.MakeId WHERE car_names.Model = 'buick'"
+      },
+      "109.2": {
+        "db": "dog_kennels",
+        "question": "Which owner name and id has paid the largest amount of money in total for their dogs? | Did  you mean  the  full name? | Just the first name will be fine.",
+        "six_correct": 4,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "granularity",
+          "projection",
+          "ordering"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT Owners.owner_id, Owners.first_name FROM Owners JOIN Dogs ON Owners.owner_id = Dogs.owner_id JOIN Treatments ON Dogs.dog_id = Treatments.dog_id GROUP BY Owners.owner_id ORDER BY SUM(Treatments.cost_of_treatment) DESC LIMIT 1",
+        "new": "SELECT Owners.owner_id, Owners.first_name, SUM(Treatments.cost_of_treatment) FROM Owners JOIN Dogs ON Owners.owner_id = Dogs.owner_id JOIN Treatments ON Dogs.dog_id = Treatments.dog_id GROUP BY Owners.owner_id ORDER BY SUM(Treatments.cost_of_treatment) DESC LIMIT 1"
+      },
+      "154.2": {
+        "db": "battle_death",
+        "question": "Tell me the total number of death and injury situations caused by the ship with tonnage 't'..",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "operation",
+          "projection"
+        ],
+        "p7": 0,
+        "qm": -1,
+        "old": "SELECT COUNT(*) FROM death JOIN ship ON death.caused_by_ship_id = ship.id WHERE ship.tonnage = 't'",
+        "new": "SELECT COUNT(*), SUM(death.injured) FROM ship JOIN death ON ship.id = death.caused_by_ship_id WHERE ship.tonnage = 't'"
+      },
+      "156.3": {
+        "db": "world_1",
+        "question": "Yes. How many cities are the in the region?",
+        "six_correct": 1,
+        "contrast": 0,
+        "axes": [
+          "subject",
+          "scope"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT COUNT(*) FROM city JOIN country ON city.CountryCode = country.Code WHERE country.Region = (SELECT country.Region FROM city JOIN country ON city.CountryCode = country.Code WHERE city.Name = 'Kabul')",
+        "new": "SELECT COUNT(*) FROM city JOIN country ON city.CountryCode = country.Code WHERE country.Region = (SELECT country.Region FROM city JOIN country ON city.CountryCode = country.Code WHERE city.Name = 'Kabul')"
+      },
+      "160.1": {
+        "db": "cre_Doc_Template_Mgt",
+        "question": "what is the date effective of template id 1",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "projection"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT Date_Effective_From, Date_Effective_To FROM Templates WHERE Template_ID = 1",
+        "new": "SELECT Date_Effective_From FROM Templates WHERE Template_ID = 1"
+      },
+      "187.2": {
+        "db": "world_1",
+        "question": "What is the population of each of those government forms?",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "scope",
+          "operation"
+        ],
+        "p7": 1,
+        "qm": 1,
+        "old": "SELECT GovernmentForm, SUM(Population) FROM country WHERE LifeExpectancy > 72 GROUP BY GovernmentForm",
+        "new": "SELECT GovernmentForm, SUM(Population) FROM country GROUP BY GovernmentForm HAVING AVG(LifeExpectancy) > 72"
+      },
+      "193.2": {
+        "db": "dog_kennels",
+        "question": "How many professionals have done only one treatment?",
+        "six_correct": 3,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "scope",
+          "granularity"
+        ],
+        "p7": 1,
+        "qm": 0,
+        "old": "SELECT COUNT(*) FROM (SELECT T1.professional_id FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING COUNT(*) = 1)",
+        "new": "SELECT COUNT(*) FROM (SELECT T1.professional_id FROM Professionals AS T1 JOIN Treatments AS T2 ON T1.professional_id = T2.professional_id GROUP BY T1.professional_id HAVING COUNT(*) = 1)"
+      },
+      "270.1": {
+        "db": "museum_visit",
+        "question": "Can you please provide me with the names and membership levels of these three members?",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "subject",
+          "scope",
+          "granularity",
+          "ordering"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT Name, Level_of_membership FROM visitor WHERE ID NOT IN (SELECT visitor_ID FROM visit JOIN museum ON visit.Museum_ID = museum.Museum_ID WHERE museum.Open_Year > '2010')",
+        "new": "SELECT visitor.Name, visitor.Level_of_membership FROM visitor WHERE NOT visitor.ID IN (SELECT visitor_ID FROM visit JOIN museum ON visit.Museum_ID = museum.Museum_ID WHERE museum.Open_Year > '2010')"
+      },
+      "277.3": {
+        "db": "cre_Doc_Template_Mgt",
+        "question": "What are the paragraph texts of those three paragraphs?",
+        "six_correct": 0,
+        "contrast": 0,
+        "axes": [
+          "scope",
+          "ordering"
+        ],
+        "p7": -1,
+        "qm": 0,
+        "old": "SELECT Paragraph_Text FROM Paragraphs WHERE Document_ID = 2394 LIMIT 3",
+        "new": "SELECT Paragraph_Text FROM Paragraphs WHERE Document_ID = 2394 LIMIT 3"
+      },
+      "278.3": {
+        "db": "dog_kennels",
+        "question": "Which owner has paid for the most treatments on his or her dogs ? List the owner id and last name.",
+        "six_correct": 2,
+        "contrast": 1,
+        "axes": [
+          "granularity",
+          "operation",
+          "projection",
+          "ordering"
+        ],
+        "p7": -1,
+        "qm": -1,
+        "old": "SELECT Owners.owner_id, Owners.last_name FROM Treatments JOIN Dogs ON Treatments.dog_id = Dogs.dog_id JOIN Owners ON Dogs.owner_id = Owners.owner_id GROUP BY Owners.owner_id ORDER BY COUNT(*) DESC LIMIT 1",
+        "new": "SELECT T3.owner_id, T3.last_name FROM Treatments AS T1 JOIN Dogs AS T2 ON T1.dog_id = T2.dog_id JOIN Owners AS T3 ON T2.owner_id = T3.owner_id GROUP BY T3.owner_id ORDER BY SUM(T1.cost_of_treatment) DESC LIMIT 1"
+      }
+    },
+    "metrics": {
+      "qm": {
+        "n": 1007,
+        "wins": 1,
+        "losses": 5,
+        "delta": -0.3972194637537239,
+        "ci": [
+          -0.8937437934458788,
+          0.0
+        ],
+        "p": 0.21875
+      },
+      "qm_six": {
+        "n": 1007,
+        "wins": 10,
+        "losses": 4,
+        "delta": 0.5958291956305859,
+        "ci": [
+          -0.09930486593843098,
+          1.3902681231380338
+        ],
+        "p": 0.1795654296875
+      },
+      "p7": {
+        "n": 54,
+        "wins": 2,
+        "losses": 7,
+        "delta": -9.25925925925926,
+        "ci": [
+          -20.37037037037037,
+          1.8518518518518519
+        ],
+        "p": 0.1796875
+      },
+      "coverage": {
+        "n": 54,
+        "wins": 0,
+        "losses": 1,
+        "delta": -1.8518518518518519,
+        "ci": [
+          -5.555555555555555,
+          0.0
+        ],
+        "p": 1.0
+      },
+      "decisive_p7": {
+        "n": 23,
+        "wins": 2,
+        "losses": 5,
+        "delta": -13.043478260869565,
+        "ci": [
+          -34.78260869565217,
+          8.695652173913043
+        ],
+        "p": 0.453125
+      },
+      "decisive_submit": {
+        "n": 23,
+        "wins": 1,
+        "losses": 5,
+        "delta": -17.391304347826086,
+        "ci": [
+          -39.130434782608695,
+          0.0
+        ],
+        "p": 0.21875
+      },
+      "im": {
+        "n": 293,
+        "wins": 0,
+        "losses": 3,
+        "delta": -1.023890784982935,
+        "ci": [
+          -2.3890784982935154,
+          0.0
+        ],
+        "p": 0.25
+      },
+      "im_six": {
+        "n": 293,
+        "wins": 3,
+        "losses": 1,
+        "delta": 0.6825938566552902,
+        "ci": [
+          -0.6825938566552902,
+          2.04778156996587
+        ],
+        "p": 0.625
+      }
+    }
+  },
+  "pooled": {
+    "qm": {
+      "n": 2210,
+      "wins": 3,
+      "losses": 9,
+      "delta": -0.27149321266968324,
+      "ci": [
+        -0.5882352941176471,
+        0.04524886877828054
+      ],
+      "p": 0.14599609375
+    },
+    "qm_six": {
+      "n": 2210,
+      "wins": 16,
+      "losses": 8,
+      "delta": 0.36199095022624433,
+      "ci": [
+        -0.04524886877828054,
+        0.8144796380090498
+      ],
+      "p": 0.15158963203430176
+    },
+    "p7": {
+      "n": 150,
+      "wins": 8,
+      "losses": 15,
+      "delta": -4.666666666666667,
+      "ci": [
+        -10.666666666666666,
+        1.3333333333333333
+      ],
+      "p": 0.21003961563110352
+    },
+    "coverage": {
+      "n": 150,
+      "wins": 0,
+      "losses": 1,
+      "delta": -0.6666666666666666,
+      "ci": [
+        -2.0,
+        0.0
+      ],
+      "p": 1.0
+    },
+    "decisive_p7": {
+      "n": 76,
+      "wins": 7,
+      "losses": 12,
+      "delta": -6.578947368421052,
+      "ci": [
+        -17.105263157894736,
+        3.9473684210526314
+      ],
+      "p": 0.359283447265625
+    },
+    "decisive_submit": {
+      "n": 76,
+      "wins": 2,
+      "losses": 9,
+      "delta": -9.210526315789474,
+      "ci": [
+        -17.105263157894736,
+        -1.3157894736842106
+      ],
+      "p": 0.0654296875
+    },
+    "im": {
+      "n": 715,
+      "wins": 0,
+      "losses": 5,
+      "delta": -0.6993006993006993,
+      "ci": [
+        -1.3986013986013985,
+        -0.13986013986013987
+      ],
+      "p": 0.0625
+    },
+    "im_six": {
+      "n": 715,
+      "wins": 6,
+      "losses": 3,
+      "delta": 0.4195804195804196,
+      "ci": [
+        -0.4195804195804196,
+        1.2587412587412588
+      ],
+      "p": 0.5078125
+    }
+  }
+}

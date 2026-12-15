@@ -1,0 +1,34 @@
+digraph retr {
+  rankdir=TB; bgcolor="white";
+  graph [fontname="Noto Sans CJK SC", nodesep=0.3, ranksep=0.35];
+  node  [fontname="Noto Sans CJK SC", fontsize=12, shape=box, style="rounded,filled",
+         fillcolor="#dbe5f1", color="#2a78d6", margin="0.14,0.08"];
+  edge  [fontname="Noto Sans CJK SC", fontsize=10, color="#52514e"];
+
+  unit [shape=plaintext, style="", label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fce4d6">
+    <TR><TD COLSPAN="2"><B>检索单元 = 轮间转移</B></TD></TR>
+    <TR><TD ALIGN="LEFT">当前轮</TD><TD ALIGN="LEFT">&#10216; q<SUB>t-1</SUB>, s<SUB>t-1</SUB>, q<SUB>t</SUB> &#10217;</TD></TR>
+    <TR><TD ALIGN="LEFT">示例库</TD><TD ALIGN="LEFT">&#10216; q<SUB>i-1</SUB>, s<SUB>i-1</SUB>, q<SUB>i</SUB>, s<SUB>i</SUB> &#10217; &#215; 5995（训练集）</TD></TR>
+   </TABLE>>];
+
+  ret  [label="词面相似检索 top-k（k=4/6/8）\n示例以「问题—查询」原样渲染，不附加结构标注"];
+  gen  [label="注入提示 → think 生成候选", fillcolor="#fff2cc", color="#eda100"];
+
+  unit -> ret -> gen;
+
+  ev [shape=plaintext, style="", label=<
+   <TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f3">
+    <TR><TD COLSPAN="2"><B>机制验证：12 项“结构导向”改动全部无增益或为负（Δ QM-TS）</B></TD></TR>
+    <TR><TD ALIGN="LEFT">骨架模板化（剥离表名列名，只留结构）</TD><TD ALIGN="RIGHT"><FONT COLOR="#c00000"><B>&#8722;2.66</B> 显著</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">示例附加“前一轮→当前轮”推导标注</TD><TD ALIGN="RIGHT"><FONT COLOR="#c00000">&#8722;1.58</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">按操作类型硬分桶</TD><TD ALIGN="RIGHT"><FONT COLOR="#c00000">&#8722;0.95</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT">纯语义向量检索（模糊掉精确 token）</TD><TD ALIGN="RIGHT"><FONT COLOR="#c00000">&#8722;0.58</FONT></TD></TR>
+    <TR><TD ALIGN="LEFT"><B>oracle 同形状过滤检索（性能上界）</B></TD><TD ALIGN="RIGHT"><B>+0.09</B></TD></TR>
+    <TR><TD COLSPAN="2" ALIGN="LEFT"><B>&#8658; 模型不消费示例的结构，结构由它自行推理；<BR ALIGN="LEFT"/>
+        示例的作用是词面/领域类比接地<BR ALIGN="LEFT"/></B></TD></TR>
+    <TR><TD COLSPAN="2" ALIGN="LEFT">佐证：模型自判准确率 形状 88.6% / 操作 95.7% / 投影 88.2%，<BR ALIGN="LEFT"/>
+        均高于最好的外部预测器（73%）<BR ALIGN="LEFT"/></TD></TR>
+   </TABLE>>];
+  gen -> ev [style=dashed, color="#c00000", arrowhead=none];
+}

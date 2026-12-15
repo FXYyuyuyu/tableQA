@@ -1,0 +1,675 @@
+{
+ "turns": 61,
+ "dialogues": 16,
+ "totals": {
+  "private": {
+   "coverage": 38,
+   "same_wrong_pairs": 30,
+   "calls": 183,
+   "prompt_tokens": 177417,
+   "completion_tokens": 47932,
+   "truncated_outputs": 0,
+   "QM": 24,
+   "IM": 2
+  },
+  "history": {
+   "coverage": 38,
+   "same_wrong_pairs": 31,
+   "calls": 183,
+   "prompt_tokens": 179050,
+   "completion_tokens": 48087,
+   "truncated_outputs": 0,
+   "QM": 24,
+   "IM": 2
+  },
+  "current": {
+   "coverage": 39,
+   "same_wrong_pairs": 29,
+   "calls": 183,
+   "prompt_tokens": 195816,
+   "completion_tokens": 52235,
+   "truncated_outputs": 0,
+   "QM": 28,
+   "IM": 3
+  },
+  "hybrid": {
+   "coverage": 39,
+   "same_wrong_pairs": 29,
+   "calls": 183,
+   "prompt_tokens": 196901,
+   "completion_tokens": 52885,
+   "truncated_outputs": 0,
+   "QM": 28,
+   "IM": 3
+  },
+  "private_checked": {
+   "coverage": 38,
+   "QM": 24,
+   "IM": 2
+  },
+  "history_checked": {
+   "coverage": 38,
+   "QM": 24,
+   "IM": 2
+  },
+  "current_checked": {
+   "coverage": 39,
+   "QM": 28,
+   "IM": 3
+  },
+  "hybrid_checked": {
+   "coverage": 39,
+   "QM": 28,
+   "IM": 3
+  },
+  "native": {
+   "coverage": 55,
+   "QM": 50,
+   "IM": 9
+  }
+ },
+ "trackers": {
+  "history": {
+   "trigger_turns": 6,
+   "units": 16,
+   "acknowledged_ids": 13,
+   "accepted_ids": 13,
+   "changed_SQL_when_sent": 2,
+   "changed_state_when_sent": 5,
+   "receiver_gain": 1,
+   "receiver_loss": 0,
+   "receiver_gain_when_base_correct": 0,
+   "corrected_receiver_and_submitted": 0,
+   "previously_all_wrong_with_improvement": 0,
+   "previously_all_wrong_with_submission_improvement": 0,
+   "newly_realized_exact_instance_binding": 0,
+   "dialogues_with_messages": 5,
+   "first_message_before_or_at_control_error": 2,
+   "later_no_message_submission_win": 0,
+   "later_no_message_submission_loss": 0
+  },
+  "current": {
+   "trigger_turns": 58,
+   "units": 180,
+   "acknowledged_ids": 162,
+   "accepted_ids": 159,
+   "changed_SQL_when_sent": 40,
+   "changed_state_when_sent": 52,
+   "receiver_gain": 9,
+   "receiver_loss": 3,
+   "receiver_gain_when_base_correct": 0,
+   "corrected_receiver_and_submitted": 5,
+   "previously_all_wrong_with_improvement": 3,
+   "previously_all_wrong_with_submission_improvement": 0,
+   "newly_realized_exact_instance_binding": 1,
+   "dialogues_with_messages": 16,
+   "first_message_before_or_at_control_error": 13,
+   "later_no_message_submission_win": 0,
+   "later_no_message_submission_loss": 0
+  },
+  "hybrid": {
+   "trigger_turns": 58,
+   "units": 191,
+   "acknowledged_ids": 173,
+   "accepted_ids": 169,
+   "changed_SQL_when_sent": 39,
+   "changed_state_when_sent": 52,
+   "receiver_gain": 9,
+   "receiver_loss": 3,
+   "receiver_gain_when_base_correct": 0,
+   "corrected_receiver_and_submitted": 5,
+   "previously_all_wrong_with_improvement": 3,
+   "previously_all_wrong_with_submission_improvement": 0,
+   "newly_realized_exact_instance_binding": 1,
+   "dialogues_with_messages": 16,
+   "first_message_before_or_at_control_error": 13,
+   "later_no_message_submission_win": 0,
+   "later_no_message_submission_loss": 0
+  }
+ },
+ "roles": {
+  "I_correct": 18,
+  "I_unique_correct": 1,
+  "E_correct": 27,
+  "E_unique_correct": 6,
+  "L_correct": 31,
+  "L_unique_correct": 8,
+  "probes": 0,
+  "intent_units": 146,
+  "instance_units": 34,
+  "logic_units": 36
+ },
+ "comparisons": {
+  "private-native": {
+   "QM": {
+    "win": 0,
+    "loss": 26,
+    "coverage_gain": 0,
+    "coverage_loss": 17
+   },
+   "IM": {
+    "win": 0,
+    "loss": 7
+   },
+   "ci": [
+    [
+     -53.57142857142857,
+     -30.357142857142858
+    ],
+    [
+     -68.75,
+     -18.75
+    ]
+   ],
+   "changes": [
+    {
+     "did": "0",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "0",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "0",
+     "tid": 3,
+     "win": false
+    },
+    {
+     "did": "82",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "82",
+     "tid": 1,
+     "win": false
+    },
+    {
+     "did": "129",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "129",
+     "tid": 3,
+     "win": false
+    },
+    {
+     "did": "129",
+     "tid": 4,
+     "win": false
+    },
+    {
+     "did": "151",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "151",
+     "tid": 3,
+     "win": false
+    },
+    {
+     "did": "203",
+     "tid": 1,
+     "win": false
+    },
+    {
+     "did": "203",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "206",
+     "tid": 1,
+     "win": false
+    },
+    {
+     "did": "219",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "219",
+     "tid": 1,
+     "win": false
+    },
+    {
+     "did": "355",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "355",
+     "tid": 1,
+     "win": false
+    },
+    {
+     "did": "355",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "379",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "379",
+     "tid": 1,
+     "win": false
+    },
+    {
+     "did": "379",
+     "tid": 4,
+     "win": false
+    },
+    {
+     "did": "428",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 0,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 3,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 4,
+     "win": false
+    },
+    {
+     "did": "496",
+     "tid": 0,
+     "win": false
+    }
+   ]
+  },
+  "history-private": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  },
+  "current-private": {
+   "QM": {
+    "win": 5,
+    "loss": 1,
+    "coverage_gain": 3,
+    "coverage_loss": 2
+   },
+   "IM": {
+    "win": 1,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     13.846153846153847
+    ],
+    [
+     0.0,
+     18.75
+    ]
+   ],
+   "changes": [
+    {
+     "did": "0",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 1,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 3,
+     "win": true
+    }
+   ]
+  },
+  "hybrid-private": {
+   "QM": {
+    "win": 5,
+    "loss": 1,
+    "coverage_gain": 3,
+    "coverage_loss": 2
+   },
+   "IM": {
+    "win": 1,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     13.846153846153847
+    ],
+    [
+     0.0,
+     18.75
+    ]
+   ],
+   "changes": [
+    {
+     "did": "0",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 1,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 3,
+     "win": true
+    }
+   ]
+  },
+  "hybrid-current": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  },
+  "history_checked-private_checked": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  },
+  "current_checked-private_checked": {
+   "QM": {
+    "win": 5,
+    "loss": 1,
+    "coverage_gain": 3,
+    "coverage_loss": 2
+   },
+   "IM": {
+    "win": 1,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     13.846153846153847
+    ],
+    [
+     0.0,
+     18.75
+    ]
+   ],
+   "changes": [
+    {
+     "did": "0",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 1,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 3,
+     "win": true
+    }
+   ]
+  },
+  "hybrid_checked-private_checked": {
+   "QM": {
+    "win": 5,
+    "loss": 1,
+    "coverage_gain": 3,
+    "coverage_loss": 2
+   },
+   "IM": {
+    "win": 1,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     13.846153846153847
+    ],
+    [
+     0.0,
+     18.75
+    ]
+   ],
+   "changes": [
+    {
+     "did": "0",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "82",
+     "tid": 1,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 0,
+     "win": true
+    },
+    {
+     "did": "219",
+     "tid": 2,
+     "win": false
+    },
+    {
+     "did": "492",
+     "tid": 3,
+     "win": true
+    }
+   ]
+  },
+  "private_checked-private": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  },
+  "history_checked-history": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  },
+  "current_checked-current": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  },
+  "hybrid_checked-hybrid": {
+   "QM": {
+    "win": 0,
+    "loss": 0,
+    "coverage_gain": 0,
+    "coverage_loss": 0
+   },
+   "IM": {
+    "win": 0,
+    "loss": 0
+   },
+   "ci": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "changes": []
+  }
+ }
+}

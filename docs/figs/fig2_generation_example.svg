@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="449" viewBox="0 0 936 449" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">同一航空公司追问的五种中间表示</title>
+  <desc id="desc">先问哪些公司有从 CVO 出发的航班，再问其中哪些没有从 APG 出发的航班。P1 将指代绑定到公司，P2 写出连接和筛选但在操作栏写无，P3 对航班行增加不等式，P6 将否定绑定到公司键，P7 重写完整问题。</desc>
+  <defs><style>
+    text{font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;fill:#172f3b}
+    .header{font-size:19px;font-weight:700}.label{font-size:17px;font-weight:700}.body{font-size:17px}.hint{font-size:15px;fill:#385568}
+    .line{stroke:#bdcbd1;stroke-width:1}
+  </style></defs>
+  <rect width="936" height="449" fill="white"/>
+  <rect x="7" y="5" width="922" height="437" rx="6" fill="white" stroke="#8199a5"/>
+  <path d="M13 6 H923 Q928 6 928 11 V80 H8 V11 Q8 6 13 6Z" fill="#eaf2f5"/>
+  <text x="24" y="33" class="hint">上一轮</text><text x="107" y="33" class="body">哪些航空公司有从 CVO 出发的航班？</text>
+  <text x="24" y="64" class="label">本轮</text><text x="107" y="64" class="header">其中哪些没有从 APG 出发的航班？</text>
+  <path d="M168 81 V441" class="line"/>
+  <g class="line"><path d="M8 166 H928 M8 239 H928 M8 298 H928 M8 377 H928"/></g>
+  <g class="label">
+    <text x="24" y="112">分步绑定</text><text x="24" y="196">关系计划</text>
+    <text x="24" y="273">局部编辑</text><text x="24" y="329">操作映射</text><text x="24" y="408">自足改写</text>
+  </g>
+  <g class="body">
+    <text x="186" y="106">意图：返回经营 CVO 航线但不经营 APG 航线的公司名。操作关系：集合运算。</text>
+    <text x="186" y="131">指代：“其中”指上轮的 CVO 航空公司。绑定：APG 对应 flights.SourceAirport。</text>
+    <text x="186" y="156">投影：仅返回 airlines.Airline。</text>
+    <text x="186" y="189">意图：从 CVO 公司中找出没有 APG 航班者。连接：flights.Airline = airlines.uid。</text>
+    <text x="186" y="214">筛选：SourceAirport = 'CVO'。操作：无。投影：airlines.Airline。</text>
+    <text x="186" y="261">编辑说明：增加条件以排除从 APG 出发的航班。</text>
+    <text x="186" y="286" class="hint">生成的条件片段　SourceAirport = 'CVO' AND SourceAirport != 'APG'</text>
+    <text x="186" y="320">“从 CVO 出发” → 连接航班与公司，筛选出发机场为 CVO 的航班。</text>
+    <text x="186" y="344">“没有从 APG 出发的航班” → 按公司键排除出现在 APG 子查询中的公司。</text>
+    <text x="186" y="368">“航空公司” → 投影 airlines.Airline。</text>
+    <text x="186" y="404">自足问句：哪些航空公司有从 CVO 出发的航班，但没有从 APG 出发的航班？</text>
+    <text x="186" y="428" class="hint">Which airlines have flights originating from CVO but do not have flights from APG?</text>
+  </g>
+</svg>

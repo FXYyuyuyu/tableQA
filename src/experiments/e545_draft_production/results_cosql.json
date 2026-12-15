@@ -1,0 +1,1068 @@
+{
+ "dialogues": 32,
+ "turns": 110,
+ "reference_parsed": 81,
+ "arms": {
+  "native": {
+   "QM": 87,
+   "coverage": 89,
+   "slot_0": 85,
+   "unique_0": 5,
+   "slot_1": 73,
+   "unique_1": 0,
+   "slot_2": 79,
+   "unique_2": 4,
+   "entropy": 18.454393869423452,
+   "valid": 109,
+   "IM": 18,
+   "mean_entropy": 0.1693063657745271
+  },
+  "hetero": {
+   "QM": 84,
+   "coverage": 90,
+   "slot_0": 75,
+   "unique_0": 3,
+   "slot_1": 78,
+   "unique_1": 5,
+   "slot_2": 74,
+   "unique_2": 2,
+   "entropy": 18.685442929610097,
+   "valid": 110,
+   "IM": 16,
+   "mean_entropy": 0.16986766299645542
+  },
+  "homo": {
+   "QM": 85,
+   "coverage": 89,
+   "slot_0": 76,
+   "unique_0": 1,
+   "slot_1": 85,
+   "unique_1": 5,
+   "slot_2": 74,
+   "unique_2": 1,
+   "entropy": 15.795071171713936,
+   "valid": 110,
+   "IM": 16,
+   "mean_entropy": 0.14359155610649033
+  }
+ },
+ "skills": {
+  "r": {
+   "parsed": 109,
+   "before_sql": 106,
+   "change_testable": 57,
+   "change_matches": 15,
+   "draft_rel": 50,
+   "draft_ops": 0,
+   "draft_rel_available": 104,
+   "draft_ops_available": 0,
+   "draft_key_bound": 15,
+   "draft_target_bound": 76,
+   "draft_complete_rel": 7,
+   "draft_complete_ops": 0,
+   "draft_joined": 0,
+   "draft_joint_with_key": 0,
+   "draft_self_contained": 0
+  },
+  "o": {
+   "parsed": 106,
+   "before_sql": 106,
+   "change_testable": 60,
+   "change_matches": 9,
+   "draft_rel": 0,
+   "draft_ops": 46,
+   "draft_rel_available": 0,
+   "draft_ops_available": 63,
+   "draft_key_bound": 0,
+   "draft_target_bound": 72,
+   "draft_complete_rel": 0,
+   "draft_complete_ops": 43,
+   "draft_joined": 0,
+   "draft_joint_with_key": 0,
+   "draft_self_contained": 0
+  },
+  "j": {
+   "parsed": 11,
+   "before_sql": 110,
+   "change_testable": 47,
+   "change_matches": 0,
+   "draft_rel": 6,
+   "draft_ops": 5,
+   "draft_rel_available": 11,
+   "draft_ops_available": 7,
+   "draft_key_bound": 0,
+   "draft_target_bound": 8,
+   "draft_complete_rel": 0,
+   "draft_complete_ops": 5,
+   "draft_joined": 4,
+   "draft_joint_with_key": 0,
+   "draft_self_contained": 110
+  },
+  "j1": {
+   "parsed": 109,
+   "before_sql": 109,
+   "change_testable": 47,
+   "change_matches": 9,
+   "draft_rel": 54,
+   "draft_ops": 47,
+   "draft_rel_available": 106,
+   "draft_ops_available": 69,
+   "draft_key_bound": 14,
+   "draft_target_bound": 72,
+   "draft_complete_rel": 7,
+   "draft_complete_ops": 45,
+   "draft_joined": 40,
+   "draft_joint_with_key": 7,
+   "draft_self_contained": 109
+  },
+  "j6": {
+   "parsed": 104,
+   "before_sql": 104,
+   "change_testable": 47,
+   "change_matches": 13,
+   "draft_rel": 49,
+   "draft_ops": 46,
+   "draft_rel_available": 90,
+   "draft_ops_available": 66,
+   "draft_key_bound": 9,
+   "draft_target_bound": 65,
+   "draft_complete_rel": 6,
+   "draft_complete_ops": 42,
+   "draft_joined": 39,
+   "draft_joint_with_key": 3,
+   "draft_self_contained": 104
+  },
+  "native/p1": {
+   "sql_rel": 58,
+   "sql_ops": 55,
+   "sql_joint": 48,
+   "reference": 81
+  },
+  "native/p6": {
+   "sql_rel": 55,
+   "sql_ops": 45,
+   "sql_joint": 40,
+   "reference": 81
+  },
+  "native/p7": {
+   "sql_rel": 59,
+   "sql_ops": 52,
+   "sql_joint": 45,
+   "reference": 81
+  },
+  "hetero/r": {
+   "sql_rel": 54,
+   "sql_ops": 50,
+   "sql_joint": 44,
+   "reference": 81,
+   "unique_correct_draft_rel": 45
+  },
+  "hetero/o": {
+   "sql_rel": 62,
+   "sql_ops": 51,
+   "sql_joint": 46,
+   "reference": 81,
+   "unique_correct_draft_ops": 43
+  },
+  "hetero/j": {
+   "sql_rel": 57,
+   "sql_ops": 49,
+   "sql_joint": 41,
+   "reference": 81,
+   "unique_correct_draft_ops": 2,
+   "unique_correct_draft_rel": 1
+  },
+  "homo/j1": {
+   "sql_rel": 53,
+   "sql_ops": 49,
+   "sql_joint": 41,
+   "reference": 81,
+   "unique_correct_draft_rel": 12,
+   "unique_correct_draft_ops": 7
+  },
+  "homo/j6": {
+   "sql_rel": 63,
+   "sql_ops": 53,
+   "sql_joint": 47,
+   "reference": 81,
+   "unique_correct_draft_rel": 5,
+   "unique_correct_draft_ops": 5
+  },
+  "homo/j": {
+   "sql_rel": 57,
+   "sql_ops": 49,
+   "sql_joint": 41,
+   "reference": 81,
+   "unique_correct_draft_rel": 1
+  }
+ },
+ "complements": {
+  "hetero/r+o": {
+   "both_components_correct": 33,
+   "independently_missing": 1,
+   "independent_all_wrong": 0,
+   "object_only": 60,
+   "object_only_correct": 42,
+   "object_only_new_cover": 0,
+   "compatible": 7,
+   "correct": 6,
+   "all_wrong": 0,
+   "new_cover": 0,
+   "structural_complement": 0,
+   "strict_and_correct": 0
+  },
+  "homo/j1+j6": {
+   "object_only": 69,
+   "object_only_correct": 54,
+   "object_only_new_cover": 0,
+   "compatible": 9,
+   "correct": 8,
+   "all_wrong": 1,
+   "new_cover": 0,
+   "structural_complement": 0,
+   "strict_and_correct": 0
+  },
+  "homo/j6+j1": {
+   "object_only": 72,
+   "object_only_correct": 58,
+   "object_only_new_cover": 0,
+   "compatible": 8,
+   "correct": 7,
+   "all_wrong": 1,
+   "new_cover": 0,
+   "structural_complement": 0,
+   "strict_and_correct": 0
+  },
+  "hetero/r+j": {
+   "object_only": 8,
+   "object_only_correct": 5,
+   "object_only_new_cover": 0,
+   "compatible": 1,
+   "correct": 1,
+   "all_wrong": 0,
+   "new_cover": 0,
+   "structural_complement": 0,
+   "strict_and_correct": 0
+  },
+  "homo/j1+j": {
+   "object_only": 7,
+   "object_only_correct": 5,
+   "object_only_new_cover": 0,
+   "compatible": 1,
+   "correct": 1,
+   "all_wrong": 0,
+   "new_cover": 0,
+   "structural_complement": 0,
+   "strict_and_correct": 0
+  },
+  "homo/j6+j": {
+   "object_only": 10,
+   "object_only_correct": 8,
+   "object_only_new_cover": 0
+  },
+  "homo/j+j1": {
+   "object_only": 9,
+   "object_only_correct": 7,
+   "object_only_new_cover": 0
+  },
+  "homo/j+j6": {
+   "object_only": 9,
+   "object_only_correct": 8,
+   "object_only_new_cover": 0
+  },
+  "hetero/j+o": {
+   "object_only": 7,
+   "object_only_correct": 6,
+   "object_only_new_cover": 0
+  }
+ },
+ "pairs": {
+  "native/p1+p6": {
+   "n": 110,
+   "error1": 25,
+   "error2": 37,
+   "joint_error": 25,
+   "same_wrong": 15,
+   "phi": 0.7617651662562831
+  },
+  "native/p1+p7": {
+   "n": 110,
+   "error1": 25,
+   "error2": 31,
+   "joint_error": 21,
+   "same_wrong": 16,
+   "phi": 0.6728751971301794
+  },
+  "native/p6+p7": {
+   "n": 110,
+   "error1": 37,
+   "error2": 31,
+   "joint_error": 26,
+   "same_wrong": 14,
+   "phi": 0.6660405615631705
+  },
+  "hetero/r+o": {
+   "n": 110,
+   "error1": 35,
+   "error2": 32,
+   "joint_error": 22,
+   "same_wrong": 16,
+   "phi": 0.5078745001833701
+  },
+  "hetero/r+j": {
+   "n": 110,
+   "error1": 35,
+   "error2": 36,
+   "joint_error": 25,
+   "same_wrong": 18,
+   "phi": 0.5634488596799335
+  },
+  "hetero/o+j": {
+   "n": 110,
+   "error1": 32,
+   "error2": 36,
+   "joint_error": 23,
+   "same_wrong": 17,
+   "phi": 0.5343918385764674
+  },
+  "homo/j1+j6": {
+   "n": 110,
+   "error1": 34,
+   "error2": 25,
+   "joint_error": 22,
+   "same_wrong": 17,
+   "phi": 0.6699986545133637
+  },
+  "homo/j1+j": {
+   "n": 110,
+   "error1": 34,
+   "error2": 36,
+   "joint_error": 26,
+   "same_wrong": 18,
+   "phi": 0.623548062942868
+  },
+  "homo/j6+j": {
+   "n": 110,
+   "error1": 25,
+   "error2": 36,
+   "joint_error": 22,
+   "same_wrong": 17,
+   "phi": 0.6388472218235399
+  }
+ },
+ "reach": {
+  "hetero": {
+   "failed": 16,
+   "first_error_new_coverage": 0,
+   "fully_recoverable_new_pool": 0,
+   "first_error_covered_after_composition": 2
+  },
+  "homo": {
+   "failed": 16,
+   "first_error_new_coverage": 0,
+   "fully_recoverable_new_pool": 0,
+   "first_error_covered_after_composition": 2
+  }
+ },
+ "costs": {
+  "native": {
+   "calls": 330,
+   "prompt": 774374,
+   "output": null,
+   "recorded_slot_seconds_median": 22.875
+  },
+  "hetero": {
+   "calls": 330,
+   "prompt": 824546,
+   "output": 235160,
+   "recorded_slot_seconds_median": 33.02388733369298
+  },
+  "homo": {
+   "calls": 330,
+   "prompt": 844497,
+   "output": 217915,
+   "recorded_slot_seconds_median": 32.183915867935866
+  }
+ },
+ "cases": [
+  {
+   "did": "381",
+   "tid": 0,
+   "db": "company_employee",
+   "arm": "hetero",
+   "sources": "r+o",
+   "strict": true,
+   "object_only": true,
+   "query": "SELECT Nationality FROM people WHERE People_ID NOT IN (SELECT People_ID FROM employment)",
+   "original_all_wrong": false
+  }
+ ],
+ "contrasts": {
+  "hetero-native": {
+   "counts": {
+    "IM_win": 2,
+    "IM_loss": 4,
+    "QM_win": 4,
+    "QM_loss": 7,
+    "cover_win": 3,
+    "cover_loss": 2,
+    "P6_win": 12,
+    "P6_loss": 7,
+    "new_cover_submitted": 2
+   },
+   "im_ci": [
+    -21.875,
+    9.375
+   ],
+   "qm_ci": [
+    -10.169883866917765,
+    4.587155963302752
+   ],
+   "im_sign_p": 0.6875,
+   "flips": [
+    {
+     "did": "0",
+     "db": "college_2",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      },
+      {
+       "turn": 3,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "56",
+     "db": "flight_4",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "167",
+     "db": "theme_gallery",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "190",
+     "db": "entrepreneur",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 3,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "204",
+     "db": "college_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "213",
+     "db": "e_learning",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      },
+      {
+       "turn": 1,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "300",
+     "db": "cre_Docs_and_Epenses",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 3,
+       "QM": -1,
+       "coverage": -1,
+       "P6": -1
+      },
+      {
+       "turn": 4,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "310",
+     "db": "solvency_ii",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 4,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "323",
+     "db": "e_learning",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 1,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "342",
+     "db": "flight_4",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": -1,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "408",
+     "db": "game_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "429",
+     "db": "soccer_2",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "457",
+     "db": "game_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "495",
+     "db": "soccer_2",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 1,
+       "P6": 1
+      },
+      {
+       "turn": 2,
+       "QM": 1,
+       "coverage": 1,
+       "P6": 1
+      },
+      {
+       "turn": 3,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 4,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "585",
+     "db": "e_learning",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    }
+   ]
+  },
+  "hetero-homo": {
+   "counts": {
+    "IM_win": 1,
+    "IM_loss": 1,
+    "QM_win": 1,
+    "QM_loss": 2,
+    "cover_win": 3,
+    "cover_loss": 2,
+    "P6_win": 1,
+    "P6_loss": 8,
+    "new_cover_submitted": 1
+   },
+   "im_ci": [
+    -9.375,
+    9.375
+   ],
+   "qm_ci": [
+    -4.132231404958677,
+    1.9422234913382759
+   ],
+   "im_sign_p": 1,
+   "flips": [
+    {
+     "did": "167",
+     "db": "theme_gallery",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "204",
+     "db": "college_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "213",
+     "db": "e_learning",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 1,
+       "P6": 0
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 1,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "299",
+     "db": "tracking_grants_for_research",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "300",
+     "db": "cre_Docs_and_Epenses",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      },
+      {
+       "turn": 3,
+       "QM": -1,
+       "coverage": -1,
+       "P6": -1
+      },
+      {
+       "turn": 4,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "323",
+     "db": "e_learning",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": -1,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "429",
+     "db": "soccer_2",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 1,
+       "P6": 1
+      }
+     ]
+    }
+   ]
+  },
+  "homo-native": {
+   "counts": {
+    "IM_win": 1,
+    "IM_loss": 3,
+    "QM_win": 3,
+    "QM_loss": 5,
+    "cover_win": 4,
+    "cover_loss": 4,
+    "P6_win": 14,
+    "P6_loss": 2,
+    "new_cover_submitted": 2
+   },
+   "im_ci": [
+    -18.75,
+    6.25
+   ],
+   "qm_ci": [
+    -8.695652173913043,
+    4.587155963302752
+   ],
+   "im_sign_p": 0.625,
+   "flips": [
+    {
+     "did": "0",
+     "db": "college_2",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      },
+      {
+       "turn": 3,
+       "QM": -1,
+       "coverage": 0,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "56",
+     "db": "flight_4",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "190",
+     "db": "entrepreneur",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 3,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "213",
+     "db": "e_learning",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": -1,
+       "coverage": -1,
+       "P6": 0
+      },
+      {
+       "turn": 1,
+       "QM": -1,
+       "coverage": -1,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "299",
+     "db": "tracking_grants_for_research",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "300",
+     "db": "cre_Docs_and_Epenses",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "310",
+     "db": "solvency_ii",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 4,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "323",
+     "db": "e_learning",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 1,
+       "P6": 1
+      },
+      {
+       "turn": 2,
+       "QM": 0,
+       "coverage": 1,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "342",
+     "db": "flight_4",
+     "IM": -1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": -1,
+       "coverage": -1,
+       "P6": -1
+      }
+     ]
+    },
+    {
+     "did": "408",
+     "db": "game_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 0,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "429",
+     "db": "soccer_2",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": -1,
+       "P6": 0
+      }
+     ]
+    },
+    {
+     "did": "457",
+     "db": "game_1",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "495",
+     "db": "soccer_2",
+     "IM": 0,
+     "changes": [
+      {
+       "turn": 1,
+       "QM": 1,
+       "coverage": 1,
+       "P6": 1
+      },
+      {
+       "turn": 2,
+       "QM": 1,
+       "coverage": 1,
+       "P6": 1
+      },
+      {
+       "turn": 3,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      },
+      {
+       "turn": 4,
+       "QM": 0,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    },
+    {
+     "did": "585",
+     "db": "e_learning",
+     "IM": 1,
+     "changes": [
+      {
+       "turn": 2,
+       "QM": 1,
+       "coverage": 0,
+       "P6": 1
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

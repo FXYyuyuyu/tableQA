@@ -1,5 +1,9 @@
 # -*- coding: utf-8 -*-
-"""生成开题报告第1-3章插图（图1-1, 图3-1 ~ 图3-4）。
+"""生成开题报告第 1-1 图（多轮任务示例）。
+
+注意：图3-1 ~ 图3-4 已改由 make_ch3_figs.py + mkdiag.py 生成（diagram-design 规范，
+单色学术风格，Chrome 无头截图输出 PNG）。本脚本中的 FIG31/FIG32 等 graphviz 版本已废弃，
+请勿重新运行其 render()，否则会覆盖新版 fig3_*.png。
 依赖：graphviz(dot) + Pillow。字体：Noto Sans CJK SC。
 图1-1 使用 SParC dev 集 concert_singer 真实对话与真实数据行。
 """
@@ -216,10 +220,11 @@ def fig31():
     d = ImageDraw.Draw(im)
     f_path = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
     ft = ImageFont.truetype(f_path, 38, index=2)
-    fs = ImageFont.truetype(f_path, 32, index=2)
+    fs = ImageFont.truetype(f_path, 30, index=2)
 
     tiers = [
         ("面向多轮交互的表格问答", "#c55a11", "#fce4d6"),
+        ("不确定性感知下的对话级修正与主动澄清", "#c00000", "#fbe0e0"),
         ("级联抑制与统一评测口径", "#bf8f00", "#fff2cc"),
         ("执行接地的确定性修复与一致性选择", "#548235", "#e2efda"),
         ("轮间类比示例检索与多视角候选生成", "#4472c4", "#dbe5f1"),

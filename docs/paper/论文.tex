@@ -1,0 +1,106 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{amsmath,amssymb}
+\usepackage{algorithm,algpseudocode}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{ title}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+\section{Introduction}
+\label{sec:introduction}
+
+Text-to-SQL translates natural language questions into executable SQL queries over a relational database, enabling non-expert users to interact with structured data directly~\citep{liu2025survey,hong2025survey,luo2025tutorial}. Early approaches relied primarily on task-specific models trained on annotated question--SQL pairs, incurring substantial re-annotation and retraining costs when transferred to unseen schemas or domains. Large language models (LLMs) offer a training-free alternative via prompting and in-context learning without task-specific parameter updates~\citep{brown2020gpt3,dong2024icl}. Building on this capability, ACT-SQL, DIN-SQL, and DAIL-SQL improve SQL generation through intermediate reasoning, task decomposition, and demonstration selection~\citep{zhang2023act,pourreza2023din,gao2024dail}.
+
+% Early approaches relied primarily on task-specific models trained on annotated question--SQL pairs. With prompting and in-context learning, large language models (LLMs) can generate SQL without task-specific parameter updates~\citep{brown2020gpt3,dong2024icl}. Building on this capability, ACT-SQL, DIN-SQL, and DAIL-SQL improve SQL generation through intermediate reasoning, task decomposition, and demonstration selection~\citep{zhang2023act,pourreza2023din,gao2024dail}.
+
+However, LLM outputs exhibit pronounced sensitivity to prompt formulation. Because LLMs generate tokens autoregressively conditioned on the input sequence, variations in prompt wording, structure, or demonstrations shift the conditional output distribution. Consequently, semantically equivalent prompts with different surface forms can yield divergent outputs~\citep{sclar2024sensitivity,lee2025mcs}.  This sensitivity is particularly acute in Text-to-SQL: given the strict syntax and executable semantics of SQL, a localized error in a table, join, or value can render the entire query incorrect.
+
+
+To mitigate this sensitivity, recent studies increasingly adopt a \emph{generate--execute--select} paradigm, producing multiple candidate queries before choosing a final prediction~\citep{pourreza2025chase,lee2025mcs,li2026deepeye,han2026r3sql,jeong2026mapsql}. When an individual generation fails, a selector can still recover a correct query as long as one appears in the candidate set. 
+Moreover, because SQL is executable, syntactically different queries that yield identical results on the database despite differences in syntactic form lend support to the same answer~\citep{shi2022mbrexec}. Yet minor join or literal errors often cause a candidate with the right query intent to fail execution or return an empty result. 
+% Repairing these errors against the database schema and stored values salvages valid candidates prior to selection without extra LLM calls. 
+
+Existing multi-candidate methods primarily focus on single-turn Text-to-SQL, selecting the correct query for each self-contained question~\citep{pourreza2025chase,lee2025mcs,han2026r3sql}. In practice, however, users often express their intent over multiple turns, referring to previous results, refining constraints, or shifting topics~\citep{yu2019sparc,yu2019cosql}. Unlike single-turn parsing, multi-turn Text-to-SQL involves questions that may depend on prior turns through coreference or ellipsis, while the target SQL often modifies the preceding query. Errors in earlier turns can also propagate to subsequent predictions through these cross-turn dependencies~\citep{zhang2024coe,tracksql2025}. Single-turn multi-candidate methods therefore cannot be directly applied to multi-turn scenarios.
+
+For multi-turn Text-to-SQL, \citet{parthasarathi2023} generate candidate queries via constrained beam search with a fine-tuned T5 model and rerank them to select the final query. Candidates come from a single beam-search pass of one model, sharing the same input and underlying distribution and thus having limited diversity. Since reranking can reorder existing candidates, its accuracy is bounded by the oracle upper bound of the candidate set, the fraction of turns with at least one correct candidate~\citep{han2026r3sql}. Once the candidate set lacks the ground-truth query, no downstream reranker can recover it. A natural way to raise this bound is to introduce diversity directly at the candidate generation stage.
+
+How, then, can diverse candidates translate into accurate predictions across turns? First, candidate diversity erodes across turns when every prompt conditions on the previously selected query, because a single error propagates to all subsequent candidates. Second, a minor join or literal error can cause an otherwise correct candidate to fail execution or return an empty result, and discarding such queries forfeits valid generations. Third, choosing the right candidate from execution outputs poses two difficulties. Semantically different candidates may return identical results on a single database, making single-database outputs insufficient to distinguish them. Conversely, when results differ and two competing answers receive comparable support, execution agreement alone cannot determine which query best fits the dialogue.
+
+% Whether these alternatives survive to the next turn depends on how the system updates its history. If every generator builds on the selected SQL, an incorrect filter can propagate across otherwise distinct generation strategies. Maintaining separate histories preserves alternative interpretations, but the selector must still distinguish disagreements about intent from local errors in SQL. A faulty join or a mismatched literal can cause otherwise consistent candidates to return different results. Discarding the entire query may sacrifice a valid interpretation when the database provides enough evidence to repair the error locally. Even after repair, candidates may disagree about whether an earlier filter still applies. When both interpretations receive comparable support, vote counts alone offer little guidance. The competing queries, however, reveal which condition to reassess in light of the dialogue.
+
+To address these challenges, we propose \textbf{PRESS-SQL}, a training-free framework for multi-turn Text-to-SQL that separates independent exploration from collaborative selection. As shown in Figure~\ref{fig:press-overview}, PRESS-SQL first constructs diverse \emph{candidate chains}, each with its own prompting strategy and prediction history. The chains thus preserve alternative interpretations as the dialogue evolves. Next, PRESS-SQL uses database evidence to repair local errors in otherwise promising queries. Finally, it groups candidates by execution result so that different formulations can support the same answer. When the leading groups receive comparable support on a follow-up, a shared chain draws on the dialogue, the previous submission, and evidence from both groups to rewrite the question in self-contained form and generate an additional candidate. The selector then aggregates support across all candidates and verifies a representative query for the selected answer.
+ % The selector combines the private and shared candidates in an execution-based vote and verifies queries within the winning group. 
+
+Our main contributions are summarized as follows.
+\begin{itemize}
+    \item We propose \textbf{PRESS-SQL}, a training-free framework for multi-turn Text-to-SQL that integrates independent candidate chains, database-guided repair, and collaborative selection.
+    \item We design a collaborative selector that separates answer selection from query verification. It uses agreement across candidates and evidence from the dialogue to choose an answer, then checks whether the queries that produce it remain consistent across database instances.
+    % We devise an on-demand mechanism for sharing evidence across candidate chains. Structural differences between competing queries guide demonstration retrieval, while their conditions and execution results help the shared chain reassess the disputed interpretation.
+    \item On the SParC and CoSQL development sets, PRESS-SQL improves both question-level and interaction-level test-suite accuracy over the baseline. 
+\end{itemize}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{PRESS-SQL-Overview.pdf}
+    \caption{Overview of PRESS-SQL. In this illustration, the candidates differ on whether \emph{their} refers to Marketing staff or all staff. The shared chain contributes an additional query when the alternatives are difficult to distinguish. The selected SQL becomes shared context for the next turn (dashed arrow), while each private chain retains its own history.}
+    \label{fig:press-overview}
+\end{figure*}
+
+% Optional overview for the Method section.
+% \begin{figure*}[t]
+%     \centering
+%     \includegraphics[width=\textwidth]{PRESS-SQL-Figure1-EN.pdf}
+%     \caption{Overview of PRESS-SQL. Private chains maintain separate SQL histories. The shared chain draws on the previous submission and on evidence from competing groups of repaired queries. Its candidate participates in the final vote alongside the private candidates.}
+%     \label{fig:press-overview}
+% \end{figure*}
+
+% Optional overview for the Method section.
+% \begin{figure*}[t]
+%     \centering
+%     \includegraphics[width=\textwidth]{PRESS-SQL-Figure1-EN.pdf}
+%     \caption{Overview of PRESS-SQL. Private chains maintain separate SQL histories. The shared chain draws on the previous submission and on evidence from competing groups of repaired queries. Its candidate participates in the final vote alongside the private candidates.}
+%     \label{fig:press-overview}
+% \end{figure*}
+
+
+
+\section{Related Work}
+
+\subsection{Multi-Turn Text-to-SQL}
+
+In multi-turn Text-to-SQL, a follow-up may change one part of a request while leaving the rest implicit~\citep{yu2019cosql,yu2019sparc}. Earlier utterances record what the user asked for, while the previous SQL query captures how the system interpreted that request. To identify what carries over, parsers can jointly encode these two sources~\citep{zheng2022} or retrieve the schema elements and prior queries most relevant to the current question~\citep{tracksql2025}. Beyond identifying relevant context, Rose-SQL uses changes in the roles of schema elements to infer the structure of the current query~\citep{zhou2026rose}. MTSQL-R1 also uses history for verification, combining dialogue memory with execution feedback to refine predictions~\citep{mtsqlr12026}.
+
+Parsers can use the same historical context in different ways. One approach makes omitted information explicit in the question. \citet{chen2021} rewrite a follow-up as a self-contained question for a single-turn parser, and ACT-SQL elicits a similar rewrite through prompting~\citep{zhang2023act}. CQR-SQL uses self-contained questions as auxiliary supervision during training, allowing the parser to operate directly on the dialogue at inference time~\citep{xiao2022}.
+
+Another approach starts from the previous SQL query and models what has changed. EditSQL learns to copy tokens from the previous query or generate new ones~\citep{zhang2019editsql}, while CoE-SQL prompts an LLM to generate a sequence of edits linking successive queries~\citep{zhang2024coe}.
+
+Rewriting and editing carry different risks. A rewrite may omit a restriction that still applies, whereas an edit may preserve one the user has lifted. PRESS-SQL treats these different uses of history as a source of candidate diversity. Its \emph{candidate chains} can reconstruct the request from the dialogue or build on their own earlier predictions, keeping alternative interpretations available across turns.
+
+\subsection{Multi-Candidate Generation and Selection}
+\label{sec:rw-candidates}
+
+Multiple candidates allow a parser to explore alternative interpretations of a question. Self-consistency samples different reasoning paths under a fixed prompt and aggregates their answers~\citep{wang2023self}, a strategy also evaluated with DAIL-SQL~\citep{gao2024dail}. Other methods vary the prompts~\citep{lee2025mcs} or train generators on different SQL formats~\citep{liu2026xiyan}. Diversity can also arise from the steps used to construct a query. CHASE-SQL combines strategies such as question decomposition and query planning~\citep{pourreza2025chase}, while Alpha-SQL explores alternative construction paths through Monte Carlo tree search~\citep{li2025alpha}.
+
+For selection, CHASE-SQL trains a model to compare queries in pairs~\citep{pourreza2025chase}, whereas XiYan-SQL presents its selector with a list of candidates organized by execution agreement~\citep{liu2026xiyan}. MCS-SQL filters candidates by confidence and presents the remaining queries to an LLM as a multiple-choice question~\citep{lee2025mcs}.
+
+Execution allows syntactically different queries to support the same answer. MBR-EXEC uses agreement on test inputs to approximate semantic equivalence across programs~\citep{shi2022mbrexec}. In Text-to-SQL, however, a local error such as a misspelled literal can split support for an intended answer. DIN-SQL prompts the LLM to correct its own SQL~\citep{pourreza2023din}, and DeepEye-SQL uses diagnostic tools to guide LLM revisions before grouping queries by execution result~\citep{li2026deepeye}. PRESS-SQL uses the database schema and stored values to repair local errors deterministically before grouping.
+
+Conversely, queries with different meanings can agree on a single database instance. For evaluation, \citet{zhong2020} compare predictions with a reference query across a suite of database instances. At inference time, DPC constructs a database to expose differences between candidates and checks their outputs against a Python solution~\citep{li2026dpc}. PRESS-SQL uses additional instances to distinguish among queries that produce the selected answer on the original database.
+
+In the multi-turn setting, \citet{parthasarathi2023} use a query plan model and schema linking to rerank candidates from a fine-tuned T5 model on CoSQL. Prism-SQL generates two alternatives in parallel by editing the previous query and reconstructing a query from the full dialogue. The model then selects between them through self-evaluation~\citep{zhou2025prism}.
+
+PRESS-SQL separates answer selection at the current turn from history retention across turns. Each private chain builds on its own predictions, while the selected query serves as shared context for the next turn. When competing answers receive comparable support on a follow-up, a shared chain uses this context and execution evidence from the competing candidates to propose an additional query. The selector considers it alongside the private candidates.

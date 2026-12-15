@@ -1,0 +1,220 @@
+{
+  "ds": "sparc",
+  "dialogues": 420,
+  "turns": 1233,
+  "planning": {
+    "followups": 813,
+    "no_parseable_recipient": 108,
+    "dropped_edges": 15,
+    "proposal_turns": 2,
+    "peer_edges": 4,
+    "own_edges": 1
+  },
+  "distinct_generated_jobs": 2,
+  "by_type": {
+    "display": {
+      "proposal_turns": 0,
+      "vote_unanimous_proposal_turns": 0,
+      "peer_proposal_turns": 0,
+      "own_proposal_turns": 0,
+      "peer_exclusive_coverage": 0,
+      "peer_exclusive_at_unanimous": 0,
+      "peer_exclusive_rounds": [],
+      "cover_rounds": {
+        "base": 1000,
+        "own": 1000,
+        "peer": 1000
+      },
+      "cover_dialogues": {
+        "base": 269,
+        "own": 269,
+        "peer": 269
+      },
+      "only_peer_can_cover_dialogue": [],
+      "all_slots_covered_but_own_not": 0,
+      "selected_rounds": {
+        "base": 924,
+        "own": 924,
+        "peer": 924
+      },
+      "selected_dialogues": {
+        "base": 228,
+        "own": 228,
+        "peer": 228
+      },
+      "actual_qm_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_qm_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_flip_ids": [],
+      "actual_qm_flip_ids": [],
+      "operations": {}
+    },
+    "comparison": {
+      "proposal_turns": 2,
+      "vote_unanimous_proposal_turns": 0,
+      "peer_proposal_turns": 2,
+      "own_proposal_turns": 1,
+      "peer_exclusive_coverage": 0,
+      "peer_exclusive_at_unanimous": 0,
+      "peer_exclusive_rounds": [],
+      "cover_rounds": {
+        "base": 1000,
+        "own": 1000,
+        "peer": 1000
+      },
+      "cover_dialogues": {
+        "base": 269,
+        "own": 269,
+        "peer": 269
+      },
+      "only_peer_can_cover_dialogue": [],
+      "all_slots_covered_but_own_not": 0,
+      "selected_rounds": {
+        "base": 924,
+        "own": 924,
+        "peer": 924
+      },
+      "selected_dialogues": {
+        "base": 228,
+        "own": 228,
+        "peer": 228
+      },
+      "actual_qm_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_qm_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_flip_ids": [],
+      "actual_qm_flip_ids": [],
+      "operations": {
+        "keep_comparison": 2
+      }
+    },
+    "entity": {
+      "proposal_turns": 0,
+      "vote_unanimous_proposal_turns": 0,
+      "peer_proposal_turns": 0,
+      "own_proposal_turns": 0,
+      "peer_exclusive_coverage": 0,
+      "peer_exclusive_at_unanimous": 0,
+      "peer_exclusive_rounds": [],
+      "cover_rounds": {
+        "base": 1000,
+        "own": 1000,
+        "peer": 1000
+      },
+      "cover_dialogues": {
+        "base": 269,
+        "own": 269,
+        "peer": 269
+      },
+      "only_peer_can_cover_dialogue": [],
+      "all_slots_covered_but_own_not": 0,
+      "selected_rounds": {
+        "base": 924,
+        "own": 924,
+        "peer": 924
+      },
+      "selected_dialogues": {
+        "base": 228,
+        "own": 228,
+        "peer": 228
+      },
+      "actual_qm_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_qm_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_flip_ids": [],
+      "actual_qm_flip_ids": [],
+      "operations": {}
+    },
+    "all": {
+      "proposal_turns": 2,
+      "vote_unanimous_proposal_turns": 0,
+      "peer_proposal_turns": 2,
+      "own_proposal_turns": 1,
+      "peer_exclusive_coverage": 0,
+      "peer_exclusive_at_unanimous": 0,
+      "peer_exclusive_rounds": [],
+      "cover_rounds": {
+        "base": 1000,
+        "own": 1000,
+        "peer": 1000
+      },
+      "cover_dialogues": {
+        "base": 269,
+        "own": 269,
+        "peer": 269
+      },
+      "only_peer_can_cover_dialogue": [],
+      "all_slots_covered_but_own_not": 0,
+      "selected_rounds": {
+        "base": 924,
+        "own": 924,
+        "peer": 924
+      },
+      "selected_dialogues": {
+        "base": 228,
+        "own": 228,
+        "peer": 228
+      },
+      "actual_qm_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_own": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_qm_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_peer_vs_base": {
+        "win": 0,
+        "loss": 0
+      },
+      "actual_im_flip_ids": [],
+      "actual_qm_flip_ids": [],
+      "operations": {
+        "keep_comparison": 2
+      }
+    }
+  }
+}

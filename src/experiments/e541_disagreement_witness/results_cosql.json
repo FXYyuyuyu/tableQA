@@ -1,0 +1,171 @@
+{
+ "frozen_plan": "9cb497b92b5edcc1bacb91d2ed26f06860e2866eed6174c2eae433dee38cc6c7",
+ "routing": {
+  "issue_turns": 55,
+  "has_text_evidence": 0,
+  "has_own_history_evidence": 0,
+  "has_novel_peer_evidence": 0,
+  "Q_no_witness": 2058,
+  "B_no_witness": 2058,
+  "C_no_witness": 2058,
+  "scope_turns": 29,
+  "projection_turns": 26
+ },
+ "proof_counts": {},
+ "diagnostic": {
+  "disagreement_and_original_wrong_pool_correct": 16,
+  "wrong_pool_correct_with_peer_evidence": 0,
+  "wrong_pool_correct_with_own_or_text_evidence": 0,
+  "novel_peer_proofs": 0,
+  "peer_correct_direction_turns": 0,
+  "peer_wrong_direction_turns": 0,
+  "peer_only_correct_eligible_turns": 0
+ },
+ "full": {
+  "turns": 2058,
+  "dialogues": 600,
+  "opportunities": {
+   "A_failed_all_wrong_turns_covered": 51,
+   "Q_can_correct_every_A_error": 0,
+   "Q_has_supported_answer_every_A_error": 0,
+   "B_can_correct_every_A_error": 0,
+   "B_has_supported_answer_every_A_error": 0,
+   "C_can_correct_every_A_error": 0,
+   "C_has_supported_answer_every_A_error": 0,
+   "only_C_can_correct_every_A_error": 0,
+   "only_C_has_supported_answer_every_A_error": 0
+  },
+  "QM": {
+   "A": 1431,
+   "Q": 1431,
+   "B": 1431,
+   "C": 1431
+  },
+  "IM": {
+   "A": 256,
+   "Q": 256,
+   "B": 256,
+   "C": 256
+  },
+  "paired": {
+   "Q-A": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "B-Q": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-B": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-A": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   }
+  }
+ },
+ "excluding_design_database": {
+  "turns": 2054,
+  "dialogues": 599,
+  "opportunities": {
+   "A_failed_all_wrong_turns_covered": 51,
+   "Q_can_correct_every_A_error": 0,
+   "Q_has_supported_answer_every_A_error": 0,
+   "B_can_correct_every_A_error": 0,
+   "B_has_supported_answer_every_A_error": 0,
+   "C_can_correct_every_A_error": 0,
+   "C_has_supported_answer_every_A_error": 0,
+   "only_C_can_correct_every_A_error": 0,
+   "only_C_has_supported_answer_every_A_error": 0
+  },
+  "QM": {
+   "A": 1427,
+   "Q": 1427,
+   "B": 1427,
+   "C": 1427
+  },
+  "IM": {
+   "A": 255,
+   "Q": 255,
+   "B": 255,
+   "C": 255
+  },
+  "paired": {
+   "Q-A": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "B-Q": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-B": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-A": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   }
+  }
+ },
+ "cases": []
+}

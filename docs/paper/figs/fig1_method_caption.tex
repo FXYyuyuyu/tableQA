@@ -1,0 +1,14 @@
+\caption[Independent-Chain SQL for multi-turn Text-to-SQL]{%
+  \textbf{Independent-Chain SQL for multi-turn Text-to-SQL.}
+  (A) At each turn, one frozen language model generates seven candidate queries using five strategies.
+  The dashed arrow carries each chain's own intermediate state and SQL to its next turn.
+  Solid arrows show processing within the current turn.
+  (B) After deterministic repair, each executable candidate votes for its result on the original database.
+  In this two-turn SParC example, all seven return zero rows.
+  Six project only the airline name and one also projects its abbreviation.
+  An empty winning group triggers a recount using query structure.
+  (C) Within the winning group, the selector chooses a default query, keeps candidates that match it on perturbed databases, and votes by SQL structure.
+  A final exclusion check applies here.
+  CVO and APG denote sets of airline IDs with flights departing from the respective airports.
+  The submitted query returns CVO airline names after removing names of airlines that fly from both airports.%
+}

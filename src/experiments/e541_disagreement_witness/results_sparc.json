@@ -1,0 +1,1343 @@
+{
+ "frozen_plan": "b785973a5fa1c14c3e80cd3ae78f8f963580661a6fbdf12808bce9ed60ecfe0b",
+ "routing": {
+  "issue_turns": 60,
+  "has_text_evidence": 1,
+  "has_own_history_evidence": 2,
+  "has_novel_peer_evidence": 1,
+  "Q_no_witness": 1232,
+  "B_no_witness": 1230,
+  "C_no_witness": 1230,
+  "projection_turns": 27,
+  "scope_turns": 33,
+  "B_original_not_refuted": 2,
+  "C_conflict_on_same_disagreement": 1,
+  "role_turns": 1,
+  "grain_turns": 1,
+  "Q_switched": 1,
+  "B_switched": 1,
+  "C_switched": 1,
+  "C_original_not_refuted": 1
+ },
+ "proof_counts": {
+  "scope": {
+   "proofs": 12,
+   "correct_direction": 6,
+   "wrong_direction": 0,
+   "novel_peer_proofs": 3,
+   "novel_peer_correct_direction": 0,
+   "novel_peer_wrong_direction": 0
+  },
+  "grain": {
+   "proofs": 1,
+   "correct_direction": 1,
+   "wrong_direction": 0
+  },
+  "role": {
+   "proofs": 1,
+   "correct_direction": 1,
+   "wrong_direction": 0
+  }
+ },
+ "diagnostic": {
+  "disagreement_and_original_wrong_pool_correct": 16,
+  "wrong_pool_correct_with_peer_evidence": 0,
+  "wrong_pool_correct_with_own_or_text_evidence": 2,
+  "novel_peer_proofs": 3,
+  "peer_correct_direction_turns": 0,
+  "peer_wrong_direction_turns": 0,
+  "peer_only_correct_eligible_turns": 0
+ },
+ "full": {
+  "turns": 1233,
+  "dialogues": 420,
+  "opportunities": {
+   "A_failed_all_wrong_turns_covered": 43,
+   "Q_can_correct_every_A_error": 0,
+   "Q_has_supported_answer_every_A_error": 0,
+   "B_can_correct_every_A_error": 0,
+   "B_has_supported_answer_every_A_error": 0,
+   "C_can_correct_every_A_error": 0,
+   "C_has_supported_answer_every_A_error": 0,
+   "only_C_can_correct_every_A_error": 0,
+   "only_C_has_supported_answer_every_A_error": 0
+  },
+  "QM": {
+   "A": 924,
+   "Q": 925,
+   "B": 925,
+   "C": 925
+  },
+  "IM": {
+   "A": 228,
+   "Q": 228,
+   "B": 228,
+   "C": 228
+  },
+  "paired": {
+   "Q-A": {
+    "QM": [
+     1,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": [
+     [
+      "270",
+      3,
+      true
+     ]
+    ]
+   },
+   "B-Q": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-B": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-A": {
+    "QM": [
+     1,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": [
+     [
+      "270",
+      3,
+      true
+     ]
+    ]
+   }
+  }
+ },
+ "excluding_design_database": {
+  "turns": 1223,
+  "dialogues": 417,
+  "opportunities": {
+   "A_failed_all_wrong_turns_covered": 43,
+   "Q_can_correct_every_A_error": 0,
+   "Q_has_supported_answer_every_A_error": 0,
+   "B_can_correct_every_A_error": 0,
+   "B_has_supported_answer_every_A_error": 0,
+   "C_can_correct_every_A_error": 0,
+   "C_has_supported_answer_every_A_error": 0,
+   "only_C_can_correct_every_A_error": 0,
+   "only_C_has_supported_answer_every_A_error": 0
+  },
+  "QM": {
+   "A": 916,
+   "Q": 916,
+   "B": 916,
+   "C": 916
+  },
+  "IM": {
+   "A": 226,
+   "Q": 226,
+   "B": 226,
+   "C": 226
+  },
+  "paired": {
+   "Q-A": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "B-Q": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-B": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   },
+   "C-A": {
+    "QM": [
+     0,
+     0
+    ],
+    "IM": [
+     0,
+     0
+    ],
+    "QM_flips": []
+   }
+  }
+ },
+ "cases": [
+  {
+   "did": "35",
+   "tid": 1,
+   "db": "college_1",
+   "q": "Which of them took course ACCT-211?",
+   "A": false,
+   "pool": false,
+   "Q": false,
+   "Q_eligible": false,
+   "B": false,
+   "B_eligible": false,
+   "C": false,
+   "C_eligible": false,
+   "slot_ts": [
+    false,
+    false,
+    false
+   ],
+   "recipient": 1,
+   "contrasts": [
+    {
+     "kind": "scope",
+     "slots": [
+      0,
+      1
+     ],
+     "anchor": null,
+     "predicates": [
+      "WHERE student.stu_fname LIKE 'S%' AND class.crs_code = 'ACCT-211'",
+      "WHERE student.stu_lname LIKE 'S%' AND class.crs_code = 'ACCT-211'"
+     ],
+     "witness": {
+      "only_first": null,
+      "only_second": [
+       "324257",
+       "'Smithson'",
+       "'Anne'",
+       "'K'",
+       "'1981-11-15'",
+       "81",
+       "'Jr'",
+       "3.27",
+       "1",
+       "'CIS'",
+       "'2256'",
+       "222"
+      ],
+      "first_rows": 0,
+      "second_rows": 1
+     }
+    },
+    {
+     "kind": "scope",
+     "slots": [
+      0,
+      2
+     ],
+     "anchor": null,
+     "predicates": [
+      "WHERE student.stu_fname LIKE 'S%' AND class.crs_code = 'ACCT-211'",
+      "WHERE (student.stu_lname LIKE 'S%' OR student.stu_fname LIKE 'S%') AND class.crs_code = 'ACCT-211'"
+     ],
+     "witness": {
+      "only_first": null,
+      "only_second": [
+       "324257",
+       "'Smithson'",
+       "'Anne'",
+       "'K'",
+       "'1981-11-15'",
+       "81",
+       "'Jr'",
+       "3.27",
+       "1",
+       "'CIS'",
+       "'2256'",
+       "222"
+      ],
+      "first_rows": 0,
+      "second_rows": 1
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "pass_slot": 0,
+     "fail_slot": 1,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_FNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_fname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_fname"
+      ],
+      "scope": [
+       [
+        "student.stu_fname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 1,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 1,
+     "history_scope": {
+      "source": 1,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_LNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_lname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_lname"
+      ],
+      "scope": [
+       [
+        "student.stu_lname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 0,
+     "fail_slot": 2,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_FNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_fname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_fname"
+      ],
+      "scope": [
+       [
+        "student.stu_fname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 1
+    },
+    {
+     "pass_slot": 2,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 2,
+     "history_scope": {
+      "source": 2,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_LNAME LIKE 'S%' OR STU_FNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_fname LIKE 'S%'"
+         ],
+         [
+          "student.stu_lname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_fname",
+       "student.stu_lname"
+      ],
+      "scope": [
+       [
+        "student.stu_fname LIKE 'S%'"
+       ],
+       [
+        "student.stu_lname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 1
+    }
+   ],
+   "peer_novel": [
+    {
+     "pass_slot": 0,
+     "fail_slot": 1,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_FNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_fname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_fname"
+      ],
+      "scope": [
+       [
+        "student.stu_fname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 0,
+     "fail_slot": 2,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_FNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_fname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_fname"
+      ],
+      "scope": [
+       [
+        "student.stu_fname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 1
+    },
+    {
+     "pass_slot": 2,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "Which of them took course ACCT-211?"
+      },
+      {
+       "turn": 0,
+       "quote": "What information is on students whose name starts with 'S'?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 2,
+     "history_scope": {
+      "source": 2,
+      "quote": "of them",
+      "reference": "of them",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 0,
+        "quote": "What information is on students whose name starts with 'S'?",
+        "sql": "SELECT * FROM STUDENT WHERE STU_LNAME LIKE 'S%' OR STU_FNAME LIKE 'S%'",
+        "scope": [
+         [
+          "student.stu_fname LIKE 'S%'"
+         ],
+         [
+          "student.stu_lname LIKE 'S%'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "student.stu_fname",
+       "student.stu_lname"
+      ],
+      "scope": [
+       [
+        "student.stu_fname LIKE 'S%'"
+       ],
+       [
+        "student.stu_lname LIKE 'S%'"
+       ]
+      ]
+     },
+     "question_id": 1
+    }
+   ],
+   "submissions": {
+    "Q": {
+     "sql": "SELECT STUDENT.* FROM STUDENT JOIN ENROLL ON STUDENT.STU_NUM = ENROLL.STU_NUM JOIN CLASS ON ENROLL.CLASS_CODE = CLASS.CLASS_CODE WHERE STUDENT.STU_LNAME LIKE 'S%' AND CLASS.CRS_CODE = 'ACCT-211'",
+     "status": "no_witness",
+     "eligible": []
+    },
+    "B": {
+     "sql": "SELECT STUDENT.* FROM STUDENT JOIN ENROLL ON STUDENT.STU_NUM = ENROLL.STU_NUM JOIN CLASS ON ENROLL.CLASS_CODE = CLASS.CLASS_CODE WHERE STUDENT.STU_LNAME LIKE 'S%' AND CLASS.CRS_CODE = 'ACCT-211'",
+     "status": "original_not_refuted",
+     "eligible": []
+    },
+    "C": {
+     "sql": "SELECT STUDENT.* FROM STUDENT JOIN ENROLL ON STUDENT.STU_NUM = ENROLL.STU_NUM JOIN CLASS ON ENROLL.CLASS_CODE = CLASS.CLASS_CODE WHERE STUDENT.STU_LNAME LIKE 'S%' AND CLASS.CRS_CODE = 'ACCT-211'",
+     "status": "conflict_on_same_disagreement",
+     "eligible": []
+    }
+   }
+  },
+  {
+   "did": "93",
+   "tid": 2,
+   "db": "manufacturer",
+   "q": "What is the maximim number of shops among these manufacturers?",
+   "A": true,
+   "pool": true,
+   "Q": true,
+   "Q_eligible": false,
+   "B": true,
+   "B_eligible": false,
+   "C": true,
+   "C_eligible": false,
+   "slot_ts": [
+    false,
+    true,
+    true
+   ],
+   "recipient": null,
+   "contrasts": [
+    {
+     "kind": "scope",
+     "slots": [
+      0,
+      1
+     ],
+     "anchor": null,
+     "predicates": [
+      "WHERE manufacturer.open_year >= 1990",
+      "WHERE manufacturer.open_year < 1990"
+     ],
+     "witness": {
+      "only_first": [
+       "35"
+      ],
+      "only_second": [
+       "8"
+      ],
+      "first_rows": 1,
+      "second_rows": 1
+     }
+    },
+    {
+     "kind": "scope",
+     "slots": [
+      0,
+      2
+     ],
+     "anchor": null,
+     "predicates": [
+      "WHERE manufacturer.open_year >= 1990",
+      "WHERE manufacturer.open_year < 1990"
+     ],
+     "witness": {
+      "only_first": [
+       "35"
+      ],
+      "only_second": [
+       "8"
+      ],
+      "first_rows": 1,
+      "second_rows": 1
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "pass_slot": 1,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What is the maximim number of shops among these manufacturers?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about before 1990?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "among these",
+      "reference": "among these",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about before 1990?",
+        "sql": "SELECT * FROM manufacturer WHERE Open_Year < 1990",
+        "scope": [
+         [
+          "manufacturer.open_year < 1990"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "manufacturer.open_year"
+      ],
+      "scope": [
+       [
+        "manufacturer.open_year < 1990"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 1,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What is the maximim number of shops among these manufacturers?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about before 1990?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 1,
+     "history_scope": {
+      "source": 1,
+      "quote": "among these",
+      "reference": "among these",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about before 1990?",
+        "sql": "SELECT * FROM manufacturer WHERE Open_Year < 1990",
+        "scope": [
+         [
+          "manufacturer.open_year < 1990"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "manufacturer.open_year"
+      ],
+      "scope": [
+       [
+        "manufacturer.open_year < 1990"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 1,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What is the maximim number of shops among these manufacturers?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about before 1990?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 2,
+     "history_scope": {
+      "source": 2,
+      "quote": "among these",
+      "reference": "among these",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about before 1990?",
+        "sql": "SELECT * FROM manufacturer WHERE Open_Year < 1990",
+        "scope": [
+         [
+          "manufacturer.open_year < 1990"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "manufacturer.open_year"
+      ],
+      "scope": [
+       [
+        "manufacturer.open_year < 1990"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 2,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What is the maximim number of shops among these manufacturers?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about before 1990?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "among these",
+      "reference": "among these",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about before 1990?",
+        "sql": "SELECT * FROM manufacturer WHERE Open_Year < 1990",
+        "scope": [
+         [
+          "manufacturer.open_year < 1990"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "manufacturer.open_year"
+      ],
+      "scope": [
+       [
+        "manufacturer.open_year < 1990"
+       ]
+      ]
+     },
+     "question_id": 1
+    },
+    {
+     "pass_slot": 2,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What is the maximim number of shops among these manufacturers?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about before 1990?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 1,
+     "history_scope": {
+      "source": 1,
+      "quote": "among these",
+      "reference": "among these",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about before 1990?",
+        "sql": "SELECT * FROM manufacturer WHERE Open_Year < 1990",
+        "scope": [
+         [
+          "manufacturer.open_year < 1990"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "manufacturer.open_year"
+      ],
+      "scope": [
+       [
+        "manufacturer.open_year < 1990"
+       ]
+      ]
+     },
+     "question_id": 1
+    },
+    {
+     "pass_slot": 2,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What is the maximim number of shops among these manufacturers?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about before 1990?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 2,
+     "history_scope": {
+      "source": 2,
+      "quote": "among these",
+      "reference": "among these",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about before 1990?",
+        "sql": "SELECT * FROM manufacturer WHERE Open_Year < 1990",
+        "scope": [
+         [
+          "manufacturer.open_year < 1990"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "manufacturer.open_year"
+      ],
+      "scope": [
+       [
+        "manufacturer.open_year < 1990"
+       ]
+      ]
+     },
+     "question_id": 1
+    }
+   ],
+   "peer_novel": [],
+   "submissions": {
+    "Q": {
+     "sql": "SELECT MAX(Num_of_Shops) FROM manufacturer WHERE Open_Year < 1990",
+     "status": "no_witness",
+     "eligible": []
+    },
+    "B": {
+     "sql": "SELECT MAX(Num_of_Shops) FROM manufacturer WHERE Open_Year < 1990",
+     "status": "no_witness",
+     "eligible": []
+    },
+    "C": {
+     "sql": "SELECT MAX(Num_of_Shops) FROM manufacturer WHERE Open_Year < 1990",
+     "status": "no_witness",
+     "eligible": []
+    }
+   }
+  },
+  {
+   "did": "270",
+   "tid": 3,
+   "db": "debate",
+   "q": "Please also show the dates and venues of debates.",
+   "A": false,
+   "pool": true,
+   "Q": true,
+   "Q_eligible": true,
+   "B": true,
+   "B_eligible": true,
+   "C": true,
+   "C_eligible": true,
+   "slot_ts": [
+    false,
+    false,
+    true
+   ],
+   "recipient": 0,
+   "contrasts": [
+    {
+     "kind": "grain",
+     "slots": [
+      0,
+      2
+     ],
+     "anchor": [
+      "people.people_id"
+     ],
+     "output": [
+      "people.name",
+      "debate.date",
+      "debate.venue"
+     ],
+     "witness": {
+      "key": [
+       "5"
+      ],
+      "visible_combinations": [
+       [
+        "'William B. Maclay'",
+        "'January 21, 2017'",
+        "'Abu Dhabi , UAE'"
+       ],
+       [
+        "'William B. Maclay'",
+        "'October 27, 2015'",
+        "'Manama , Bahrain'"
+       ]
+      ],
+      "suppressed_combination": [
+       "'William B. Maclay'",
+       "'January 21, 2017'",
+       "'Abu Dhabi , UAE'"
+      ]
+     }
+    },
+    {
+     "kind": "role",
+     "slots": [
+      1,
+      2
+     ],
+     "anchor": "people.people_id",
+     "roles": [
+      "debate_people.negative",
+      "debate_people.affirmative"
+     ],
+     "output": [
+      "people.name",
+      "debate.date",
+      "debate.venue"
+     ],
+     "witness": {
+      "only_first": [
+       "'Charles Van Wyck'",
+       "'October 21, 2011'",
+       "'Manama , Bahrain'"
+      ],
+      "only_second": [
+       "'James Humphrey'",
+       "'January 12, 2017'",
+       "'Dubai , UAE'"
+      ],
+      "first_rows": 5,
+      "second_rows": 5
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "pass_slot": 2,
+     "fail_slot": 0,
+     "utterances": [
+      {
+       "turn": 3,
+       "quote": "Please also show the dates and venues of debates."
+      }
+     ],
+     "reason": "explicit_record_attributes",
+     "source": "text",
+     "question_id": 0
+    },
+    {
+     "pass_slot": 2,
+     "fail_slot": 1,
+     "utterances": [
+      {
+       "turn": 1,
+       "quote": "How about the affirmative side?"
+      },
+      {
+       "turn": 3,
+       "quote": "Please also show the dates and venues of debates."
+      }
+     ],
+     "reason": "explicit_role",
+     "source": "text",
+     "question_id": 1
+    }
+   ],
+   "peer_novel": [],
+   "submissions": {
+    "Q": {
+     "sql": "SELECT people.Name, debate.Date, debate.Venue FROM people JOIN debate_people ON people.People_ID = debate_people.Affirmative JOIN debate ON debate_people.Debate_ID = debate.Debate_ID",
+     "status": "switched",
+     "eligible": [
+      2
+     ],
+     "witnessed_pairs": [
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       1
+      ]
+     ]
+    },
+    "B": {
+     "sql": "SELECT people.Name, debate.Date, debate.Venue FROM people JOIN debate_people ON people.People_ID = debate_people.Affirmative JOIN debate ON debate_people.Debate_ID = debate.Debate_ID",
+     "status": "switched",
+     "eligible": [
+      2
+     ],
+     "witnessed_pairs": [
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       1
+      ]
+     ]
+    },
+    "C": {
+     "sql": "SELECT people.Name, debate.Date, debate.Venue FROM people JOIN debate_people ON people.People_ID = debate_people.Affirmative JOIN debate ON debate_people.Debate_ID = debate.Debate_ID",
+     "status": "switched",
+     "eligible": [
+      2
+     ],
+     "witnessed_pairs": [
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       1,
+       2,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "did": "381",
+   "tid": 2,
+   "db": "music_1",
+   "q": "What about the duration, file size and format of those songs, order the results by title?",
+   "A": false,
+   "pool": true,
+   "Q": false,
+   "Q_eligible": false,
+   "B": false,
+   "B_eligible": false,
+   "C": false,
+   "C_eligible": false,
+   "slot_ts": [
+    false,
+    false,
+    true
+   ],
+   "recipient": 0,
+   "contrasts": [
+    {
+     "kind": "scope",
+     "slots": [
+      0,
+      1
+     ],
+     "anchor": null,
+     "predicates": [
+      "WHERE song.genre_is = 'pop'",
+      ""
+     ],
+     "witness": {
+      "only_first": null,
+      "only_second": [
+       "'Aj ei akash'",
+       "'4:30'",
+       "'4.10 MB'",
+       "'mp4'"
+      ],
+      "first_rows": 1,
+      "second_rows": 6
+     }
+    },
+    {
+     "kind": "projection",
+     "slots": [
+      0,
+      2
+     ],
+     "anchor": null,
+     "output": [
+      [
+       "song.song_name",
+       "files.duration",
+       "files.file_size",
+       "files.formats"
+      ],
+      [
+       "files.duration",
+       "files.file_size",
+       "files.formats"
+      ]
+     ],
+     "witness": {
+      "columns": [
+       4,
+       3
+      ],
+      "first_only": [
+       "song.song_name"
+      ],
+      "second_only": [],
+      "row_counts": [
+       1,
+       1
+      ]
+     }
+    }
+   ],
+   "evidence": [
+    {
+     "pass_slot": 0,
+     "fail_slot": 1,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What about the duration, file size and format of those songs, order the results by title?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about that of pop songs?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 0,
+     "history_scope": {
+      "source": 0,
+      "quote": "of those",
+      "reference": "of those",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about that of pop songs?",
+        "sql": "SELECT AVG(files.duration) FROM song JOIN files ON song.f_id = files.f_id WHERE song.genre_is = 'pop'",
+        "scope": [
+         [
+          "song.genre_is = 'pop'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "song.genre_is"
+      ],
+      "scope": [
+       [
+        "song.genre_is = 'pop'"
+       ]
+      ]
+     },
+     "question_id": 0
+    },
+    {
+     "pass_slot": 0,
+     "fail_slot": 1,
+     "utterances": [
+      {
+       "turn": 2,
+       "quote": "What about the duration, file size and format of those songs, order the results by title?"
+      },
+      {
+       "turn": 1,
+       "quote": "How about that of pop songs?"
+      }
+     ],
+     "reason": "history_membership_scope",
+     "source": 2,
+     "history_scope": {
+      "source": 2,
+      "quote": "of those",
+      "reference": "of those",
+      "mode": "retain",
+      "history": [
+       {
+        "turn": 1,
+        "quote": "How about that of pop songs?",
+        "sql": "SELECT AVG(T2.duration) FROM song AS T1 JOIN files AS T2 ON T1.f_id = T2.f_id WHERE T1.genre_is = 'pop'",
+        "scope": [
+         [
+          "song.genre_is = 'pop'"
+         ]
+        ]
+       }
+      ],
+      "objects": [
+       "song.genre_is"
+      ],
+      "scope": [
+       [
+        "song.genre_is = 'pop'"
+       ]
+      ]
+     },
+     "question_id": 0
+    }
+   ],
+   "peer_novel": [],
+   "submissions": {
+    "Q": {
+     "sql": "SELECT song.song_name, files.duration, files.file_size, files.formats FROM song JOIN files ON song.f_id = files.f_id WHERE song.genre_is = 'pop' ORDER BY song.song_name",
+     "status": "no_witness",
+     "eligible": []
+    },
+    "B": {
+     "sql": "SELECT song.song_name, files.duration, files.file_size, files.formats FROM song JOIN files ON song.f_id = files.f_id WHERE song.genre_is = 'pop' ORDER BY song.song_name",
+     "status": "original_not_refuted",
+     "eligible": []
+    },
+    "C": {
+     "sql": "SELECT song.song_name, files.duration, files.file_size, files.formats FROM song JOIN files ON song.f_id = files.f_id WHERE song.genre_is = 'pop' ORDER BY song.song_name",
+     "status": "original_not_refuted",
+     "eligible": []
+    }
+   }
+  }
+ ]
+}
