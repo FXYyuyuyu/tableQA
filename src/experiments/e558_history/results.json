@@ -1,0 +1,50 @@
+{
+  "sparc": {
+    "reuse": {
+      "main": 3261,
+      "shared_all": 3618,
+      "new": 211,
+      "six": 128
+    },
+    "sixprivate": {
+      "mean": 64.57467442504849,
+      "coverage": 1012,
+      "follow": 634,
+      "unique": 57,
+      "qm": 895,
+      "im": 232
+    },
+    "sixshared": {
+      "mean": 67.2069825436409,
+      "coverage": 975,
+      "follow": 597,
+      "unique": 24,
+      "qm": 889,
+      "im": 232
+    }
+  },
+  "cosql": {
+    "reuse": {
+      "main": 2406,
+      "shared_all": 3236,
+      "new": 182,
+      "six": 218
+    },
+    "sixprivate": {
+      "mean": 62.54551473022178,
+      "coverage": 788,
+      "follow": 550,
+      "unique": 39,
+      "qm": 706,
+      "im": 117
+    },
+    "sixshared": {
+      "mean": 64.20059582919563,
+      "coverage": 773,
+      "follow": 535,
+      "unique": 29,
+      "qm": 700,
+      "im": 116
+    }
+  }
+}

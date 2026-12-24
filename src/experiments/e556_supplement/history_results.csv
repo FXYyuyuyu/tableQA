@@ -1,0 +1,5 @@
+ds,method,N,QM,IM,Cov,AvgSlot,correct,dialogs,covered
+sparc,sixprivate,1203,73.07,53.32,83.37,64.03,879,225,1003
+sparc,sixshared,1203,72.73,52.84,80.38,66.56,875,223,967
+cosql,sixprivate,1007,69.81,39.93,78.15,62.38,703,117,787
+cosql,sixshared,1007,69.12,39.59,76.07,63.64,696,116,766

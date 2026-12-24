@@ -1,15 +1,21 @@
 \documentclass[11pt,a4paper]{article}
-\usepackage[UTF8]{ctex}
+\usepackage[UTF8,scheme=plain]{ctex}
+\usepackage{tabularx,multirow,placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\setlength{\emergencystretch}{1.5em}
 \usepackage{amsmath,amssymb}
 \usepackage{algorithm,algpseudocode}
 \usepackage{booktabs,longtable,array}
 \usepackage{graphicx}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
 \usepackage[round]{natbib}
 \usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
 \usepackage{geometry}
 \geometry{margin=2.5cm}
 
-\title{ title}
+\title{PRESS-SQL: Diverse Candidate Chains with On-Demand Evidence Sharing for Multi-Turn Text-to-SQL}
 \author{}
 \date{}
 
@@ -17,414 +23,574 @@
 \maketitle
 
 \begin{abstract}
-
+In multi-turn Text-to-SQL, a single mistaken prediction can affect every subsequent candidate if all generation strategies inherit the same query. We present PRESS-SQL, a training-free framework that separates independent exploration from collaborative selection. Six candidate chains follow their own histories. The system repairs local SQL errors using the database schema and stored values, then groups candidates by execution result. When two answers receive comparable support on a follow-up, a shared chain consults the preceding decision and evidence from both groups. It rewrites the question in self-contained form and generates one additional query for the vote. The selector verifies agreement within the winning group on additional database instances. With Qwen3-8B, PRESS-SQL achieves question-level and interaction-level test-suite accuracies of 74.73\% and 55.69\% on SParC and 71.10\% and 41.64\% on CoSQL. Compared with shared histories, private histories increase the share of follow-ups with a correct candidate by 4.74 percentage points on SParC and 2.10 on CoSQL. Arbitration is invoked on fewer than 8\% of turns in either benchmark. On 16 of the 17 turns it corrects, the private pool already contains a correct query.
 \end{abstract}
 
+
+% ---
 \section{Introduction}
+\label{sec:introduction}
 
-The Text-to-SQL task involes translating natural language questions into executable SQL queries over a given relational database, allowing non-expert users to interact with structured data directly~\citep{liu2025survey,hong2025survey,luo2025tutorial}. Early approaches primarily relied on task-specific models trained on large, manually annotated question--SQL pairs,incurring substantial re-annotation and retraining costs when transferred to unseen schemas or domains.Large language models (LLMs) offer a training-free alternative via prompting and in-context learning (ICL)~\citep{brown2020gpt3,dong2024icl,liu2025survey}，where LLMs synthesize SQL queries without task-specific parameter updates from task instructions alone (zero-shot prompting) or contexts augmented with input--output demonstrations (few-shot ICL). Building on this capability, prompting-based approaches improve generation quality via structured prompt design, demonstration retrieval, and intermediate reasoning steps, as exemplified by ACT-SQL, DIN-SQL, and DAIL-SQL~\citep{zhang2023act,pourreza2023din,gao2024dail}.
+Text-to-SQL translates natural language questions into executable SQL queries over a relational database, enabling non-expert users to query structured data directly~\citep{liu2025survey,hong2025survey,luo2025tutorial}. Early approaches relied primarily on task-specific models trained on annotated question--SQL pairs, incurring substantial re-annotation and retraining costs when transferred to unseen schemas or domains. Large language models (LLMs) offer a training-free alternative through prompting without task-specific parameter updates~\citep{brown2020gpt3,dong2024icl}. Building on this capability, ACT-SQL, DIN-SQL, and DAIL-SQL improve SQL generation through intermediate reasoning, task decomposition, and demonstration selection respectively~\citep{zhang2023actsql,pourreza2023dinsql,gao2024dailsql}.
 
-However, LLM outputs exhibit pronounced sensitivity to prompt formulation. Because LLMs generate tokens autoregressively conditioned on the input sequence, variations in prompt wording, structure, or demonstrations shift the conditional output distribution; consequently, semantically equivalent prompts with different surface forms can yield divergent outputs~\citep{sclar2024sensitivity,lee2025mcs}.  This sensitivity is particularly acute in Text-to-SQL: given the strict syntax and executable semantics of SQL, a localized error in a table, join, or value can render the entire query incorrect.
 
-To mitigate this instability,recent studies increasingly adopt a generate--execute--select paradigm, producing multiple candidate queries before selecting a final prediction~\citep{pourreza2025chase,lee2025mcs,li2026deepeye,han2026r3sql,jeong2026mapsql}.  When an individual generation fails, a selector can still recover a correct query as long as one appears in the candidate set. 
-Moreover, SQL executability provides a direct signal for selection~\citep{shi2022mbrexec}.Consequently,semantically equivalent queries yield identical outputs,allowing the selector to compare candidates by execution behavior rather than surface syntax~\citep{shi2022mbrexec}.
+However, LLM outputs are sensitive to prompt formulation. Because LLMs generate tokens sequentially from the input text, changes in instruction wording or prompt formatting shift their output distributions. Consequently, semantically equivalent prompts with different surface forms can yield divergent outputs~\citep{sclar2024sensitivity}.  This sensitivity is particularly acute in Text-to-SQL: given the strict syntax and executable semantics of SQL, a localized error in a table, join, or value can render the entire query incorrect.
 
-Existing multi-candidate methods primarily focus on single-turn Text-to-SQL, selecting the correct query for each standalone question~\citep{pourreza2025chase,lee2025mcs,han2026r3sql}. In real-world scenarios, however, users often clarify their intent over multiple turns by asking follow-ups, refining prior results, or shifting topics~\citep{yu2019sparc,yu2019cosql}.Unlike single-turn parsing, multi-turn Text-to-SQL involves questions that may depend on prior turns through coreference or ellipsis, while the target SQL often modifies the preceding query. Errors in earlier turns can also propagate to subsequent predictions through these cross-turn dependencies~\citep{zhang2024coe,tracksql2025}. Single-turn multi-candidate methods therefore cannot be directly applied to multi-turn scenarios.
 
-For multi-turn Text-to-SQL, \citet{parthasarathi2023} generate candidates via constrained beam search from a fine-tuned T5 model and rerank them to select the final query.These candidates come from a single beam-search pass of one model, sharing the same input and underlying distribution and thus having limited diversity. Reranking can reorder existing candidates, yet final accuracy remains bounded by the oracle upper bound of the candidate set.Once the candidate set omits the ground-truth query, no downstream reranker can recover it~\citep{han2026r3sql}. Raising this upper bound requires introducing diversity directly at the candidate generation stage.
+To mitigate this sensitivity, recent studies increasingly adopt a \emph{generate--execute--select} paradigm, producing multiple candidate queries before choosing a final prediction~\citep{pourreza2025chasesql,lee2025mcssql,li2026deepeyesql,han2026r3sql,jeong2026mapsql}. Generating diverse candidates raises the chance of including a correct query, while requiring a selector to choose among them. Since syntactically different queries can
+yield the same answer, agreement on execution results provides a
+natural criterion for selection~\citep{shi2022mbrexec}. In
+\emph{execution-based voting}, candidates that return the same result form a group, with one vote per executable query. The final query is selected from the group with the most votes~\citep{sun2023sqlprompt}.
+% Generating diverse candidates can increase the likelihood that at
+% least one is correct. A common approach is execution-based voting, which adapts self-consistency to Text-to-SQL by grouping candidate queries according to their execution results~\citep{shi2022mbrexec,pourreza2025chase}.
+% Rather than voting over SQL strings, each candidate casts a vote for its execution result, allowing syntactically different queries that return the same result to contribute to the same answer.
 
-Using diverse generation strategies in multi-turn dialogue creates a trade-off between isolating errors and keeping histories consistent. Different strategies interpret earlier intent differently and carry different joins and filters into later turns. If all strategies are updated with the selected query after each turn, their histories become similar, and one wrong selection affects all of them. Keeping histories separate preserves diversity, but an early error can persist in one strategy and mislead its later predictions. Small local errors can also discard otherwise correct candidates before selection, and execution on a single database cannot distinguish queries that differ in meaning but return the same result.
+Existing multi-candidate methods primarily focus on single-turn Text-to-SQL, selecting the correct query for each self-contained question~\citep{pourreza2025chasesql,lee2025mcssql,han2026r3sql}. In practice, however, users often express their intent over multiple turns, referring to previous results, refining constraints, or shifting topics~\citep{yu2019sparc,yu2019cosql}. Unlike single-turn parsing, multi-turn Text-to-SQL involves questions that may depend on prior turns through coreference or ellipsis, while the target SQL often modifies the previous query. Errors in earlier turns can also propagate to subsequent queries through these cross-turn dependencies~\citep{zhang2024coesql,chen2025tracksql}. Single-turn multi-candidate methods therefore cannot be directly applied to multi-turn Text-to-SQL.
 
-To address these challenges, we propose \textbf{[MethodName]}, a training-free framework that redesigns candidate generation, repair, and selection for multi-turn Text-to-SQL.For generation, \textbf{[MethodName]} constructs diverse \emph{candidate chains} with a frozen LLM,varying dialogue history usage, query decomposition, and reasoning with demonstrations. Each chain applies a distinct strategy over its own independent dialogue history across turns, broadening candidate diversity and raising the oracle upper bound of the candidate set (§\ref{sec:chains}). For repair, a deterministic pre-selection step fixes localized join, literal, and semantic errors using the database schema and contents, so minor errors do not eliminate otherwise correct candidates (§\ref{sec:consensus}). For selection, \textbf{[MethodName]} groups executable candidates by execution result and resolves ties among execution-equivalent queries using perturbed database instances and cross-turn entity-count and exclusion checks, selecting the final query without a trained selector or an LLM judge (§\ref{sec:consensus}).
+For multi-turn Text-to-SQL, \citet{parthasarathi2023odyssey} generate candidate queries via constrained beam search with a fine-tuned T5 model and rerank them to select the final query. Candidates come from a single beam-search pass of one model, sharing the same input and underlying distribution and thus having limited diversity. Since reranking can only reorder existing candidates, its accuracy is capped by the oracle upper bound of the candidate set~\citep{han2026r3sql}. If the candidate set lacks the ground-truth query, no downstream reranker can recover it. A natural way to raise this bound is to introduce diversity directly at the candidate generation stage.
+% Raising this ceiling requires introducing diversity directly at the candidate generation stage.
+% How, then, can diverse candidates translate into accurate predictions across turns? First, candidate diversity erodes across turns when every prompt is based on the previously selected query, because a single error propagates to all subsequent candidates. Second, a minor join or literal error can cause an otherwise correct candidate to fail execution or return an empty result, and discarding such queries forfeits valid generations. Third, choosing the right candidate from execution outputs poses two difficulties. Semantically different candidates may return identical results on a single database, making single-database outputs insufficient to distinguish them. Conversely, when results differ and two competing answers receive comparable support, execution agreement alone cannot determine which query best fits the dialogue.
 
-Our main contributions are summarized as follows:
+Extending this paradigm to multi-turn Text-to-SQL raises three problems. First, the diversity introduced by different prompts may diminish across turns when all strategies build on the previously selected query. If the selected query is incorrect, even strategies that produced a correct candidate may inherit the error. Both risks motivate maintaining a separate history for each generation strategy. The question then is how to choose among independently generated candidates. Semantically distinct queries may fall into the same group because they return identical results on a single database instance. Different groups may also receive similar numbers of votes, making it difficult to choose among them. Third, a local SQL error can also cause a query to return an incorrect result and thereby skew the vote. When the database provides enough evidence to correct the error, discarding the candidate wastes part of the generation budget.
+% local errors may cause queries to fail execution or return unintended empty results. Discarding such queries eliminates candidates that could potentially be recovered through repair.
+% A local SQL error can also distort the vote by changing the result a candidate returns. When the database provides enough evidence to correct the error, discarding the candidate wastes part of the generation budget.
+
+To address these challenges, we propose \textbf{PRESS-SQL}, a training-free framework for multi-turn Text-to-SQL that combines \emph{independent exploration} with \emph{collaborative selection}. We introduce \emph{candidate chains} to model dependencies across turns. Each private chain maintains its own history and generates one query per turn. We construct diverse chains by varying how they use this history, decompose questions, and select demonstrations.For selection, executable candidates are grouped by result, and each contributes one vote to its group. The framework maintains a \emph{shared decision state} (SDS) across turns. The SDS combines the previously selected query with summaries of the queries and results in the two leading groups. On follow-up questions, a close vote triggers a shared chain. It uses the SDS to rewrite the question in self-contained form and generate a new candidate for the final vote. We select the final query by comparing candidates in the winning group on additional database instances. When a query returns an incorrect result, the error may be confined to a single SQL component. We therefore use the database schema and stored values to repair local errors before voting. This preserves correctly generated components without requiring another model call.
+
+% The chain uses this state and the user's earlier questions to rewrite the follow-up as a self-contained question. The SQL query it generates from this rewrite enters the final vote alongside the private candidates. The selector then compares the queries in the winning group on additional database instances. The query it selects becomes the shared reference for the next turn.The chains thus preserve alternative interpretations as the dialogue evolves. 
+
+
+
+Our main contributions are summarized as follows.
 \begin{itemize}
-    \item We propose \textbf{[MethodName]}, a training-free multi-candidate framework for multi-turn Text-to-SQL that raises the oracle upper bound across turns via diverse candidate chains
-    \item We design a deterministic repair and execution-based selection method that corrects local errors using the database schema and contents prior to grouping candidates by execution results, and resolves ties among execution-equivalent queries via perturbed database instances and cross-turn entity-count and exclusion checks without a trained selector or an LLM judge.We also analyze different history-update strategies and their effect on follow-up-question accuracy and dialogue-level accuracy (§\ref{sec:consensus}).
-    \item Extensive experiments on SParC and CoSQL show that \textbf{[MethodName]} achieves the best question-level accuracy.
-
+    \item We propose \textbf{PRESS-SQL}, a training-free framework for multi-turn Text-to-SQL that integrates independent candidate chains, database-guided repair, and collaborative selection.
+    \item We design independent candidate chains and introduce a shared decision state for collaborative selection. When the vote is close, a shared chain uses the SDS to reformulate the question and generate an additional candidate.
+    % We design a collaborative selector that separates answer selection from query verification. It uses agreement across candidates and evidence from the dialogue to choose an answer, then checks whether the queries that produce it remain consistent across database instances.We introduce a shared decision state for comparing independently generated candidates against the previously selected query. Differences in how the candidates modify that query guide the retrieval of demonstrations for the shared chain.
+    % We devise an on-demand mechanism for sharing evidence across candidate chains. Structural differences between competing queries guide demonstration retrieval, while their conditions and execution results help the shared chain reassess the disputed interpretation.
+    \item On the SParC and CoSQL development sets, PRESS-SQL improves both question-level and interaction-level test-suite accuracy over the baseline. 
 \end{itemize}
+
+
 
 
 
 
 \section{Related Work}
+\label{sec:related-work}
 
 \subsection{Multi-Turn Text-to-SQL}
 
-Multi-turn Text-to-SQL requires a model to interpret the current question in light of the preceding dialogue and generate SQL accordingly. In follow-up questions, users often reuse entities and filter conditions from earlier turns through coreference or ellipsis, so the current question alone may not determine the full query intent~\citep{yu2019sparc,yu2019cosql}.
+In multi-turn Text-to-SQL, a follow-up may change one part of a request while leaving the rest implicit~\citep{yu2019cosql,yu2019sparc}. Earlier utterances record what the user asked for, while the previous SQL query captures how the parser interpreted that request. To identify what carries over, parsers can jointly encode these two sources~\citep{zheng2022hiesql} or retrieve the schema elements and prior queries most relevant to the current question~\citep{chen2025tracksql}. Beyond identifying relevant context, Rose-SQL uses changes in the roles of schema elements to infer the structure of the current query~\citep{zhou2026rosesql}. MTSQL-R1 also uses history for verification, combining dialogue memory with execution feedback to refine predictions~\citep{guo2026mtsqlr1}.
 
-One line of work completes the question before generating SQL. \citet{chen2021} use a rewriting model to turn context-dependent follow-ups into self-contained questions, which are then passed to a single-turn parser. ACT-SQL carries this idea over to in-context learning, prompting an LLM to rewrite the question and then parse it~\citep{zhang2023act}. \citet{xiao2022} instead use self-contained questions as auxiliary supervision during training, so that at inference the model generates SQL directly from the original dialogue.
+Parsers can use the same historical context in different ways. One approach makes omitted information explicit in the question. \citet{chen2021decoupled} rewrite a follow-up as a self-contained question for a single-turn parser, and ACT-SQL elicits a similar rewrite through prompting~\citep{zhang2023actsql}. CQR-SQL uses self-contained questions as auxiliary supervision during training, allowing the parser to operate directly on the dialogue at inference time~\citep{xiao2022cqrsql}.
 
-Another line of work reuses the tables, join relations, and filter conditions already established in the previous SQL or in an explicitly maintained dialogue state, and decides which conditions to retain and which to update. \citet{zhang2019editsql} construct the current query from the previous SQL through token-level editing, while CoE-SQL represents in the prompt the edit operations required to go from the previous query to the current one~\citep{zhang2024coe}. Because the previous SQL is the model's own earlier prediction, deciding which of its content to retain becomes a central question. HIE-SQL jointly encodes the history questions and the previously predicted SQL~\citep{zheng2022}. Track-SQL uses two extractive modules to track the schema and context information relevant to the current question~\citep{tracksql2025}. Rose-SQL infers the structure of the current query by tracking how roles and states evolve over the dialogue~\citep{zhou2026rose}. MTSQL-R1 further introduces execution feedback and a persistent dialogue memory, enabling the model to check and revise the current query~\citep{mtsqlr12026}.However, all of these methods produce a single SQL per turn along one reasoning path and feed it into later turns. A rewrite that drops an earlier condition, or an edit that keeps an erroneous one, has no alternative to fall back on, and the error propagates through the rest of the dialogue.
+Another approach starts from the previous SQL query and models what has changed. EditSQL learns to copy tokens from the previous query or generate new ones~\citep{zhang2019editsql}, while CoE-SQL prompts an LLM to generate a sequence of edits linking successive queries~\citep{zhang2024coesql}.
 
-% Previous predictions can preserve the constraints a follow-up question needs, but they can equally carry erroneous constraints into later turns. Question rewriting and SQL editing both supply omitted information, yet they depend on different intermediate results: the former may drop conditions from earlier turns during rewriting, whereas the latter may retain errors from the previous prediction. This raises the question of whether, when one strategy fails on a follow-up, another can still produce the correct query, and whether the system can identify it.
+Rewriting and editing carry different risks. A rewrite may omit a restriction that still applies, whereas an edit may preserve one the user has lifted. PRESS-SQL treats these different uses of history as a source of candidate diversity. Its \emph{candidate chains} can reconstruct the request from the dialogue or build on their own earlier predictions, keeping alternative interpretations available across turns.
 
-
-% LLM-generated SQL is sensitive to the exemplars in the prompt and to how the database schema is presented~\citep{gao2024dail,lee2025mcs}. To reduce the instability of single-pass generation, multi-candidate methods produce several SQL queries for the same question and then select the final answer. 
 \subsection{Multi-Candidate Generation and Selection}
+\label{sec:rw-candidates}
 
+Multiple candidates allow a parser to explore alternative interpretations of a question. Self-consistency samples different reasoning paths under a fixed prompt and aggregates their answers~\citep{wang2023selfconsistency}, a strategy also evaluated with DAIL-SQL~\citep{gao2024dailsql}. Other methods vary the prompts~\citep{lee2025mcssql} or train generators on different SQL formats~\citep{liu2026xiyansql}. Diversity can also arise from the steps used to construct a query. CHASE-SQL combines strategies such as question decomposition and query planning~\citep{pourreza2025chasesql}, while Alpha-SQL explores alternative construction paths through Monte Carlo tree search~\citep{li2025alphasql}.
 
-LLM-generated SQL is sensitive to the exemplars and schema representation in the prompt (Gao et al., 2024; Lee et al., 2025), which motivates generating multiple candidates per question. Self-consistency samples repeatedly from one prompt and votes over the answers (Wang et al., 2023), but yields only marginal gains on Text-to-SQL (Gao et al., 2024), as the sampled candidates largely share one reasoning path. Later work diversifies the generation itself: CHASE-SQL combines divide-and-conquer, query-plan, and example-synthesis strategies (Pourreza et al., 2025), MCS-SQL uses multiple prompts (Lee et al., 2025), XiYan-SQL fine-tunes generators on different SQL representations (Liu et al., 2026), DeepEye-SQL runs three generators with distinct reasoning paradigms (Li et al., 2026a), and Alpha-SQL explores alternative SQL construction paths with Monte Carlo tree search (Li et al., 2025). However, these methods operate at the level of a single question. In a multi-turn dialogue, two strategies with different reasoning steps can still fail on the same turn if they inherit the same erroneous history. Differences between strategies observed on isolated questions therefore offer limited guidance on which strategies to combine over a whole dialogue.
+For selection, CHASE-SQL trains a model to compare queries in pairs~\citep{pourreza2025chasesql}, whereas XiYan-SQL presents its selector with a list of candidates organized by execution agreement~\citep{liu2026xiyansql}. MCS-SQL filters candidates by confidence and presents the remaining queries to an LLM as a multiple-choice question~\citep{lee2025mcssql}.
 
-Once the candidate set contains the correct query, selecting the final query from the candidates is the second challenge. Learned selectors compare candidates pairwise (Pourreza et al., 2025; Liu et al., 2026), or ask an LLM to choose among the candidates retained after confidence filtering (Lee et al., 2025). Execution-based methods instead rely on outputs: MBR-Exec selects by output agreement (Shi et al., 2022), and DeepEye-SQL checks candidates with deterministic tools, revises detected defects with the LLM, and clusters execution results to estimate confidence (Li et al., 2026a). Since a single database instance may fail to separate query semantics, test-suite evaluation executes queries on multiple instances (Zhong et al., 2020), and DPC adopts this idea by letting LLM agents construct a minimal distinguishing database and cross-check candidates against a Python/Pandas solution (Li et al., 2026b). However, model-based judges may share the biases of the candidates they evaluate, execution voting on one database cannot separate queries that agree on it, and discarding a candidate with a local error also discards its correctly generated structure.
-% Our method instead corrects such errors deterministically before execution voting, so that the repaired query still participates in the selection for the current turn.Accordingly, after voting on the original database, we compare the candidates in the winning group on additional database instances to select the answer for the current turn.
+Execution allows syntactically different queries to support the same answer. MBR-EXEC uses agreement on test inputs to approximate semantic equivalence across programs~\citep{shi2022mbrexec}. In Text-to-SQL, however, a local error such as a misspelled literal can split support for an intended answer. DIN-SQL prompts the LLM to correct its own SQL~\citep{pourreza2023dinsql}, and DeepEye-SQL uses diagnostic tools to guide LLM revisions before grouping queries by execution result~\citep{li2026deepeyesql}. PRESS-SQL uses the database schema and stored values to repair local errors deterministically before grouping.
 
-In the multi-turn setting, Parthasarathi et al. (2023) combine multi-task training with n-best reranking for a fine-tuned T5 model on CoSQL, using a query-plan classifier and schema linking over the current and previous questions. However, all candidates come from one model conditioned on the same dialogue context, and the work does not address how earlier predictions should be carried into later turns.When candidates are produced by different strategies, each conditioning on its own previous SQL, which answer each chain should inherit becomes an open question.  
-\section{Method}
+Conversely, queries with different meanings can agree on a single database instance. For evaluation, \citet{zhong2020testsuite} compare predictions with a reference query across a suite of database instances. At inference time, DPC constructs a database to expose differences between candidates and checks their outputs against a Python solution~\citep{li2026dpc}. PRESS-SQL uses additional instances to distinguish among queries that produce the selected answer on the original database.
+
+In the multi-turn setting, \citet{parthasarathi2023odyssey} use a query plan model and schema linking to rerank candidates from a fine-tuned T5 model on CoSQL. Prism-SQL generates two alternatives in parallel by editing the previous query and reconstructing a query from the full dialogue. The model then selects between them through self-evaluation~\citep{zhou2025prismsql}.
+
+PRESS-SQL separates answer selection at the current turn from history retention across turns. Each private chain builds on its own predictions, while the selected query serves as shared context for the next turn. When competing answers receive comparable support on a follow-up, a shared chain uses this context and execution evidence from the competing candidates to propose an additional query.
+
+\section{Methodology}
 \label{sec:method}
-
-\subsection{Method Overview}
 \label{sec:overview}
 
-Multi-turn Text-to-SQL must solve two problems.
-First, it must retain conditions that a follow-up may reuse.
-For example, if the previous SQL omits the departure airport, directly editing that query may continue to omit this condition.
-Second, it must select the correct answer when several interpretations can execute.
-If the original database lacks records that distinguish two interpretations, two queries may return the same result while retaining different semantic conditions.
+At turn $t$, the system observes a database $D$ with schema $S$ and the user questions $q_{1:t}$. It must return a single SQL query $\hat y_t$. Consider the request \emph{“List the staff in Marketing”} followed by \emph{“Also show their offices.”} The second question adds an output column and leaves the department implicit. A chain that correctly identified Marketing can still answer the follow-up even if the system omitted the department in its first submission, provided that the chain retains its own interpretation.
 
-Given a database $B$, the system at round $t$ uses only the questions up to the current round $q_{\le t}$, the database $B$, and its own previous prediction history to submit a query $\hat{y}_t$, without annotated historical SQL.
-As Figure~\ref{fig:method} shows, the same frozen model first generates candidates independently along $K$ diverse chains, each starting from the explanation retained by its own chain in the previous round.
-The system then repairs local errors in the candidates and aggregates support for the same answer by execution results on the original database.
-Finally, it combines question constraints with the candidates' behaviour on perturbed instances to select a representative from the supported queries and submit it.
-In the next round, each chain continues from its own history.
-% Apart from the $K$ model calls for generating candidates along each chain, the repair, aggregation, and selection steps are deterministic.
+PRESS-SQL maintains two kinds of history (Figure~\ref{fig:press-overview}). Each chain consults its private predictions during \emph{independent exploration}. During \emph{collaborative selection}, the system uses its previous decision as a common reference for comparing competing answers. Database-guided repair connects these stages by correcting local errors that could otherwise distort the vote.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figs/fig1_method.pdf}
-  \caption{Multi-turn candidate generation and selection. Solid lines denote data flow in the current round; dashed lines denote the prediction history passed by each chain to the next round.}
-  \label{fig:method}
-\end{figure*}
+\begin{figure}[htbp]
+\centering
+\IfFileExists{PRESS-SQL-Method-Overview.pdf}{%
+  \includegraphics[width=\linewidth]{PRESS-SQL-Method-Overview.pdf}%
+}{\IfFileExists{PRESS-SQL-Overview.pdf}{%
+  \includegraphics[width=\linewidth]{PRESS-SQL-Overview.pdf}%
+}{%
+\begin{tikzpicture}[x=.01\linewidth,y=1cm,font=\small,
+  box/.style={draw=black!65,rounded corners=2pt,align=center,inner sep=4pt,minimum height=10mm},
+  pathline/.style={-{Stealth[length=2mm]},semithick},
+  past/.style={pathline,dashed,draw=black!75}]
+  \node[box,fill=blue!5] (h) at (11,2.05) {Private histories\\$h_{t-1}^1,\dots,h_{t-1}^6$};
+  \node[box,fill=blue!5] (gen) at (11,0) {Six private chains\\$q_{1:t},S$};
+  \node[box] (fix) at (34,0) {Database-guided\\repair};
+  \node[box] (vote) at (59,0) {Group by result\\and vote};
+  \node[box,fill=teal!6] (state) at (59,2.05) {Shared decision state\\$\hat y_{t-1},E_t(C_1),E_t(C_2)$};
+  \node[box,fill=teal!6] (arb) at (34,2.05) {Shared chain\\Rewrite and SQL};
+  \node[box] (out) at (87,0) {Verify the winning\\group and select $\hat y_t$};
+  \draw[past] (h)--(gen);
+  \draw[pathline] (gen)--(fix);
+  \draw[pathline] (fix)--(vote);
+  \draw[pathline] (vote)--(out);
+  \draw[pathline] (vote)--node[right,font=\footnotesize,align=left]{Close vote\\on a follow-up} (state);
+  \draw[pathline] (state)--(arb);
+  \draw[pathline] (arb)--node[right,font=\footnotesize]{One query} (fix);
+  \draw[past] (out.north) |- node[pos=.28,right,font=\footnotesize]{Next turn} (state.east);
+  \draw[past] (gen.west) -- ++(-1.2,0) |- (h.west);
+\end{tikzpicture}%
+}}
+\caption{PRESS-SQL at turn $t$. Dashed arrows indicate information carried across turns. Each private prediction stays with its own chain. The final submission supplies the shared reference for the next decision.}
+\label{fig:press-overview}
+\end{figure}
 
-\subsection{Diverse Candidate Chains under Independent Histories}
+\subsection{Independent Exploration with Private Histories}
 \label{sec:chains}
 
-Ensemble research characterizes the overlap of errors by how often members err simultaneously~\citep{kuncheva2003measures}.
-Candidates obtained by repeated sampling from the same prompt unfold along the same context and often err simultaneously on the same difficult cases.
-We therefore let different paths recover the conditions in a follow-up along different clues, changing how the model parses the follow-up along three dimensions:
-\begin{itemize}
-  \item \textbf{History view $H_k$} decides where to recover conditions, for example retaining the full dialogue history, retaining the previous SQL to reuse its filtering, or retaining a question with resolved coreference for regeneration.
-  \item \textbf{Intermediate representation $D_k$} decides what judgment to make before writing SQL, for example first determining which group of companies ``among them'' refers to, or first determining whether an exclusion should apply to a company or to a flight.
-  \item \textbf{Reasoning evidence $E_k$} decides what external or in-database clues the model can use, for example demonstrating condition inheritance with similar questions, binding airport codes to specific columns with in-database values, and whether to unfold explicit reasoning.
-\end{itemize}
+A \emph{candidate chain} pairs a prompting strategy $\pi_i$ with a private history $h^i$. All $K$ chains use the same frozen language model $F_\theta$. For $i = 1, \ldots, K$, we initialize $h_0^i = \varnothing$ and generate a complete query $y_t^i$ at each turn according to
+\begin{equation}
+\begin{aligned}
+ (z_t^i, y_t^i) &= F_\theta\!\left(\pi_i(S, q_{1:t}, h_{t-1}^i)\right),\\
+ h_t^i &= U_i(h_{t-1}^i, q_t, z_t^i, y_t^i).
+\end{aligned}
+\label{eq:private-generation}
+\end{equation}
+Here $z_t^i$ denotes intermediate output, such as a query plan, produced in the same response. The update $U_i$ retains the parts of the response used by strategy $\pi_i$. Neither repair nor selection overwrites $h_t^i$. This distinction matters when only one chain preserves the correct scope. Conversely, a chain that makes an error can carry it forward. Section~\ref{sec:ablation} examines how this trade-off affects individual accuracy and collective coverage.
 
-\begin{table}[t]
-  \centering
-  \caption{Five candidate strategies: intermediate representation and history view. Histories are maintained separately by each chain.}
-  \label{tab:strategies}
-  \small
-  \begin{tabular}{p{0.18\textwidth}p{0.42\textwidth}p{0.34\textwidth}}
-    \toprule
-    Strategy & What is generated before SQL & History read \\
-    \midrule
-    Stepwise binding & Current intent, relation to the previous round, referent, tables, columns and values, returned fields & Full dialogue questions and the chain's previous bindings and SQL \\
-    Plan-first generation & Query plan with join keys, filters, operation order, and projection & Full dialogue questions and the chain's previous plans and SQL \\
-    Operation mapping from wording & Each relational operation, the wording that triggers it, and the columns it acts on & Dialogue questions and the previous operation and SQL \\
-    Local minimal edit & Minimal incremental change to the previous SQL & Dialogue questions and the most recent predicted SQL \\
-    Self-contained rewriting & Complete current question with referents and omitted conditions restored & Previous self-contained question and SQL \\
-    \bottomrule
-  \end{tabular}
+We use $K=6$ strategies that differ in how they retrieve demonstrations, decompose the question, and use previous predictions (Table~\ref{tab:strategies}). For example, editing the preceding SQL~\citep{zhang2019editsql,zhang2024coesql} can preserve the Marketing filter when adding the office column. Planning from the dialogue offers a way to recover the filter if the preceding query omitted it.
+
+\begin{table}[htbp]
+\centering
+\caption{Prompting strategies for the six private chains. Each chain produces one query per turn.}
+\label{tab:strategies}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Strategy} & \textbf{How the chain constructs a query}\\
+\midrule
+Lexical retrieval & Selects demonstrations with similar wording.\\
+Semantic retrieval & Selects demonstrations by similarity in embedding space.\\
+Fixed examples & Uses a fixed set of examples to link the question to the schema.\\
+\addlinespace[5pt]
+Planning & Plans the required operations before writing SQL.\\
+Operation mapping & Maps phrases to SQL operations in the context of the previous query.\\
+Minimal editing & Revises the previous query to reflect the requested change.\\
+\bottomrule
+\end{tabularx}
 \end{table}
 
-At round $t$, the frozen base model $G_\theta$ gives the intermediate result $z_t^k$ and the query $s_t^k$ in a single response.
-Starting from the empty history $h_0^k=\varnothing$, the update function $U_k$ saves only the information needed for later generation by the same chain:
+\subsection{Database-Guided Repair}
+\label{sec:repair}
+
+Two chains may agree that \emph{their} refers to staff in Marketing yet produce different results. If one query uses \texttt{'Marketng'} as the filter value, it may return no rows. Voting on these results would split support for the same interpretation.
+
+We apply a deterministic transformation $x_t^i=r_{S,D}(y_t^i)$ before voting. It checks join columns against schema relationships, the consistency of joins with null tests, and filter literals against values stored in the relevant columns. When the database supports an unambiguous correction, we revise only the affected expression. An empty result alone does not justify changing the query. All chains use the same transformation.
+
+In the running example, the database supplies the spelling \texttt{'Marketing'}. Deciding whether the department restriction still applies requires interpreting the follow-up in context.
+
+\subsection{Collaborative Selection}
+\label{sec:consensus}
+
+Selection involves two decisions. We first choose an answer on $D$, then choose a query among those that produce it. The distinction matters because several SQL formulations can return the same rows on $D$ and diverge on other database instances.
+
+\paragraph{Voting by execution result.}
+We group the repaired queries by their results on $D$, assigning one vote to each executable candidate~\citep{shi2022mbrexec,sun2023sqlprompt}. Let $\mathcal{P}_t$ index the executable private queries. For a nonempty result, the signature $\sigma_D(x)$ records the multiset of rows and the number of columns. For an empty result, it records the projected column names. The group for signature $a$ and its vote count are
 \begin{equation}
-  (z_t^k, s_t^k) = G_\theta\!\left(B, q_t, H_k(h_{t-1}^k); D_k, E_k\right), \qquad
-  h_t^k = U_k(h_{t-1}^k, q_t, z_t^k, s_t^k).
+ C_t(a) = \{i \in \mathcal{P}_t \mid \sigma_D(x_t^i) = a\},
+ \qquad v_t(a) = |C_t(a)|.
+ \label{eq:execution-votes}
 \end{equation}
-Therefore, even if the query finally submitted comes from another chain, the editing chain can still modify its own SQL in the next round, and the rewriting chain can still reuse its own self-contained question.
-This track isolation preserves error decorrelation across chains.
-If a single unified answer were written back into the histories of all chains, the differences in interpretation across paths would be erased; the corresponding contrast is in Section~4.4.2.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=\textwidth]{figs/fig2_generation_example.pdf}
-  \caption{Five actual intermediate results for the same follow-up question (abridged). CVO and APG are two departure airport codes in the example database. The local-edit chain directly appends ``departure $\ne$ APG'' to rows already limited to CVO flights, and still retains companies operating routes from both places; the operation-mapping chain excludes companies operating APG routes by company identifier.}
-  \label{fig:generation}
-\end{figure*}
-
-Within the budget of seven calls per round, we instantiate the five strategies in Table~\ref{tab:strategies} as seven candidate chains.
-Three of them share the strongest stepwise-binding representation and form complementary variants with lexical retrieval, semantic retrieval and value prompts, fixed examples, and a non-thinking configuration.
-The other four correspond to planning, operation mapping, local editing, and self-contained rewriting, with the actual differences shown in Figure~\ref{fig:generation}.
-For a multi-turn multi-candidate system, the key question is whether an added chain can cover follow-ups on which the existing chains collectively fail.
-Let $Z_{tk}\in\{0,1\}$ denote whether the $k$-th chain passes the test suite at round $t$ after pre-selection repair, and let $C(I)$ denote the proportion of rounds in which the chain set $I$ contains at least one correct candidate.
-Computing with equal weight over all dialogue rounds, the marginal coverage of adding a chain $k\notin I$ is
+When at least two groups exist, let $C_1,C_2$ denote the leading groups, with counts $v_1\ge v_2$. We request arbitration when both groups return rows and
 \begin{equation}
-  C(I\cup\{k\})-C(I)=\Pr\!\left(Z_{tk}=1,\; \forall\, j\in I,\ Z_{tj}=0\right).
+ t>1,\qquad v_2\ge 2,\qquad v_1-v_2\le 1.
+ \label{eq:arbitration}
 \end{equation}
-$Z_{tk}$ is used only offline to measure candidate-pool coverage and is invisible at inference time; whether the final answer is correct still depends on whether the selector can identify an existing correct solution from the pool.
-Full configurations and prompt templates are in Appendix~A, and the relation between the number of candidates and marginal coverage is in Table~5.
+The support requirement ensures that each interpretation comes from at least two chains. The margin identifies cases in which one additional vote can break a tie or bring the second group level with the first.
 
-\subsection{Selection by Execution Evidence}
-\label{sec:selection}
-
-\textbf{Pre-selection repair.}
-Two queries for the same intent may differ only by the spelling of a place name, and return correct records and an empty set, respectively.
-If votes were counted directly, this local deviation would simultaneously weaken support for the correct answer and inflate support for the empty answer.
-We therefore applies a deterministic repair $r_B(\cdot)$, depending only on the database schema and contents, to each candidate before grouping, obtaining the candidate to be voted on, $c_t^k=r_B(s_t^k)$:
-it corrects join equalities from schema foreign keys and known join relations, aligns out-of-domain literals to actual values in the corresponding column, converts an inner join used to find unmatched rows into a left outer join, and removes redundant type conversions.
-Each chain then votes with its repaired query.
-
-\textbf{Aggregation by execution on the original database.}
-For a successfully executed query $c$, let $R_B(c)$ be the result rows observed on the original database $B$, and let $p_B(c)$ be the sequence of column names in projection order.
-The answer supported by a candidate on the original database is represented by the signature
+\paragraph{Shared decision state.}
+For the two leading groups $C_1$ and $C_2$, we construct a \emph{shared decision state} (SDS) that relates both interpretations to the preceding selection,
 \begin{equation}
-  \sigma_B(c)=
-  \begin{cases}
-    \bigl(\mathrm{bag}(R_B(c)),\, |p_B(c)|\bigr), & R_B(c)\ne\varnothing,\\[2pt]
-    \bigl(\varnothing,\,p_B(c)\bigr), & R_B(c)=\varnothing .
-  \end{cases}
+ \mathcal{M}_t = \langle \hat{y}_{t-1}, E_t(C_1), E_t(C_2) \rangle.
+ \label{eq:decision-state}
 \end{equation}
-Here, the cells of $R_B(c)$ use a unified encoding, and $\mathrm{bag}(\cdot)$ ignores row order and retains duplicates.
-Candidates with the same signature form a group $C_g=\{k:\sigma_B(c_t^k)=g\}$, each successfully executed chain contributes one vote, and the group with the most votes is selected first, breaking ties by a fixed chain order.
-A non-empty signature lets differently written equivalent queries jointly support the same answer; an empty result has no rows to compare, so the signature retains the output column names to distinguish the attribute asked for.
-In addition, if the group with the most votes is an empty result, the system incorporates table access order and filtering-structure features into the signature and re-segments and recounts all executable candidates, to prevent erroneous queries with different causes from merging because they jointly return the empty set.
-If all candidates fail to execute, we falls back directly to the first chain.
+The previous submission $\hat y_{t-1}$ records how the system last interpreted the dialogue. Each $E_t(C_j)$ summarizes the tables and conditions of a representative query, including values mentioned in the dialogue. It also records the output columns, row count, and sample rows. The summaries omit chain identities and vote counts. The user utterances remain available even if the previous submission was mistaken.
 
-\textbf{Selecting a representative from queries with the same answer.}
-Consistent results on the original database constrain only the current data distribution. For example, when each company name in the original database corresponds to a unique identifier, grouping by name and grouping by identifier give the same count.
-The selector first selects a default representative $\rho_0$ from evidence such as the common output columns within the group and the provenance of condition constants in the dialogue questions, and then constructs several in-memory perturbed instances from the database schema, in-database values, and candidate constants.
-Let $v(c)$ denote the execution-signature sequence of a query $c$ after unified preprocessing on these perturbed instances.
-Within the winning group, the selector first retains members satisfying $v(c)=v(\rho_0)$ to remove queries sensitive to boundary data, and then aggregates support by parsed SQL structure; when the support of another structure class strictly exceeds that of the class of the default representative, it selects the representative of that structure class.
-In summary, votes on the original database measure how much support an answer obtains, while the perturbation test constrains which queries are eligible to represent it.
-For the few queries involving cross-turn entity-count coreference or exclusion-scope ambiguity, we adds lightweight deterministic verification and output normalization before submission.
-The calculation conventions for the signatures, special boundary verification, and submission normalization are in Appendix~B.
+\paragraph{On-demand arbitration.}
+The SDS guides the choice of demonstrations. We compare each representative with $\hat y_{t-1}$ and focus on the components where the two changes differ. For example, if both candidates add offices but only one retains the Marketing filter, the relevant examples concern the scope of a follow-up.
 
+We rank training examples by lexical overlap with the dialogue, using the previous submission to identify relevant terms in earlier questions. We retain the first three examples and select a fourth from the remaining examples in the top 32. Its score combines overlap with the dialogue (0.5), overlap with the current question (0.3), and similarity to the closer of the two competing edits (0.2). If no disputed component can be identified, we keep the lexical ranking.
 
+Given the dialogue, schema, SDS, and retrieved examples, the shared chain produces a self-contained question $\bar{q}_t$ and its SQL query $y_t^s$ in one call,
+\begin{equation}
+ (\bar{q}_t, y_t^s) = F_\theta\!\left(\pi_s(S, q_{1:t}, \mathcal{M}_t, \mathcal{E}_t)\right).
+ \label{eq:shared-generation}
+\end{equation}
+The shared chain has no private history and can be invoked even if it was inactive on the previous turn. In our example, the rewrite \emph{``List the staff in Marketing and their offices''} makes the scope of \emph{their} explicit. The shared query undergoes the same repair $x_t^s = r_{S,D}(y_t^s)$ as the private queries and, if executable, contributes one vote to the group matching its result. Because both leading groups already hold at least two votes, an unsupported third answer proposed solely by the shared query cannot win outright.
+
+\paragraph{Answer selection.}
+Let $\mathcal{I}_t \subseteq \mathcal{P}_t \cup \{s\}$ index all executable candidates after the optional vote, and let $\mathcal{A}_t$ denote their observed signatures. We select the winning signature via
+\begin{equation}
+ a_t^\star \in \underset{a \in \mathcal{A}_t}{\arg\max} \sum_{i \in \mathcal{I}_t} \mathbf{1}\{\sigma_D(x_t^i) = a\}.
+ \label{eq:answer-selection}
+\end{equation}
+If an empty result leads, we refine the groups by tables and predicates and recount the votes. A fixed chain order resolves ties. When a count or reference constraint can be verified on the original and additional instances, the selector can restrict the vote to candidates satisfying it. If no query executes, we fall back to the first private candidate.
+
+\paragraph{Verification within the winning group.}
+Agreement on $D$ can be incidental. For instance, \texttt{COUNT(*)} and \texttt{COUNT(DISTINCT id)} agree when all identifiers are unique and non-null. To test whether the agreement persists~\citep{zhong2020testsuite}, we construct eight additional instances using the schema, stored values, and candidate literals.
+
+For a nonempty result, agreement on output columns and correspondence with values mentioned by the user guide the initial choice of representative. Only queries that agree with it on all additional instances can replace it, and replacement requires strictly greater support for an alternative SQL structure.
+
+The selector checks the final projection against the question before submission. For example, an aggregate used solely for sorting need not appear among the requested columns. We carry the final SQL $\hat y_t$ forward as the shared reference on every turn. The current group summaries expire after selection.
+
+\subsection{Inference Procedure and Cost}
+\label{sec:algorithm}
+
+As shown in Algorithm~\ref{alg:press-sql}, the private chains can generate their queries in parallel. The shared chain runs only after the private votes are known.
+
+\begin{algorithm}[htbp]
+\caption{PRESS-SQL inference over a dialogue}
+\label{alg:press-sql}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}r@{\hspace{.9em}}>{\raggedright\arraybackslash}X@{}}
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{Input:} Database $D$ with schema $S$, questions $q_{1:T}$, model $F_\theta$, strategies $\{\pi_i, U_i\}_{i=1}^K$ and $\pi_s$.}\\
+\multicolumn{2}{@{}p{\linewidth}@{}}{\textbf{Output:} Predicted SQL sequence $\hat{y}_{1:T}$.}\\[3pt]
+1 & Initialize the $K$ private histories and the shared reference to $\varnothing$.\\
+2 & \textbf{for} each turn $t = 1, \ldots, T$ \textbf{do}\\
+3 & \quad Generate $(z_t^i, y_t^i)$ in parallel and update $h_t^i$ for each private chain using Eq.~\eqref{eq:private-generation}.\\
+4 & \quad Repair the queries via $r_{S,D}$ and group executable candidates by result using Eq.~\eqref{eq:execution-votes}.\\
+5 & \quad \textbf{if} both leading groups return rows and satisfy the conditions in Eq.~\eqref{eq:arbitration} \textbf{then}\\
+6 & \qquad Form the SDS via Eq.~\eqref{eq:decision-state}, retrieve demonstrations $\mathcal{E}_t$, and generate $y_t^s$ using Eq.~\eqref{eq:shared-generation}.\\
+7 & \qquad Repair $y_t^s$ and add its vote if the query executes.\\
+8 & \quad \textbf{end if}\\
+9 & \quad Select $a_t^\star$ via Eq.~\eqref{eq:answer-selection} and finalize its representative $\hat{y}_t$ as in Section~\ref{sec:consensus}.\\
+10 & \quad Retain $\hat{y}_t$ as the shared reference for the next turn.\\
+11 & \textbf{end for}\\
+12 & \textbf{return} $\hat{y}_{1:T}$.\\
+\end{tabularx}
+\end{algorithm}
+
+For a dialogue of $T$ turns with $m$ requests for arbitration, PRESS-SQL makes $KT + m$ model calls, or $K + m/T$ per turn on average. Since arbitration is restricted to follow-ups, $0 \le m \le T - 1$. Verifying $w$ queries on $b$ additional instances requires at most $wb$ query executions and no further model calls.
 
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate \method on two multi-turn Text-to-SQL benchmarks and aim to answer four questions. \textbf{Q1:} How does \method compare with prompting-based, fine-tuned, and training-free baselines, and how does it scale with the backbone size (\S\ref{sec:main})? \textbf{Q2:} What does each component contribute (\S\ref{sec:ablation})? \textbf{Q3:} Why do heterogeneous chains help, and what happens if the chains share one history (\S\ref{sec:analysis})? \textbf{Q4:} What limits the remaining accuracy (\S\ref{sec:errors})?
-
 \subsection{Experimental Setup}
 \label{sec:setup}
 
-\paragraph{Datasets.}
-We use two cross-domain multi-turn Text-to-SQL benchmarks. SParC~\citep{yu2019sparc} consists of 4,298 coherent question sequences with more than 12k questions and their annotated SQL. CoSQL~\citep{yu2019cosql} simulates conversations between non-expert users and database experts and provides more than 10k annotated SQL queries. Both benchmarks evaluate on unseen databases. Following prior work, we report results on the development sets, which contain 1,203 (SParC; \todo{422} dialogues) and 1,007 (CoSQL; \todo{293} dialogues) SQL-labeled questions.
+\paragraph{Benchmarks and metrics.}
+Following prior work~\citep{zhang2024coesql,chen2025tracksql}, we evaluate on the official development sets of SParC~\citep{yu2019sparc} (1,203 questions in 422 dialogues) and CoSQL~\citep{yu2019cosql} (1,007 questions in 293 dialogues). Question match (QM) measures the proportion of correct turns. Interaction match (IM) requires every turn in a dialogue to be correct. We report both under structural exact match (EM), execution accuracy on the original database (EX), and test-suite accuracy (TS). Our primary metric is TS~\citep{zhong2020testsuite}, which tests agreement with the reference query on multiple database instances. To distinguish generation from selection, we also measure \emph{coverage}, the fraction of turns with at least one candidate that passes TS before final selection.
 
-\paragraph{Metrics.}
-We follow the standard protocol and report question match (QM) and interaction match (IM). QM measures whether the predicted SQL of a single question is correct; IM requires the predictions of all questions in a dialogue to satisfy QM and is therefore stricter. At each level we report exact-match accuracy (EM), execution accuracy (EX), and test-suite accuracy (TS). EM compares SQL structure, EX compares execution results on the original database, and TS executes the query on a suite of database instances distilled to separate semantically different queries~\citep{zhong2020}. Since EM penalizes equivalent SQL and EX admits false positives, we regard TS as the primary metric. The official test suites are used only for scoring and are independent of the perturbed instances that \method constructs at inference.
+\paragraph{Comparisons.}
+We compare with the GPT-3.5 prompting methods ACT-SQL and CoE-SQL~\citep{zhang2023actsql,zhang2024coesql} and the fine-tuned systems HIE-SQL, QDA-SQL, RASAT with PICARD, and Track-SQL~\citep{zheng2022hiesql,sun2024qdasql,qi2022rasat,scholak2021picard,chen2025tracksql}. Rose-SQL~\citep{zhou2026rosesql} offers a comparison with the same frozen Qwen3-8B backbone. We list MTSQL-R1~\citep{guo2026mtsqlr1} separately because its reported setting uses reference SQL from preceding turns.
 
-\paragraph{Baselines.}
-We compare with four groups of methods. (i) Prompting-based methods with GPT-3.5: ACT-SQL~\citep{zhang2023act} and CoE-SQL~\citep{zhang2024coe}. (ii) Fine-tuned methods: HIE-SQL+GraPPa~\citep{zheng2022}, QDA-SQL~\citep{qdasql}, RASAT+PICARD~\citep{qi2022rasat,scholak2021picard}, and Track-SQL~\citep{tracksql2025}. (iii) The training-free method Rose-SQL~\citep{zhou2026rose}, which uses the same Qwen3-8B backbone as our main setting. (iv) MTSQL-R1~\citep{mtsqlr12026}, a Qwen3-4B model trained with reinforcement learning that uses reference SQL as dialogue history, and which is therefore not directly comparable. Baseline results are taken from the original papers.
-
-\paragraph{Implementation details.}
-Our main experiments use Qwen3-8B; we also report Qwen3-4B and Qwen3-14B. No parameter is updated. All seven chains use greedy decoding; thinking mode is disabled for P3 and P5 and enabled for the other chains. Inference runs on NVIDIA RTX 4090 GPUs with vLLM and batch-invariant kernels, so results are reproducible. Demonstrations, error lessons, the operation catalog, and the rewriting library are built from the training splits only (Appendix~\ref{app:generation}). The repair rules, selection rules, and hyperparameters are shared by both datasets and all backbones. SC@7 denotes seven samples from the stepwise-binding prompt (temperature 0.6, top-$p$ 0.95, top-$k$ 20) and serves as the same-budget baseline. Unless stated otherwise, 95\% intervals are paired bootstrap intervals over dialogues. One question corresponds to 0.08 (SParC) and 0.10 (CoSQL) points.
+\paragraph{Experimental protocol.}
+Our main experiments use PRESS-SQL with a frozen Qwen3-8B model and greedy decoding. We also evaluate Qwen3-4B, Qwen3-14B, and Llama-3.1-8B-Instruct with the same six strategies, repair procedure, and arbitration criterion. We draw demonstrations from training data and construct verification instances independently of the official evaluation suites. For each backbone with a single-chain baseline, we use the first sampled trajectory of the lexical retrieval strategy (Section~\ref{sec:analysis}). For paired IM comparisons, we resample whole dialogues with replacement within each benchmark and report 95\% percentile intervals from 100,000 bootstrap replicates. We calculate differences before rounding.
 
 \subsection{Main Results}
-\label{sec:main}
+\label{sec:main-results}
 
-\begin{table*}[t]
+\begin{table}[htbp]
 \centering
-\small
-\setlength{\tabcolsep}{3.4pt}
-\caption{Results on the SParC and CoSQL development sets (\%). Best results among methods that do not use reference SQL as history are in bold. Other methods' numbers are taken from their papers, and cross-paper differences are differences between point estimates. $^\dagger$MTSQL-R1 uses reference SQL as history.}
-\label{tab:main}
-\begin{tabular}{@{}l cccccc cccccc@{}}
+\footnotesize
+\setlength{\tabcolsep}{2.0pt}
+\caption{Accuracy (\%) on SParC and CoSQL. Bold indicates the higher score for each metric among the two training-free Qwen3-8B methods. Dashes indicate unreported results. $^\dagger$Uses reference SQL from preceding turns.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{12}{c}@{}}
 \toprule
- & \multicolumn{6}{c}{SParC} & \multicolumn{6}{c}{CoSQL}\\
+& \multicolumn{6}{c}{\textbf{SParC}} & \multicolumn{6}{c}{\textbf{CoSQL}} \\
 \cmidrule(lr){2-7}\cmidrule(lr){8-13}
- & \multicolumn{3}{c}{QM} & \multicolumn{3}{c}{IM} & \multicolumn{3}{c}{QM} & \multicolumn{3}{c}{IM}\\
+& \multicolumn{3}{c}{QM} & \multicolumn{3}{c}{IM} & \multicolumn{3}{c}{QM} & \multicolumn{3}{c}{IM} \\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
-Method & EM & EX & TS & EM & EX & TS & EM & EX & TS & EM & EX & TS\\
+\textbf{Method} & EM & EX & TS & EM & EX & TS & EM & EX & TS & EM & EX & TS \\
 \midrule
-\multicolumn{13}{@{}l}{\textit{Prompting-based (GPT-3.5)}}\\
-ACT-SQL & 51.0 & 63.8 & 56.9 & 24.4 & 38.9 & 29.6 & 46.0 & 63.7 & 55.2 & 13.3 & 30.7 & 21.5\\
-CoE-SQL & 56.0 & 70.3 & 63.3 & 36.5 & 50.5 & 41.9 & 52.4 & 69.6 & 60.6 & 23.9 & 39.6 & 30.4\\
+\multicolumn{13}{l}{\emph{Prompting-based (GPT-3.5)}} \\
+ACT-SQL & 51.0 & 63.8 & 56.9 & 24.4 & 38.9 & 29.6 & 46.0 & 63.7 & 55.2 & 13.3 & 30.7 & 21.5 \\
+CoE-SQL & 56.0 & 70.3 & 63.3 & 36.5 & 50.5 & 41.9 & 52.4 & 69.6 & 60.6 & 23.9 & 39.6 & 30.4 \\
 \midrule
-\multicolumn{13}{@{}l}{\textit{Fine-tuned}}\\
-HIE-SQL+GraPPa & 64.7 & -- & -- & 45.0 & -- & -- & 56.4 & -- & -- & 28.7 & -- & --\\
-QDA-SQL & 61.3 & -- & -- & 44.1 & -- & -- & 57.3 & -- & -- & 30.0 & -- & --\\
-RASAT+PICARD & 67.7 & 73.3 & -- & 49.1 & 54.0 & -- & 58.8 & 67.0 & -- & 27.0 & 39.6 & --\\
-Track-SQL & 65.41 & 75.39 & 69.16 & 46.91 & 57.81 & 50.71 & 58.19 & 71.10 & 65.54 & 28.67 & 45.05 & 36.17\\
+\multicolumn{13}{l}{\emph{Fine-tuned}} \\
+HIE-SQL+GraPPa & 64.7 & -- & -- & 45.0 & -- & -- & 56.4 & -- & -- & 28.7 & -- & -- \\
+QDA-SQL & 61.3 & -- & -- & 44.1 & -- & -- & 57.3 & -- & -- & 30.0 & -- & -- \\
+RASAT+PICARD & 67.7 & 73.3 & -- & 49.1 & 54.0 & -- & 58.8 & 67.0 & -- & 27.0 & 39.6 & -- \\
+Track-SQL (DeepSeek) & 65.17 & 75.39 & 69.16 & 46.44 & 57.81 & 50.71 & 58.19 & 70.60 & 62.26 & 28.67 & 43.67 & 32.76 \\
+Track-SQL (Mistral) & 65.41 & 73.23 & 67.83 & 46.91 & 54.73 & 48.57 & 57.69 & 71.10 & 65.54 & 27.30 & 45.05 & 36.17 \\
 \midrule
-\multicolumn{13}{@{}l}{\textit{Training-free (Qwen3-8B)}}\\
-Rose-SQL & 65.75 & 78.72 & 72.73 & \textbf{50.00} & \textbf{62.56} & 55.21 & \textbf{63.16} & 74.48 & 68.62 & \textbf{36.18} & \textbf{50.85} & \textbf{41.30}\\
-\method (7 chains) & \textbf{69.58} & \textbf{78.80} & \textbf{74.81} & 49.53 & 60.43 & \textbf{55.45} & \textbf{63.16} & \textbf{77.36} & \textbf{70.90} & 33.11 & \textbf{50.85} & 40.61\\
+\multicolumn{13}{l}{\emph{Training-free (Qwen3-8B)}} \\
+Rose-SQL & 65.75 & 78.72 & 72.73 & \textbf{50.00} & \textbf{62.56} & 55.21 & 63.16 & 74.48 & 68.62 & \textbf{36.18} & 50.85 & 41.30 \\
+\textbf{PRESS-SQL} & \textbf{69.16} & \textbf{78.80} & \textbf{74.73} & 49.29 & 60.90 & \textbf{55.69} & \textbf{63.36} & \textbf{77.46} & \textbf{71.10} & 32.76 & \textbf{52.56} & \textbf{41.64} \\
 \midrule
-\multicolumn{13}{@{}l}{\textit{RL-trained (Qwen3-4B)}}\\
-MTSQL-R1$^\dagger$ & 68.7 & 79.0 & -- & -- & -- & -- & -- & 79.9 & -- & -- & -- & --\\
+\multicolumn{13}{l}{\emph{RL-trained (Qwen3-4B)}} \\
+MTSQL-R1$^\dagger$ & 68.7 & 79.0 & -- & -- & -- & -- & 65.2 & 79.9 & -- & -- & -- & -- \\
 \bottomrule
-\end{tabular}
-\end{table*}
-
-\paragraph{Comparison with existing methods.}
-Table~\ref{tab:main} shows that, with the same Qwen3-8B backbone, \method improves the question-level TS of Rose-SQL by 2.08 points on SParC and 2.28 points on CoSQL. It also improves QM-EX (+0.08 and +2.88) and QM-EM (+3.83 on SParC, equal on CoSQL). \method also outperforms the fine-tuned Track-SQL on QM-TS (+5.65 and +5.36) and IM-TS (+4.74 and +4.44) without any task-specific training, and surpasses the GPT-3.5-based ACT-SQL and CoE-SQL on all twelve metrics, e.g., by 13.55 and 10.21 IM-TS points over CoE-SQL. MTSQL-R1 is trained with reinforcement learning and conditions on reference SQL of earlier turns; \method nevertheless obtains a higher QM-EM on SParC (69.58 vs.\ 68.7) and lies within 0.2 and 2.5 points of its QM-EX. Note that \method issues seven generation calls per question whereas single-chain baselines issue one; the same-budget comparison with SC@7 in \S\ref{sec:ablation} and \S\ref{sec:analysis} isolates the effect of diversity from that of additional calls.
-
-\paragraph{Interaction-level accuracy.}
-At the interaction level, \method is on par with Rose-SQL rather than better: IM-TS is +0.24 on SParC and $-0.69$ on CoSQL, and IM-EM is 0.47 and 3.07 points lower. IM requires every turn of a dialogue to be correct, whereas \method selects an answer independently at each turn, which directly targets QM but does not by itself enforce agreement across turns. Moreover, 108 of the 188 failing SParC dialogues (57\%) and 98 of the 174 failing CoSQL dialogues (56\%) contain exactly one wrong turn (\S\ref{sec:errors}), so IM is highly sensitive to isolated residual errors.
-
-\begin{table}[t]
-\centering
-\small
-\caption{On-demand arbitration across Qwen3 backbones (development sets, \%).}
-\label{tab:scale}
-\begin{tabular}{@{}llccc@{}}
-\toprule
-Dataset & Backbone & QM-TS & IM-TS & Coverage\\
-\midrule
-\multirow{3}{*}{SParC} & Qwen3-4B & 71.90 & 50.71 & 82.79\\
- & Qwen3-8B & 74.73 & 55.69 & 84.21\\
- & Qwen3-14B & 74.48 & 55.69 & 84.62\\
-\midrule
-\multirow{3}{*}{CoSQL} & Qwen3-4B & 69.02 & 36.86 & 78.75\\
- & Qwen3-8B & 71.10 & 41.64 & 78.45\\
- & Qwen3-14B & 72.19 & 40.27 & 79.25\\
-\bottomrule
-\end{tabular}
+\end{tabular*}
+\label{tab:main-results}
 \end{table}
 
-\paragraph{Scaling with the backbone.}
-Table~\ref{tab:scale} reports the six private chains with on-demand arbitration. Each configuration uses the same backbone for the private chains and the arbiter. We invoke the arbiter on follow-ups when the two leading execution clusters both return nonempty results, each has at least two votes, and the margin is at most one vote. The arbiter reads the previous submission and current evidence, and its SQL contributes one vote. Relative to six independent chains, the net changes in fully correct dialogues at 4B, 8B, and 14B are -2, +3, and -2 on SParC and +2, +5, and +0 on CoSQL, respectively. The 8B and 14B systems tie on SParC IM-TS. On CoSQL, 14B answers more individual questions correctly but completes four fewer dialogues than 8B. The gain from arbitration varies with the backbone. We used these development sets for method development. \todo{Add a separately verified direct-prompting baseline for each backbone.}
+With Qwen3-8B, PRESS-SQL answers 899 of 1,203 questions on SParC and 716 of 1,007 on CoSQL under TS. All turns are correct in 235 and 122 dialogues, respectively (Table~\ref{tab:main-results}). Among the methods reporting TS, PRESS-SQL obtains the highest QM and IM on both benchmarks. Relative to Rose-SQL, the margins are larger for QM (2.00 and 2.48 percentage points) than for IM (0.48 and 0.34 points). Rose-SQL obtains higher IM-EM on both benchmarks.
 
+Relative to the single-chain baseline, the full method yields 50 more fully correct dialogues on SParC and 26 more on CoSQL. The corresponding IM-TS gains are 11.85 percentage points (95\% CI $[8.29,15.64]$) and 8.87 points ($[5.12,12.63]$).
+
+\FloatBarrier
 \subsection{Ablation Study}
 \label{sec:ablation}
 
-\begin{table*}[t]
-\centering
-\small
-\caption{Cumulative ablation (TS, \%). Values in parentheses are changes relative to the previous row, computed from per-question counts before rounding. All rows use independent histories and the same submission-time checks. The six-metric version is in Appendix~\ref{app:results}.}
-\label{tab:ablation}
-\begin{tabular}{@{}lcccc@{}}
+We first vary the history available to each chain. We then hold the private predictions fixed across the multi-candidate configurations to measure how repair and selection affect the submitted answer.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Paired history experiment with six chains and no arbitration (Qwen3-8B, TS, \%). Mean denotes average single-chain accuracy. Coverage is reported over all turns and over follow-ups only. QM and IM use the full dialogues.}
+\label{tab:history}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{SParC} & \multicolumn{2}{c}{CoSQL}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Configuration & QM-TS & IM-TS & QM-TS & IM-TS\\
+ & & & \multicolumn{2}{c}{Coverage} & & \\
+\cmidrule(lr){4-5}
+Dataset & History & Mean & All turns & Follow-ups & QM-TS & IM-TS\\
 \midrule
-Stepwise binding (lexical retrieval), single sample & 67.33 & 43.84 & 64.75 & 32.76\\
-Same prompt, 7 samples, text voting (SC@7) & 69.74 \scriptsize{(+2.41)} & 47.63 \scriptsize{(+3.79)} & 67.13 \scriptsize{(+2.38)} & 36.18 \scriptsize{(+3.41)}\\
-7 heterogeneous chains, text voting & 71.40 \scriptsize{(+1.66)} & 52.37 \scriptsize{(+4.74)} & 67.53 \scriptsize{(+0.40)} & 37.54 \scriptsize{(+1.37)}\\
-\quad + pre-selection repair & 72.73 \scriptsize{(+1.33)} & 53.55 \scriptsize{(+1.18)} & 69.22 \scriptsize{(+1.69)} & 38.57 \scriptsize{(+1.02)}\\
-\quad + execution-evidence selection (full) & 74.81 \scriptsize{(+2.08)} & 55.45 \scriptsize{(+1.90)} & 70.90 \scriptsize{(+1.69)} & 40.61 \scriptsize{(+2.05)}\\
-\bottomrule
-\end{tabular}
-\end{table*}
-
-Table~\ref{tab:ablation} adds the components one by one. The first two rows share the stepwise-binding prompt; the second row draws seven samples and votes over SQL text. The third row keeps the number of candidates and the voting scheme but replaces the samples by the heterogeneous chains of Table~\ref{tab:strategies}. Repair and execution-evidence selection are then added.
-
-Seven-sample voting already improves the single-sample baseline by 2.41 and 2.38 QM-TS points. At the same call budget, heterogeneous chains add a further 1.66 and 0.40 QM-TS points, and a larger 4.74 and 1.37 IM-TS points. The gain at the question level on CoSQL is small, which agrees with its smaller coverage advantage in \S\ref{sec:analysis}. Pre-selection repair adds 1.33 and 1.69 QM-TS points; with the pool, the selector, and the submission-time checks fixed, switching repair off lowers QM-TS by 1.58 [0.69, 2.63] and 1.49 [0.60, 2.51] points (Appendix~\ref{app:results}). Execution-evidence selection adds 2.08 and 1.69 points. In total, \method improves the single-sample baseline by 7.48 and 6.15 QM-TS points and by 11.61 and 7.85 IM-TS points.
-
-\begin{table}[t]
-\centering
-\small
-\caption{Selector comparison on the fixed, repaired pool of seven chains (TS, \%). Rows 1--3 pick the first candidate in the winning group; row 3 fixes the execution cluster selected by the full method to isolate representative selection.}
-\label{tab:selector}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{SParC} & \multicolumn{2}{c}{CoSQL}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Selection & QM & IM & QM & IM\\
+SParC & Shared  & \textbf{67.21} & 81.05 & 76.44 & 73.90 & \textbf{54.98}\\
+      & Private & 64.57 & \textbf{84.12} & \textbf{81.18} & \textbf{74.40} & \textbf{54.98}\\
 \midrule
-SQL-text voting & 72.73 & 53.55 & 69.22 & 38.57\\
-Execution-result voting (original DB) & 73.98 & 53.55 & 69.61 & 39.25\\
-Winning cluster of the full method & 74.06 & 53.79 & 69.81 & 39.59\\
-Full selection with representative choice & 74.81 & 55.45 & 70.90 & 40.61\\
+CoSQL & Shared  & \textbf{64.20} & 76.76 & 74.93 & 69.51 & 39.59\\
+      & Private & 62.55 & \textbf{78.25} & \textbf{77.03} & \textbf{70.11} & \textbf{39.93}\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
-Table~\ref{tab:selector} separates how candidates are grouped from how a representative is chosen within a group. Relative to SQL-text voting, the full selection improves QM-TS by 2.08 [0.83, 3.41] and 1.69 [0.41, 3.02] points. Replacing only the grouping or only the within-group representative gives gains whose intervals are above zero on SParC and contain zero on CoSQL, so on CoSQL the benefit comes from the combination of both.
+\paragraph{Private and shared histories.}
+The private condition in Table~\ref{tab:history} uses the six chains from the execution-based selection row of Table~\ref{tab:ablation}. Both conditions start from identical first-turn predictions and use the same SQL extraction, repair, and selection procedures. They differ in the history available on follow-ups. Each private chain retains its own response and SQL. Under shared history, all six chains inherit the response and SQL of a representative from the largest execution group before repair.
 
-\subsection{Analysis}
+Sharing increases average single-chain accuracy on both benchmarks, yet fewer follow-ups have a correct candidate. On SParC, private histories cover 634 of 781 follow-ups, compared with 597 under shared history, a gain of 4.74 percentage points. On CoSQL, the corresponding counts are 550 and 535 of 714, a gain of 2.10 points. Exactly one chain supplies a correct candidate on 57 SParC follow-ups with private histories and 24 with shared history. On CoSQL, the counts are 39 and 29.
+
+The difference in final accuracy is smaller. Private histories yield six more correct turns on each benchmark. Both policies answer 232 SParC dialogues correctly, while private histories raise the CoSQL count from 116 to 117.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Cumulative ablation with Qwen3-8B (TS, \%). All multi-candidate rows use the same six private predictions. Only the last row permits an additional query on contested follow-ups.}
+\label{tab:ablation}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{SParC}} & \multicolumn{2}{c}{\textbf{CoSQL}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Configuration} & \textbf{Decision rule} & QM-TS & IM-TS & QM-TS & IM-TS \\
+\midrule
+Single chain & Single prediction & 67.33 & 43.84 & 64.75 & 32.76 \\
+\quad $+$ Independent exploration & SQL text vote & 71.82 & 51.90 & 67.83 & 38.23 \\
+\quad $+$ Database-guided repair & SQL text vote & 72.98 & 53.32 & 69.31 & 38.91 \\
+\quad $+$ Execution-based selection & Vote and verify & 74.40 & 54.98 & 70.11 & 39.93 \\
+\quad $+$ Shared arbitration & Vote and verify & \textbf{74.73} & \textbf{55.69} & \textbf{71.10} & \textbf{41.64} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Independent exploration and repair.}
+In Table~\ref{tab:ablation}, the first multi-candidate configuration selects the most frequent SQL text, breaking ties by chain order. The six chains raise the number of fully correct dialogues by 34 on SParC and 16 on CoSQL. Holding the generated queries and voting rule fixed, database-guided repair raises coverage from 83.13\% to 84.12\% on SParC and from 77.36\% to 78.25\% on CoSQL. The number of correct submissions increases by 14 and 15 turns, respectively.
+
+\paragraph{Collaborative selection.}
+On the same repaired candidates, grouping by execution result and verifying the representative yields seven more correct dialogues on SParC and three on CoSQL. Shared arbitration adds a further three and five. Relative to voting by repaired SQL text, the complete selector thus improves IM-TS by 2.37 points on SParC (95\% CI $[0.24,4.50]$) and 2.73 on CoSQL ($[0.34,5.12]$). Section~\ref{sec:analysis} compares shared arbitration with an independent prediction at the same call positions.
+
+\subsection{Generalization across Language Models}
+\label{sec:generalization}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{3}{c}{\textbf{SParC}} & \multicolumn{3}{c}{\textbf{CoSQL}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Backbone} & \textbf{Method} & QM-TS & IM-TS & Cov. & QM-TS & IM-TS & Cov. \\
+\midrule
+\multicolumn{8}{l}{\emph{Scaling across the Qwen3 family}} \\
+Qwen3-4B  & PRESS-SQL & 71.90 & 50.71 & 82.79 & 69.02 & 36.86 & 78.75 \\
+Qwen3-8B  & PRESS-SQL & \textbf{74.73} & \textbf{55.69} & 84.21 & 71.10 & \textbf{41.64} & 78.45 \\
+Qwen3-14B & PRESS-SQL & 74.48 & \textbf{55.69} & \textbf{84.62} & \textbf{72.19} & 40.27 & \textbf{79.25} \\
+\midrule
+\multicolumn{8}{l}{\emph{Cross-family evaluation on Meta-Llama-3.1-8B-Instruct}} \\
+Llama-3.1-8B & Base model & 56.94 & 33.41 & -- & 52.23 & 19.45 & -- \\
+Llama-3.1-8B & \textbf{PRESS-SQL} & \textbf{67.91} & \textbf{45.97} & 82.13 & \textbf{62.56} & \textbf{31.74} & 76.37 \\
+\bottomrule
+\end{tabular}
+\caption{Test-suite accuracy and candidate coverage (\%) across model sizes and families. Bold indicates the best score within each block.}
+\label{tab:llm-generalization}
+\end{table}
+
+Across Qwen3 models, moving from 4B to 8B increases IM-TS by 4.98 points on SParC and 4.78 on CoSQL (Table~\ref{tab:llm-generalization}). The 14B model achieves the highest coverage on both benchmarks, but matches 8B on SParC IM-TS and trails it on CoSQL. Higher coverage at the turn level therefore need not translate into more fully correct dialogues.
+
+On Llama-3.1-8B-Instruct, PRESS-SQL improves over the corresponding single chain by 10.97 points in QM-TS and 12.56 in IM-TS on SParC. The gains on CoSQL are 10.33 and 12.29 points. These gains correspond to 53 and 36 additional fully correct dialogues, respectively.
+
+\FloatBarrier
+\subsection{Candidate Coverage and Shared Arbitration}
 \label{sec:analysis}
 
-\begin{table}[t]
-\centering
-\small
-\caption{Average QM-TS coverage (\%) of the subsets of size $k$ of the seven candidates, for heterogeneous chains (Het.) and same-prompt sampling (Same). $k{=}1$ is the average single-chain accuracy and $k{=}7$ the coverage of the whole pool.}
+\begin{table}[htbp]
+\centering\small
+\caption{Six repaired candidates per turn with Qwen3-8B. Mean is the average accuracy of the six candidates. All scores except Unique are percentages. Unique counts turns on which exactly one of the six candidates passes TS. Both methods use the same execution-based selector without arbitration.}
 \label{tab:coverage}
-\begin{tabular}{@{}ccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{SParC} & \multicolumn{2}{c}{CoSQL}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-$k$ & Het. & Same & Het. & Same\\
+Dataset & Candidate source & Mean & Coverage & Unique & QM-TS & IM-TS\\
 \midrule
-1 & 64.85 & 67.59 & 62.68 & 66.52\\
-2 & 74.98 & 72.11 & 71.29 & 71.11\\
-3 & 78.97 & 74.23 & 74.48 & 72.98\\
-4 & 81.23 & 75.47 & 76.21 & 74.06\\
-5 & 82.73 & 76.26 & 77.33 & 74.79\\
-6 & 83.84 & 76.81 & 78.14 & 75.33\\
-7 & 84.70 & 77.22 & 78.75 & 75.77\\
+SParC & Repeated sampling (SC@6) & 67.65 & 76.97 & 42 & 71.16 & 48.34\\
+ & Six private chains & 64.57 & \textbf{84.12} & \textbf{79} & \textbf{74.40} & \textbf{54.98}\\
+\midrule
+CoSQL & Repeated sampling (SC@6) & 66.70 & 75.47 & 32 & \textbf{70.21} & 38.91\\
+ & Six private chains & 62.55 & \textbf{78.25} & \textbf{51} & 70.11 & \textbf{39.93}\\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
-\paragraph{Candidate coverage.}
-For each question, we average over all size-$k$ subsets of the seven candidates the indicator that the subset contains at least one TS-correct repaired query, and then average over questions (Table~\ref{tab:coverage}). Let $Z_{tk}\in\{0,1\}$ indicate that chain $k$ is correct in round $t$ after repair, and $C(I)$ the fraction of rounds in which the chain set $I$ contains a correct candidate; the marginal coverage of adding a chain $k\notin I$ is $C(I\cup\{k\})-C(I)=\Pr(Z_{tk}=1,\ \forall j\in I,\ Z_{tj}=0)$. $Z_{tk}$ is a diagnostic that requires reference labels and is unavailable at inference.
+\paragraph{Diverse strategies and repeated sampling.}
+SC@6 draws six samples from the lexical retrieval prompt with temperature 0.6, top-$p$ of 0.95, and top-$k$ of 20. Each sample follows its own history. We evaluate a fixed set of six trajectories per dialogue. After repair, they cover 926 of 1,203 turns on SParC and 760 of 1,007 on CoSQL (Table~\ref{tab:coverage}).
 
-A single heterogeneous chain is less accurate than a single sample from the same prompt (64.85 vs.\ 67.59 on SParC; 62.68 vs.\ 66.52 on CoSQL), but with two candidates the heterogeneous pair already has higher coverage on both datasets, and with seven the advantage reaches 7.48 and 2.98 points. The marginal gain shrinks as chains are added; the seventh chain still covers about 0.9 and 0.6 additional points. Coverage also translates better into accuracy: taking the gap between pool coverage and average single-chain accuracy as the headroom that selection can exploit, the full method recovers 50.2\% (SParC) and 51.1\% (CoSQL) of it, whereas SC@7 under the same repair and selection recovers 33.5\% and 34.5\% (Appendix~\ref{app:results}). The advantage is smaller on CoSQL: with identical repair and selection, heterogeneous chains improve over SC@7 by 3.99 QM-TS points on SParC but by 1.19 on CoSQL, and the CoSQL gain in IM-TS (+2.05) is not statistically significant ([$-$1.37, 5.46]). Still, a sizeable gap between coverage and QM-TS remains (9.89 and 7.85 points), which is attributable to the selection stage and is examined in \S\ref{sec:errors}.
+Although the sampled queries are more accurate on average, the six distinct strategies cover 86 more turns on SParC (7.15 points) and 28 more on CoSQL (2.78 points). The number of turns with a single correct candidate also rises on both benchmarks. These gains translate into higher IM-TS on both datasets. On CoSQL, however, the six private chains submit one fewer correct answer than SC@6. This gap between coverage and submission motivates a closer look at contested answers.
 
-\begin{table}[t]
+\begin{table}[htbp]
+\centering\small
+\caption{Interaction accuracy (IM-TS, \%) with and without arbitration. Within each backbone, every additional prediction is requested on the same follow-ups and carries one vote.}
+\label{tab:arbitration}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Backbone & Additional prediction & SParC & CoSQL\\
+\midrule
+Qwen3-8B & None & 54.98 & 39.93\\
+ & Independent rewrite without SDS & 55.21 & 40.27\\
+ & Shared rewrite without edit ranking & 55.45 & 41.30\\
+ & Shared arbitration (PRESS-SQL) & \textbf{55.69} & \textbf{41.64}\\
+\midrule
+Llama-3.1-8B & None & 44.79 & 31.40\\
+ & Shared arbitration (PRESS-SQL) & \textbf{45.97} & \textbf{31.74}\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What does the shared vote change?}
+On Qwen3-8B, arbitration changes five incorrect submissions to correct ones on SParC and twelve on CoSQL. It also reverses one correct submission on SParC and two on CoSQL. A correct private candidate was already present on all five corrected SParC turns and eleven of the twelve corrected CoSQL turns. Arbitration expands coverage from 1,012 to 1,013 turns on SParC and from 788 to 790 on CoSQL. None of these three newly covered turns yields a correct submission. In the remaining CoSQL case, only the final submission passes TS after the output columns are normalized. Thus the main observed benefit is resolving competition among answers already available to the selector.
+
+\paragraph{Controlling for the additional call.}
+As a control, we request an independent rewrite on exactly the same follow-ups, giving the model the dialogue without the SDS. Shared arbitration yields two more fully correct dialogues than this control on SParC and four more on CoSQL (Table~\ref{tab:arbitration}). Omitting the structural comparison when ranking the fourth demonstration costs one dialogue on each benchmark.
+
+Compared with the six private chains alone, arbitration recovers three dialogues and loses none on SParC, and recovers six and loses one on CoSQL. The paired IM-TS gains are 0.71 points (95\% CI $[0,1.66]$) and 1.71 points ($[0,3.41]$). Both intervals include zero. The direction is also positive on Llama-3.1-8B, with net gains of five dialogues and one dialogue, respectively.
+
+\subsection{Analysis by Turn Depth and SQL Hardness}
+\label{sec:breakdown}
+
+\begin{table}[htbp]
 \centering
 \small
-\caption{Leave-one-chain-out. ``Unique'' is the number of questions that only this chain answers correctly in the full pool. After each removal, the remaining six chains are re-selected (QM-TS / IM-TS, \%).}
-\label{tab:loo}
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lcccc@{}}
+\begin{tabular}{llcccccccc}
 \toprule
- & \multicolumn{2}{c}{SParC} & \multicolumn{2}{c}{CoSQL}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Removed chain & Unique & QM / IM & Unique & QM / IM\\
+& & \multicolumn{4}{c}{\textbf{SParC}} & \multicolumn{4}{c}{\textbf{CoSQL}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+\textbf{Dimension} & \textbf{Stratum} & $N$ & Base & Six & PRESS & $N$ & Base & Six & PRESS \\
 \midrule
-None & -- & 74.81 / 55.45 & -- & 70.90 / 40.61\\
-P1 stepwise (lexical) & 7 & 73.07 / 54.50 & 5 & 70.51 / 38.57\\
-P2 plan-first & 9 & 74.65 / 54.98 & 4 & 70.31 / 39.93\\
-P3 local edit & 15 & 74.48 / 54.74 & 11 & 70.71 / 39.93\\
-P4 stepwise (semantic) & 8 & 74.15 / 54.50 & 2 & 70.21 / 39.25\\
-P5 stepwise (fixed, no think) & 18 & 74.23 / 55.45 & 14 & 70.01 / 38.91\\
-P6 operation mapping & 9 & 74.65 / 55.45 & 2 & 69.61 / 39.93\\
-P7 self-contained rewrite & 7 & 74.40 / 54.98 & 5 & 70.11 / 39.93\\
+\multirow{4}{*}{Turn depth}
+ & Turn 1       & 422 & 75.36 & 80.81 & \textbf{80.81} & 293 & 72.35 & 75.09 & \textbf{75.09} \\
+ & Turn 2       & 422 & 67.54 & 74.41 & \textbf{75.12} & 285 & 64.56 & 70.53 & \textbf{72.28} \\
+ & Turn 3       & 270 & 57.04 & 66.67 & \textbf{67.04} & 244 & 62.30 & 67.62 & \textbf{69.67} \\
+ & Turn $\ge 4$ &  89 & 59.55 & 67.42 & \textbf{67.42} & 185 & 56.22 & 64.86 & \textbf{64.86} \\
+\midrule
+\multirow{4}{*}{SQL hardness}
+ & Easy       & 483 & 78.26 & 85.09 & \textbf{85.30} & 417 & 82.73 & 84.17 & \textbf{85.13} \\
+ & Medium     & 441 & 68.48 & 74.38 & \textbf{74.60} & 320 & 60.94 & 66.88 & \textbf{67.81} \\
+ & Hard       & 145 & 54.48 & 66.90 & \textbf{66.90} & 163 & 54.60 & 65.64 & \textbf{65.64} \\
+ & Extra Hard & 134 & 38.06 & 44.03 & \textbf{45.52} & 107 & 21.50 & 31.78 & \textbf{34.58} \\
+\midrule
+Overall & All turns & 1203 & 67.33 & 74.40 & \textbf{74.73} & 1007 & 64.75 & 70.11 & \textbf{71.10} \\
 \bottomrule
 \end{tabular}
+\caption{Stratified QM-TS (\%) by dialogue turn depth and official SQL hardness level on Qwen3-8B. Six denotes the six private chains and PRESS denotes the full method.}
+\label{tab:breakdown}
 \end{table}
 
-\paragraph{Contribution of individual chains.}
-Every chain is the only one answering some questions correctly (2--18 questions per dataset, Table~\ref{tab:loo}), and removing any single chain lowers QM-TS (by 0.16--1.74 points on SParC and 0.19--1.29 on CoSQL) and never raises IM-TS. Individual drops are small, in some cases a few questions, which is expected for a pool whose members partly overlap. The chain with the most unique questions (P5) leaves SParC IM-TS unchanged when removed, showing that unique coverage and the number of dialogues answered correctly measure different things: some dialogues are covered only by combining chains across turns (Appendix~\ref{app:results}). Adding a chain can also hurt: replacing P2 by a same-prompt sample covers four more CoSQL questions but loses eight in the final answers (Appendix~\ref{app:errors}), so a new chain should be judged by both the queries it adds and its effect on the vote.
+\paragraph{Turn depth.}
+PRESS-SQL improves over the single chain at every depth (Table~\ref{tab:breakdown}). Because longer dialogues contribute to more rows, we also compare the same 88 SParC and 114 CoSQL dialogues that reach at least four turns. From the first through the fourth turn, the gains in QM-TS are 2.27, 2.27, 5.68, and 7.95 points on SParC and 0.00, 6.14, 7.89, and 8.77 on CoSQL. The questions themselves may differ in difficulty across turns. Arbitration adds three and one correct submissions on turns two and three of SParC and five on each of these turns in CoSQL. From turn four onward its net gain is zero on both datasets.
 
-\begin{table*}[t]
+\paragraph{SQL hardness.}
+On Hard questions, the six private chains with repair and execution-based selection account for the full gain over the single chain. On Extra Hard questions, arbitration adds two correct answers on SParC and three on CoSQL, bringing QM-TS to 45.52\% and 34.58\%, respectively.
+
+\subsection{Inference Cost}
+\label{sec:efficiency}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Estimated tokens per turn on Qwen3-8B. Input, output, and total counts are rounded independently.}
+\label{tab:efficiency}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{SParC} & \multicolumn{3}{c}{CoSQL}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Input & Output & Total & Input & Output & Total\\
+\midrule
+Single chain & 2,034 & 716 & 2,750 & 2,267 & 685 & 2,953\\
+SC@6 & 12,204 & 4,368 & 16,572 & 13,602 & 4,152 & 17,754\\
+Six private chains & 9,626 & 3,048 & 12,674 & 10,606 & 2,989 & 13,595\\
+PRESS-SQL & 9,767 & 3,127 & 12,894 & 10,703 & 3,041 & 13,744\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Arbitration is invoked on 96 SParC turns (7.98\%) and 54 CoSQL turns (5.36\%), giving 6.08 and 6.05 calls per turn. It adds less than 2\% to the token cost of the six private chains (Table~\ref{tab:efficiency}). We estimate token counts from reconstructed sampling prompts and responses, a matched run of the private chains, and recorded usage for arbitration. Total usage is about 22\% lower than SC@6 on both benchmarks.
+
+On NVIDIA RTX 4090 GPUs, the estimated parallel generation time for the private chains averages 49.71 seconds per turn on SParC and 47.75 on CoSQL. Arbitration adds 3.73 and 2.39 seconds per turn when averaged over all questions. Repair, execution, and verification together take 129 and 77 milliseconds. Generation timings include queueing and therefore depend on concurrent demand.
+
+\subsection{Case Study and Error Analysis}
+\label{sec:cases-errors}
+
+\paragraph{Preserving the requested columns while resolving a tie.}
+In SParC dialogue~200, the user asks for winners at the WTA Championships and then revises the output in turn~3 with \emph{“Give first name and country code instead.”} The selected query reflects both fields. Turn~4 asks \emph{“Which ones also won in the Australian Open?”} Two groups receive two votes each. Both retain the requested columns, but a self-join pairs wins across tournaments and returns eleven rows. The competing intersection returns two.
+
+The shared chain rewrites the question as \emph{“Give the first name and country code of the players who won in both the WTA Championships and the Australian Open.”} Its SQL tests membership in each tournament's set of winners. This gives the two-row result a third vote. The selector submits an \texttt{INTERSECT} query returning Angelique (GER) and Serena (USA), and all four turns pass TS. The rewrite preserves the projection from turn~3, while the extra vote resolves the difference in row multiplicity.
+
+\paragraph{When different intersections agree.}
+In SParC dialogue~160, the user asks about battles involving \emph{Lettice} and \emph{HMS Atlanta}, then asks \emph{“Can you intersect those?”} Five chains use the spelling in the question and obtain an empty result. Aligning it with \emph{HMS Atalanta} in the database recovers the Siege of Constantinople in 1235. A sixth query repeats the same ship on both sides of the intersection and happens to return the same battle. Six of the eight additional instances distinguish that query from the correct intersection. Repair already gives the latter majority support in this example.
+
+\begin{table}[htbp]
 \centering
 \small
-\caption{Effect of writing the selected query back to all chains (shared history) relative to independent histories (percentage points). Both settings share the first-turn predictions.}
-\label{tab:history}
-\begin{tabular}{@{}lcccccc@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
 \toprule
-Dataset & Avg.\ single-chain TS & Pool coverage & QM-TS & IM-TS [95\% CI] & Follow-ups fixed / broken & Dialogues fixed / broken\\
+\textbf{First structural difference} & \textbf{SParC} ($N = 304$) & \textbf{CoSQL} ($N = 291$) \\
 \midrule
-SParC & +2.32 & $-$3.24 & +0.17 & 0.00 [$-$1.90, 2.13] & 21 / 19 & 9 / 9\\
-CoSQL & +1.73 & $-$1.59 & $-$0.89 & $-$1.37 [$-$3.41, 0.68] & 13 / 22 & 3 / 7\\
+Table source \& join structure                  & 127 (41.78\%) & 137 (47.08\%) \\
+Aggregation, grouping, ordering or set operations & 101 (33.22\%) &  75 (25.77\%) \\
+Filter scope / predicates                       &  40 (13.16\%) &  47 (16.15\%) \\
+Projection \& other                             &  36 (11.84\%) &  32 (11.00\%) \\
+Execution failure on original DB                &   0 (0.00\%)  &   0 (0.00\%)  \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\caption{Residual errors on Qwen3-8B by the first structural difference from the reference query, checked in table order. The second category includes duplicate elimination and limits. We group unparsed queries under other differences.}
+\label{tab:error-analysis}
+\end{table}
 
-\paragraph{Independent versus shared histories.}
-We compare our independent histories with a variant in which every chain reads the representative of the majority execution group from the previous round (Table~\ref{tab:history}). Sharing raises the average single-chain TS by 2.32 and 1.73 points but lowers pool coverage by 3.24 and 1.59 points: the same history helps some chains recover from earlier errors, but it also makes more follow-ups lose a correct interpretation that only a minority of chains used to provide. Net effects on QM-TS and IM-TS are not significant (paired intervals for IM-TS contain zero on both datasets). Writing the selected query back only to chains that returned an empty result also fails to improve dialogue-level accuracy (Appendix~\ref{app:results}). We therefore keep independent histories as the default; this is a design choice supported by the lack of a benefit from sharing rather than a source of gain by itself.
+\paragraph{Residual errors.}
+Of the 304 incorrect submissions on SParC, 186 lack a correct candidate and 118 miss an available answer. The corresponding counts on CoSQL are 212 and 79 out of 291. We compare candidate and submission labels directly because final normalization can change a query after selection. Table~\ref{tab:error-analysis} shows that differences in tables and joins are the most frequent structural discrepancy on both benchmarks.
 
-\paragraph{Generation cost.}
-On a small sample of 8 turns per dataset, the seven heterogeneous chains consume 22\% (SParC) and 25\% (CoSQL) fewer tokens than SC@7, mostly because of shorter inputs (Appendix~\ref{app:selection}). Selection adds no model calls.
+In CoSQL dialogue~39, the user asks when the mathematics courses start. PRESS-SQL reads the date from \texttt{course} and returns 6 May once. The reference joins \texttt{course} with \texttt{course\_arrange} and returns the same date twice, once per scheduled assignment. Both queries execute successfully. The error concerns which records should count as separate answers.
 
-\subsection{Error Analysis}
-\label{sec:errors}
+\FloatBarrier
+\section{Limitations}
+\label{sec:limitations}
 
-We examine dialogues with exactly one wrong turn, since a single correct turn would convert them into correct dialogues. There are 108 such dialogues in SParC (57\% of the 188 failing dialogues) and 98 in CoSQL (56\% of 174). For their wrong questions, we distinguish \emph{generation-bound} errors, where no chain produced a TS-correct query, from \emph{selection-bound} errors, where at least one did. Generation-bound errors account for 59 (SParC) and 71 (CoSQL) of them, and selection-bound errors for the remaining 49 and 27.
+\paragraph{Benchmark scope.}
+SParC~\citep{yu2019sparc} and CoSQL~\citep{yu2019cosql} contain relatively short dialogues over compact SQLite databases. The results leave open how well private histories preserve alternatives in longer sessions or across larger schemas. Reference queries also encode conventions about output columns and repeated rows that the dialogue may leave implicit, as in CoSQL dialogue~39.
 
-\paragraph{Selection-bound errors.}
-Among the 38 SParC dialogues whose only error is the first turn, 18 first questions have a correct candidate in the pool. In all 18, the correct candidates lie outside the selected execution cluster, and in ten of them an incorrect answer with at least four of seven votes wins. Better representative choice within the cluster cannot recover these cases; only evidence that changes the winning cluster could.
+\paragraph{Limits of candidate coverage.}
+Repair can produce a query absent from the original pool, and arbitration can introduce a new interpretation. Their reach is limited. Repair requires a local correction supported by the database, and arbitration requires two competing answers with sufficient support. When all chains omit the same relationship, the resulting agreement can leave the omission unexamined.
 
-\paragraph{Generation-bound errors.}
-Even when the candidates retrieve the right rows, all chains may return the wrong output columns. The question ``What are all the airlines?'' receives identical candidates in four dialogues, yet the reference asks for all columns in two and for distinct airline names in the other two, so the intended granularity cannot be inferred from the input. Follow-ups add another difficulty: one column may serve both as an ordering criterion and as an attribute that the user asks to display (e.g., salary), so removing columns by their role in the query removes requested attributes. A diagnostic with reference projections quantifies the headroom: among the 39 and 49 follow-ups on which all chains fail, 11 (SParC) and 22 (CoSQL) satisfy the eligibility conditions, and substituting the reference SELECT list into otherwise unchanged candidates makes 6 and 11 of them TS-correct. In contrast, asking the 8B model to remove columns using textual evidence from the question changes few turns and yields no net gain at the dialogue level (CoSQL: 3 dialogues fixed, 3 broken; Appendix~\ref{app:errors}). These cases indicate that further gains require inferring the intended output granularity rather than additional candidate diversity.
+\paragraph{Inference cost.}
+Parallel generation reduces waiting time but still requires six complete predictions per turn. The cost of maintaining several histories may grow with dialogue length. An open question is whether fewer predictions would suffice on straightforward turns without sacrificing the alternatives needed on later follow-ups.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We presented \method, a training-free framework for multi-turn Text-to-SQL that generates candidates along diverse chains under independent histories, repairs local errors using the database schema and contents, and selects the final query from execution evidence on the original and perturbed databases. With Qwen3-8B, \method\ achieves the highest question-level TS among compared methods on SParC and CoSQL while matching the strongest training-free baseline at the interaction level. Our analyses show that diverse chains expand the set of correct candidates, that pre-selection repair and execution-based selection effectively convert this coverage into accuracy, and that sharing histories across chains yields no significant gain. The remaining errors are concentrated in output-column granularity and cases where an incorrect answer wins the execution vote. Looking ahead, promising directions include adaptive candidate budgeting that allocates extra chains only to uncertain turns, lightweight trajectory-level verification to improve whole-dialogue consistency, and interactive clarification when user intent over output granularity is inherently ambiguous.
 
+PRESS-SQL separates the history used to generate each candidate from the evidence used to choose an answer. On SParC and CoSQL, private histories preserve more correct alternatives on follow-ups even when a common history improves the average accuracy of individual chains. Database-guided repair improves coverage before voting by correcting local SQL errors. When votes are close, the shared chain uses the preceding decision and competing results to reconsider the question. Most of its successful corrections recover answers already present in the private pool.
 
-
-
-\section*{Limitations}
-First, \method\ issues seven generation calls per turn, increasing total compute compared with single-chain methods, although the chains are mutually independent and can be executed in parallel without training overhead or auxiliary judge-model calls; adaptive early exiting when early chains reach strong consensus could reduce this cost in deployment. Second, while our experiments span three open-weight model families (Qwen3, Llama-3.1, and DeepSeek-Coder) from 4B to 14B parameters, we do not evaluate closed-source frontier models or substantially larger backbones. Third, following standard evaluation practice on SParC and CoSQL (whose test sets remain private), we evaluate on the public development sets, and our deterministic repair and execution rules target SQLite and moderate-sized relational schemas; extending them to enterprise-scale databases and richer SQL dialects remains future work. Finally, turn-independent execution voting prioritizes per-turn accuracy over cross-turn trajectory coherence and cannot recover when a majority of chains converge on the same mistake or when output-column granularity is underspecified by the user's question.
 \bibliographystyle{plainnat}
 \bibliography{refs}
 

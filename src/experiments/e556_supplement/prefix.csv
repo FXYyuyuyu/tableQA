@@ -1,0 +1,17 @@
+ds,cohort,t,N,base,select6,press
+sparc,length4+,1,88,86.36,88.64,88.64
+sparc,length4+,2,88,70.45,72.73,72.73
+sparc,length4+,3,88,51.14,56.82,56.82
+sparc,length4+,4,88,59.09,67.05,67.05
+sparc,shared-correct-prefix,1,422,75.36,80.81,80.81
+sparc,shared-correct-prefix,2,309,75.73,81.55,82.2
+sparc,shared-correct-prefix,3,144,68.06,80.56,81.25
+sparc,shared-correct-prefix,4,37,81.08,86.49,89.19
+cosql,length4+,1,114,77.19,77.19,77.19
+cosql,length4+,2,114,74.56,78.07,80.7
+cosql,length4+,3,114,64.04,70.18,71.93
+cosql,length4+,4,114,57.89,66.67,66.67
+cosql,shared-correct-prefix,1,293,72.35,75.09,75.09
+cosql,shared-correct-prefix,2,203,71.92,77.83,79.31
+cosql,shared-correct-prefix,3,130,74.62,80.0,81.54
+cosql,shared-correct-prefix,4,51,74.51,78.43,80.39

@@ -1,0 +1,17 @@
+ds,by,group,N,Base,Six,PRESS,base_hits,six_hits,press_hits
+sparc,depth,1,422,75.36,80.81,80.81,318,341,341
+sparc,depth,2,422,67.54,74.41,75.12,285,314,317
+sparc,depth,3,270,57.04,66.67,67.04,154,180,181
+sparc,depth,4,89,59.55,67.42,67.42,53,60,60
+sparc,hardness,easy,483,78.26,85.09,85.3,378,411,412
+sparc,hardness,medium,441,68.48,74.38,74.6,302,328,329
+sparc,hardness,hard,145,54.48,66.9,66.9,79,97,97
+sparc,hardness,extra,134,38.06,44.03,45.52,51,59,61
+cosql,depth,1,293,72.35,75.09,75.09,212,220,220
+cosql,depth,2,285,64.56,70.53,72.28,184,201,206
+cosql,depth,3,244,62.3,67.62,69.67,152,165,170
+cosql,depth,4,185,56.22,64.86,64.86,104,120,120
+cosql,hardness,easy,417,82.73,84.17,85.13,345,351,355
+cosql,hardness,medium,320,60.94,66.88,67.81,195,214,217
+cosql,hardness,hard,163,54.6,65.64,65.64,89,107,107
+cosql,hardness,extra,107,21.5,31.78,34.58,23,34,37

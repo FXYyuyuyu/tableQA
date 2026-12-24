@@ -104,3 +104,4 @@ Conversely, queries with different meanings can agree on a single database insta
 In the multi-turn setting, \citet{parthasarathi2023} use a query plan model and schema linking to rerank candidates from a fine-tuned T5 model on CoSQL. Prism-SQL generates two alternatives in parallel by editing the previous query and reconstructing a query from the full dialogue. The model then selects between them through self-evaluation~\citep{zhou2025prism}.
 
 PRESS-SQL separates answer selection at the current turn from history retention across turns. Each private chain builds on its own predictions, while the selected query serves as shared context for the next turn. When competing answers receive comparable support on a follow-up, a shared chain uses this context and execution evidence from the competing candidates to propose an additional query. The selector considers it alongside the private candidates.
+

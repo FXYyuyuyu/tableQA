@@ -1,0 +1,17 @@
+dataset,before,after,unit,n,wins,losses,delta_pp,two_sided_exact_IM
+sparc,six,witness,QM,1203,5,1,0.333,
+sparc,six,witness,IM,422,3,0,0.711,0.25
+sparc,sixprivate,sixshared,QM,1203,18,22,-0.333,
+sparc,sixprivate,sixshared,IM,422,9,11,-0.474,0.8238029479980469
+sparc,llama_base,publlama,QM,1203,172,40,10.973,
+sparc,llama_base,publlama,IM,422,65,12,12.559,5.917714592428801e-10
+sparc,sixllama,publlama,QM,1203,11,1,0.831,
+sparc,sixllama,publlama,IM,422,5,0,1.185,0.0625
+cosql,six,witness,QM,1007,12,2,0.993,
+cosql,six,witness,IM,293,6,1,1.706,0.125
+cosql,sixprivate,sixshared,QM,1007,9,16,-0.695,
+cosql,sixprivate,sixshared,IM,293,3,4,-0.341,1
+cosql,llama_base,publlama,QM,1007,144,40,10.328,
+cosql,llama_base,publlama,IM,293,45,9,12.287,7.288430776686283e-07
+cosql,sixllama,publlama,QM,1007,8,3,0.497,
+cosql,sixllama,publlama,IM,293,1,0,0.341,1

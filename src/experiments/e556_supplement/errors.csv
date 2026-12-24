@@ -1,0 +1,13 @@
+ds,signature,N,pct,uncovered,covered
+sparc,source/join,127,41.78,84,43
+sparc,aggregation/order/set,101,33.22,63,38
+sparc,scope,40,13.16,16,24
+sparc,projection/other,36,11.84,23,13
+sparc,unparsed,0,0.0,0,0
+sparc,execution,0,0.0,0,0
+cosql,source/join,137,47.08,101,36
+cosql,aggregation/order/set,75,25.77,57,18
+cosql,scope,47,16.15,35,12
+cosql,projection/other,21,7.22,11,10
+cosql,unparsed,11,3.78,8,3
+cosql,execution,0,0.0,0,0

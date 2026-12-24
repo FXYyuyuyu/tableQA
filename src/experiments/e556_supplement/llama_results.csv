@@ -1,0 +1,5 @@
+ds,method,N,QM,IM,Cov,AvgSlot,correct,dialogs,covered
+sparc,Base,1203,56.94,33.41,56.77,56.77,685,141,683
+sparc,PRESS-SQL,1203,67.91,45.97,82.13,54.07,817,194,988
+cosql,Base,1007,52.23,19.45,51.84,51.84,526,57,522
+cosql,PRESS-SQL,1007,62.56,31.74,76.37,50.53,630,93,769

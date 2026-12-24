@@ -1,0 +1,24 @@
+% Requires booktabs
+\begin{table*}[t]
+\centering
+\small
+\caption{Development QM-TS (\%) by turn depth and reference SQL hardness with Qwen3-8B. Six uses six private chains with repair and execution-based selection.}
+\label{tab:press-depth-hardness}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{4}{c}{SParC} & \multicolumn{4}{c}{CoSQL}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Group & $N$ & Base & Six & PRESS-SQL & $N$ & Base & Six & PRESS-SQL \\
+\midrule
+Turn 1 & 422 & 75.36 & \textbf{80.81} & \textbf{80.81} & 293 & 72.35 & \textbf{75.09} & \textbf{75.09} \\
+Turn 2 & 422 & 67.54 & 74.41 & \textbf{75.12} & 285 & 64.56 & 70.53 & \textbf{72.28} \\
+Turn 3 & 270 & 57.04 & 66.67 & \textbf{67.04} & 244 & 62.30 & 67.62 & \textbf{69.67} \\
+Turn $\geq 4$ & 89 & 59.55 & \textbf{67.42} & \textbf{67.42} & 185 & 56.22 & \textbf{64.86} & \textbf{64.86} \\
+\midrule
+Easy & 483 & 78.26 & 85.09 & \textbf{85.30} & 417 & 82.73 & 84.17 & \textbf{85.13} \\
+Medium & 441 & 68.48 & 74.38 & \textbf{74.60} & 320 & 60.94 & 66.88 & \textbf{67.81} \\
+Hard & 145 & 54.48 & \textbf{66.90} & \textbf{66.90} & 163 & 54.60 & \textbf{65.64} & \textbf{65.64} \\
+Extra hard & 134 & 38.06 & 44.03 & \textbf{45.52} & 107 & 21.50 & 31.78 & \textbf{34.58} \\
+\bottomrule
+\end{tabular}
+\end{table*}

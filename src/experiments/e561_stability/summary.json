@@ -1,0 +1,218 @@
+{
+ "sparc": {
+  "archive": {
+   "qm": 74.81296758104739,
+   "im": 55.45023696682465,
+   "wins": 4,
+   "losses": 2,
+   "changed": 68,
+   "prior_mismatch": []
+  },
+  "six": {
+   "qm": 74.39733998337489,
+   "im": 54.976303317535546,
+   "wins": 0,
+   "losses": 0,
+   "changed": 21,
+   "prior_mismatch": []
+  },
+  "witness": {
+   "qm": 74.72984206151288,
+   "im": 55.687203791469194,
+   "wins": 3,
+   "losses": 0,
+   "changed": 0,
+   "prior_mismatch": [],
+   "sql_change": 0,
+   "pac_correct": 43
+  },
+  "on0": {
+   "qm": 74.56359102244389,
+   "im": 55.45023696682465,
+   "wins": 3,
+   "losses": 1,
+   "changed": 8,
+   "prior_mismatch": [],
+   "sql_change": 18,
+   "pac_correct": 41
+  },
+  "on1": {
+   "qm": 74.56359102244389,
+   "im": 55.45023696682465,
+   "wins": 3,
+   "losses": 1,
+   "changed": 8,
+   "prior_mismatch": [],
+   "sql_change": 18,
+   "pac_correct": 41
+  },
+  "on2": {
+   "qm": 74.56359102244389,
+   "im": 55.45023696682465,
+   "wins": 3,
+   "losses": 1,
+   "changed": 8,
+   "prior_mismatch": [],
+   "sql_change": 18,
+   "pac_correct": 41
+  },
+  "on3": {
+   "qm": 74.56359102244389,
+   "im": 54.976303317535546,
+   "wins": 2,
+   "losses": 2,
+   "changed": 16,
+   "prior_mismatch": [],
+   "sql_change": 37,
+   "pac_correct": 43
+  },
+  "off0": {
+   "qm": 74.39733998337489,
+   "im": 54.976303317535546,
+   "wins": 3,
+   "losses": 3,
+   "changed": 15,
+   "prior_mismatch": [],
+   "sql_change": 39,
+   "pac_correct": 40
+  },
+  "off1": {
+   "qm": 74.56359102244389,
+   "im": 55.21327014218009,
+   "wins": 2,
+   "losses": 1,
+   "changed": 14,
+   "prior_mismatch": [],
+   "sql_change": 37,
+   "pac_correct": 43
+  },
+  "off2": {
+   "qm": 74.39733998337489,
+   "im": 54.73933649289099,
+   "wins": 2,
+   "losses": 3,
+   "changed": 18,
+   "prior_mismatch": [],
+   "sql_change": 39,
+   "pac_correct": 38
+  },
+  "off3": {
+   "qm": 74.4804655029094,
+   "im": 54.73933649289099,
+   "wins": 2,
+   "losses": 3,
+   "changed": 20,
+   "prior_mismatch": [],
+   "sql_change": 48,
+   "pac_correct": 37
+  }
+ },
+ "cosql": {
+  "archive": {
+   "qm": 70.90367428003972,
+   "im": 40.61433447098976,
+   "wins": 3,
+   "losses": 1,
+   "changed": 53,
+   "prior_mismatch": []
+  },
+  "six": {
+   "qm": 70.10923535253228,
+   "im": 39.93174061433447,
+   "wins": 0,
+   "losses": 0,
+   "changed": 25,
+   "prior_mismatch": []
+  },
+  "witness": {
+   "qm": 71.10228401191658,
+   "im": 41.6382252559727,
+   "wins": 6,
+   "losses": 1,
+   "changed": 0,
+   "prior_mismatch": [],
+   "sql_change": 0,
+   "pac_correct": 20
+  },
+  "on0": {
+   "qm": 71.00297914597816,
+   "im": 41.6382252559727,
+   "wins": 6,
+   "losses": 1,
+   "changed": 5,
+   "prior_mismatch": [],
+   "sql_change": 11,
+   "pac_correct": 19
+  },
+  "on1": {
+   "qm": 71.00297914597816,
+   "im": 41.6382252559727,
+   "wins": 6,
+   "losses": 1,
+   "changed": 5,
+   "prior_mismatch": [],
+   "sql_change": 11,
+   "pac_correct": 19
+  },
+  "on2": {
+   "qm": 71.00297914597816,
+   "im": 41.6382252559727,
+   "wins": 6,
+   "losses": 1,
+   "changed": 5,
+   "prior_mismatch": [],
+   "sql_change": 11,
+   "pac_correct": 19
+  },
+  "on3": {
+   "qm": 70.80436941410129,
+   "im": 40.61433447098976,
+   "wins": 3,
+   "losses": 1,
+   "changed": 9,
+   "prior_mismatch": [],
+   "sql_change": 25,
+   "pac_correct": 17
+  },
+  "off0": {
+   "qm": 70.90367428003972,
+   "im": 41.29692832764505,
+   "wins": 5,
+   "losses": 1,
+   "changed": 8,
+   "prior_mismatch": [],
+   "sql_change": 18,
+   "pac_correct": 19
+  },
+  "off1": {
+   "qm": 70.80436941410129,
+   "im": 40.955631399317404,
+   "wins": 4,
+   "losses": 1,
+   "changed": 10,
+   "prior_mismatch": [],
+   "sql_change": 21,
+   "pac_correct": 19
+  },
+  "off2": {
+   "qm": 70.90367428003972,
+   "im": 41.29692832764505,
+   "wins": 5,
+   "losses": 1,
+   "changed": 8,
+   "prior_mismatch": [],
+   "sql_change": 19,
+   "pac_correct": 20
+  },
+  "off3": {
+   "qm": 70.70506454816287,
+   "im": 40.955631399317404,
+   "wins": 4,
+   "losses": 1,
+   "changed": 10,
+   "prior_mismatch": [],
+   "sql_change": 30,
+   "pac_correct": 16
+  }
+ }
+}

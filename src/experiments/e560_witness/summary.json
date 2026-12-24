@@ -1,0 +1,314 @@
+{
+  "sparc4": {
+    "stats": {
+      "same": 442,
+      "cached": 332,
+      "same_loss": 60,
+      "cached_loss": 38,
+      "witness": 83,
+      "witness_loss": 34,
+      "chosen": 83,
+      "chosen_loss": 34,
+      "same_win": 21,
+      "cached_win": 17,
+      "witness_win": 16,
+      "same_rescue": 7,
+      "chosen_win": 12,
+      "cached_rescue": 5,
+      "witness_rescue": 5,
+      "chosen_rescue": 4,
+      "same_risk": 32,
+      "cached_risk": 21,
+      "witness_risk": 20,
+      "chosen_risk": 20
+    }
+  },
+  "sparc8": {
+    "stats": {
+      "same": 441,
+      "cached": 380,
+      "same_loss": 87,
+      "cached_loss": 78,
+      "witness": 105,
+      "witness_loss": 66,
+      "chosen": 105,
+      "chosen_loss": 65,
+      "0_A": 23,
+      "1_A": 38,
+      "2_change": 28,
+      "2_switch": 26,
+      "2_keep": 77,
+      "0_B": 74,
+      "1_UNKNOWN": 9,
+      "1_B": 57,
+      "0_switch": 39,
+      "1_switch": 40,
+      "same_win": 19,
+      "cached_win": 15,
+      "same_rescue": 10,
+      "cached_rescue": 9,
+      "0_UNKNOWN": 7,
+      "witness_win": 13,
+      "witness_rescue": 8,
+      "chosen_win": 13,
+      "chosen_rescue": 8,
+      "1_INVALID": 1,
+      "0_INVALID": 1,
+      "same_risk": 51,
+      "cached_risk": 46,
+      "witness_risk": 38,
+      "chosen_risk": 37
+    },
+    "plain": {
+      "qm": [
+        5,
+        24
+      ],
+      "im": [
+        4,
+        13
+      ],
+      "im_ci": [
+        -4.03,
+        -0.24
+      ],
+      "qm_ci": [
+        -2.49,
+        -0.68
+      ]
+    },
+    "probe": {
+      "qm": [
+        5,
+        25
+      ],
+      "im": [
+        3,
+        14
+      ],
+      "im_ci": [
+        -4.5,
+        -0.71
+      ],
+      "qm_ci": [
+        -2.55,
+        -0.83
+      ]
+    },
+    "probe-plain": {
+      "qm": [
+        11,
+        12
+      ],
+      "im": [
+        6,
+        8
+      ],
+      "im_ci": [
+        -2.13,
+        1.18
+      ],
+      "qm_ci": [
+        -0.83,
+        0.67
+      ]
+    },
+    "conservative": {
+      "qm": [
+        1,
+        15
+      ],
+      "im": [
+        1,
+        8
+      ],
+      "im_ci": [
+        -3.08,
+        -0.47
+      ],
+      "qm_ci": [
+        -1.83,
+        -0.58
+      ]
+    }
+  },
+  "sparc14": {
+    "stats": {
+      "same": 466,
+      "cached": 334,
+      "same_win": 19,
+      "same_rescue": 9,
+      "cached_win": 11,
+      "cached_rescue": 6,
+      "witness": 68,
+      "witness_win": 10,
+      "witness_rescue": 6,
+      "chosen": 68,
+      "chosen_win": 10,
+      "chosen_rescue": 6,
+      "same_loss": 65,
+      "cached_loss": 42,
+      "witness_loss": 33,
+      "chosen_loss": 33,
+      "same_risk": 31,
+      "cached_risk": 21,
+      "witness_risk": 15,
+      "chosen_risk": 15
+    }
+  },
+  "cosql4": {
+    "stats": {
+      "same": 440,
+      "cached": 353,
+      "witness": 111,
+      "chosen": 111,
+      "same_loss": 88,
+      "cached_loss": 69,
+      "witness_loss": 63,
+      "chosen_loss": 62,
+      "same_win": 19,
+      "same_rescue": 10,
+      "cached_win": 17,
+      "cached_rescue": 9,
+      "witness_win": 16,
+      "witness_rescue": 9,
+      "chosen_win": 16,
+      "chosen_rescue": 9,
+      "same_risk": 37,
+      "cached_risk": 31,
+      "witness_risk": 31,
+      "chosen_risk": 30
+    }
+  },
+  "cosql8": {
+    "stats": {
+      "same": 424,
+      "same_loss": 97,
+      "cached": 368,
+      "cached_loss": 87,
+      "witness": 122,
+      "witness_loss": 81,
+      "chosen": 122,
+      "chosen_loss": 80,
+      "0_B": 89,
+      "1_B": 68,
+      "2_keep": 90,
+      "0_switch": 64,
+      "1_switch": 56,
+      "0_A": 26,
+      "1_A": 53,
+      "2_change": 32,
+      "2_switch": 28,
+      "0_UNKNOWN": 7,
+      "same_win": 15,
+      "same_rescue": 8,
+      "cached_win": 14,
+      "cached_rescue": 8,
+      "witness_win": 14,
+      "witness_rescue": 8,
+      "chosen_win": 13,
+      "chosen_rescue": 7,
+      "1_INVALID": 1,
+      "same_risk": 36,
+      "cached_risk": 33,
+      "witness_risk": 32,
+      "chosen_risk": 32
+    },
+    "plain": {
+      "qm": [
+        11,
+        38
+      ],
+      "im": [
+        8,
+        19
+      ],
+      "im_ci": [
+        -7.17,
+        -0.34
+      ],
+      "qm_ci": [
+        -4.22,
+        -1.2
+      ]
+    },
+    "probe": {
+      "qm": [
+        10,
+        36
+      ],
+      "im": [
+        6,
+        17
+      ],
+      "im_ci": [
+        -6.83,
+        -0.68
+      ],
+      "qm_ci": [
+        -4.07,
+        -1.12
+      ]
+    },
+    "probe-plain": {
+      "qm": [
+        16,
+        15
+      ],
+      "im": [
+        6,
+        6
+      ],
+      "im_ci": [
+        -2.39,
+        2.39
+      ],
+      "qm_ci": [
+        -1.01,
+        1.25
+      ]
+    },
+    "conservative": {
+      "qm": [
+        4,
+        20
+      ],
+      "im": [
+        3,
+        10
+      ],
+      "im_ci": [
+        -4.78,
+        0.0
+      ],
+      "qm_ci": [
+        -2.58,
+        -0.62
+      ]
+    }
+  },
+  "cosql14": {
+    "stats": {
+      "same": 436,
+      "same_win": 24,
+      "same_rescue": 10,
+      "cached": 330,
+      "witness": 91,
+      "chosen": 91,
+      "same_loss": 87,
+      "cached_loss": 63,
+      "witness_loss": 59,
+      "chosen_loss": 58,
+      "cached_win": 16,
+      "witness_win": 15,
+      "chosen_win": 13,
+      "cached_rescue": 6,
+      "witness_rescue": 6,
+      "chosen_rescue": 6,
+      "same_risk": 35,
+      "cached_risk": 26,
+      "witness_risk": 24,
+      "chosen_risk": 23
+    }
+  }
+}

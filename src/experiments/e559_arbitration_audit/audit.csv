@@ -1,0 +1,7 @@
+model,dataset,im_win,im_loss,coverable_follow,outside_single,other,same_result,calls,risk,arb_wrong,loss,reachable,miss,arb_right,both,flipped,single,right_single,submitted_single,close
+4,sparc,4,6,42,21,10,7,116,58,23,10,12,37,10,7,8,10,3,4,4
+4,cosql,3,1,39,25,12,10,59,15,6,4,10,19,10,8,8,9,4,3,3
+8,sparc,3,0,40,21,8,10,96,44,12,1,11,26,10,5,5,8,4,3,3
+8,cosql,6,1,28,14,4,8,54,12,6,2,7,19,12,11,11,7,6,5,2
+14,sparc,0,2,42,25,15,9,89,44,9,6,9,21,4,2,2,9,1,0,1
+14,cosql,1,1,35,19,4,10,53,23,3,1,9,15,2,1,1,9,1,1,5

@@ -1,0 +1,20 @@
+\begin{table*}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{SParC} & \multicolumn{2}{c}{CoSQL}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Configuration & Decision rule & QM-TS & IM-TS & QM-TS & IM-TS\\
+\midrule
+Base model & Single prediction & 67.33 & 43.84 & 64.75 & 32.76\\
+\quad + Diverse candidate generation & SQL text vote & 71.82 & 51.90 & 67.83 & 38.23\\
+\quad + Database-guided repair & SQL text vote & 72.98 & 53.32 & 69.31 & 38.91\\
+\quad + Execution-based selection & Result vote and verification & 74.40 & 54.98 & 70.11 & 39.93\\
+\quad + Shared arbitration (\textbf{PRESS-SQL}) & Result vote and verification & \textbf{74.73} & \textbf{55.69} & \textbf{71.10} & \textbf{41.64}\\
+\bottomrule
+\end{tabular*}
+\caption{Cumulative ablation of PRESS-SQL with Qwen3-8B on the SParC and CoSQL development sets (\%). Each row adds the indicated component to the preceding configuration.}
+\label{tab:ablation}
+\end{table*}

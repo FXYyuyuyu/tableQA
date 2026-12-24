@@ -1,0 +1,30 @@
+% Main text. Place within Collaborative Candidate Selection.
+\paragraph{On-demand arbitration with a shared decision state.}
+Execution agreement can leave two plausible answers with comparable support.
+In a follow-up question, the distinction often depends on which part of an earlier request the user intends to change.
+We represent this decision using the previous system submission and the evidence for the two leading execution groups,
+\[
+  M_t=\bigl(\hat{y}_{t-1},\{E_t^{(1)},E_t^{(2)}\}\bigr).
+\]
+Here $\hat{y}_{t-1}$ is the SQL actually submitted after all checks.
+Each $E_t^{(g)}$ summarizes a representative query's conditions and the observed shape and sample rows of its result.
+The shared decision state (SDS) thus ties the competing answers to the same dialogue history, while each private chain retains its own predictions.
+
+On a follow-up turn we invoke arbitration when the two leading groups both return nonempty results, each has at least two votes, and their vote counts differ by at most one.
+The arbiter retrieves four training demonstrations using the dialogue and the SDS, rewrites the follow-up as a self-contained question, and generates a complete SQL query in the same call.
+It can propose an interpretation absent from both groups.
+The query undergoes the same database-guided repair and contributes one vote to the execution-based selector.
+On all other turns the selector uses the six private candidates alone.
+The final submission updates the public history in either case.
+The arbiter maintains no private trajectory.
+
+% Move the following paragraph to the implementation appendix.
+\paragraph{Constructing and using the SDS.}
+We exclude terminal chat markers from arbitration.
+The evidence for each group includes referenced tables, extractable comparisons, indicators of grouping, ordering and truncation, result columns, row count, and up to three sample rows.
+We omit vote counts and present the two records in a reproducible order determined by a hash of the dialogue and turn identifiers.
+For retrieval we combine the last two questions with words shared by earlier questions and the previous submitted SQL.
+We keep the first three lexical matches and select the fourth from ranks 4 through 32.
+We assign weights of 0.5, 0.3 and 0.2 to lexical similarity with the retrieval query, lexical similarity with the current question, and query-transition similarity, respectively.
+The last term compares the demonstration's SQL transition with each candidate's transition from the previous submission, taking the larger Jaccard similarity over the structural features on which the two candidates disagree.
+When no such features can be extracted we retain the fourth lexical match.
